@@ -1,0 +1,339 @@
+@prefix cdbo:    <https://w3id.org/channelsdb/ontology/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/channelsdb/ontology/shapes>
+    a <http://www.w3.org/2002/07/owl#Ontology> ;
+    dcterms:title "ChannelsDB Ontology (CDBO) SHACL Validation Shapes"@en ;
+    dcterms:title "SHACL validační pravidla ontologie ChannelsDB (CDBO)"@cs ;
+    dcterms:description "Executable SHACL constraints enforcing topological, physical, geometric, and provenance invariants for ChannelsDB biomacromolecular channels, tunnels, pores, residues, MD dynamics, and ligand transport records."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# ============================================================================
+# 1. Core Channel Shape (Physical & Geometric Invariants)
+# ============================================================================
+
+cdbo:ChannelShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000010 ;
+    rdfs:label "Biomacromolecular Channel Validation Shape"@en ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Every Biomacromolecular Channel must have at least one rdfs:label."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000001 ; # hostedIn
+        sh:class cdbo:CDBO_0000200 ; # MacromolecularStructure
+        sh:minCount 1 ;
+        sh:message "Every Channel must be hosted in at least one MacromolecularStructure (cdbo:hostedIn)."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000001 ; # lengthAngstrom
+        sh:datatype xsd:float ;
+        sh:minExclusive 0.0 ;
+        sh:message "Channel length (Angstrom) must be strictly greater than 0.0."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000002 ; # bottleneckRadiusAngstrom
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 150.0 ;
+        sh:message "Bottleneck radius (Angstrom) must be within [0.0, 150.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000003 ; # freeBottleneckRadiusAngstrom
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 150.0 ;
+        sh:message "Free bottleneck radius (Angstrom) must be within [0.0, 150.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000004 ; # coreBottleneckRadiusAngstrom
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 150.0 ;
+        sh:message "Core bottleneck radius (Angstrom) must be within [0.0, 150.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000007 ; # curvature
+        sh:datatype xsd:float ;
+        sh:minInclusive 1.0 ;
+        sh:message "Channel curvature (length / Euclidean end-to-end distance) must be >= 1.0."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000008 ; # radialAngularEnclosure
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Radial angular enclosure must be in [0.0, 1.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000009 ; # membraneSpanRatio
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Membrane span ratio must be in [0.0, 1.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000011 ; # bottleneckPlddt
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 100.0 ;
+        sh:message "Bottleneck pLDDT confidence score must be in [0.0, 100.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000030 ; # openProbability
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "MD open probability must be in [0.0, 1.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000042 ; # netFluxAsymmetry
+        sh:datatype xsd:float ;
+        sh:minInclusive -1.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Net flux asymmetry (in - out)/(in + out) must be in [-1.0, 1.0]."@en ;
+    ] .
+
+# ============================================================================
+# 2. Tunnel vs. Pore Topological Disjointness & Endpoint Shapes
+# ============================================================================
+
+cdbo:TunnelShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000011 ;
+    rdfs:label "Tunnel Topological Validation Shape"@en ;
+
+    sh:not [
+        sh:class cdbo:CDBO_0000030 ; # Pore
+        sh:message "A simple Tunnel (CDBO_0000011) cannot simultaneously be typed as a Pore (CDBO_0000030); use CompositeChannelSystem (CDBO_0000040) for interconnected networks."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000004 ; # hasOrigin
+        sh:class cdbo:CDBO_0000101 ; # ChannelOrigin
+        sh:minCount 1 ;
+        sh:message "Every Tunnel must specify at least one internal ChannelOrigin (cdbo:hasOrigin)."@en ;
+    ] .
+
+cdbo:PoreShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000030 ;
+    rdfs:label "Pore Topological Validation Shape"@en ;
+
+    sh:not [
+        sh:class cdbo:CDBO_0000011 ; # Tunnel
+        sh:message "A simple Pore (CDBO_0000030) cannot simultaneously be typed as a Tunnel (CDBO_0000011)."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000005 ; # hasMouth
+        sh:class cdbo:CDBO_0000102 ; # ChannelMouth
+        sh:minCount 2 ;
+        sh:message "A Pore passes completely through a macromolecule and must have at least two distinct exterior ChannelMouth openings (cdbo:hasMouth)."@en ;
+    ] .
+
+cdbo:TransmembranePoreShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000031 ;
+    rdfs:label "Transmembrane Pore Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000011 ; # opensToZone
+        sh:class cdbo:CDBO_0000300 ; # MembraneEnvironmentZone
+        sh:minCount 2 ;
+        sh:severity sh:Warning ;
+        sh:message "A TransmembranePore should connect two distinct membrane/aqueous environment zones (cdbo:opensToZone)."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000010 ; # liningTmSegmentCount
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:message "Lining transmembrane segment count must be >= 1."@en ;
+    ] .
+
+cdbo:MembraneCoreTunnelShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000021 ;
+    rdfs:label "Membrane-Core (Lipid-Facing) Tunnel Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000011 ; # opensToZone
+        sh:qualifiedValueShape [ sh:class cdbo:CDBO_0000303 ] ; # MembraneHydrocarbonCoreZone
+        sh:qualifiedMinCount 1 ;
+        sh:message "A MembraneCoreTunnel must open to a MembraneHydrocarbonCoreZone (CDBO_0000303)."@en ;
+    ] .
+
+# ============================================================================
+# 3. Residue Contact & UniProt Mapping Shape
+# ============================================================================
+
+cdbo:ResidueContactShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000202 ;
+    rdfs:label "Channel Lining / Bottleneck Residue Contact Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000063 ; # authChainId
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000064 ; # authSeqId
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000065 ; # residueName
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000014 ; # hasResidueRole
+        sh:class cdbo:CDBO_0000210 ; # ResidueRole
+        sh:minCount 1 ;
+        sh:message "Each ResidueContact must declare at least one ResidueRole (e.g., lining, bottleneck, gating, selectivity filter)."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000067 ; # occupancyFraction
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Residue occupancy fraction must be in [0.0, 1.0]."@en ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000060 ; # uniprotAccession
+        sh:datatype xsd:string ;
+        sh:pattern "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$" ;
+        sh:message "uniprotAccession must be a valid UniProtKB accession (e.g. P08684, D4Z2G1, P29972)."@en ;
+    ] .
+
+# ============================================================================
+# 4. Canonical Identity, Computed Records, MD & Transport Shapes
+# ============================================================================
+
+cdbo:CanonicalChannelIdentityShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000700 ;
+    rdfs:label "Canonical Channel Identity Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000070 ; # canonicalName
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000071 ; # tunnelHash
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000060 ; # uniprotAccession
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+cdbo:ComputedPathwayRecordShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000710 ;
+    rdfs:label "Computed Pathway Record Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000073 ; # localId
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000022 ; # representsChannel
+        sh:class cdbo:CDBO_0000010 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000023 ; # computedFromStructure
+        sh:class cdbo:CDBO_0000200 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000024 ; # computedByMethod
+        sh:class cdbo:CDBO_0000720 ;
+        sh:minCount 1 ;
+    ] .
+
+cdbo:MDTunnelClusterRecordShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000713 ;
+    rdfs:label "MD Tunnel Cluster Record Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000030 ; # openProbability
+        sh:datatype xsd:float ;
+        sh:minCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000031 ; # nTotalFrames
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:minInclusive 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000032 ; # nOpenFrames
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000033 ; # probeRadiusAngstrom
+        sh:datatype xsd:float ;
+        sh:minCount 1 ;
+        sh:minExclusive 0.0 ;
+    ] .
+
+cdbo:TransportEventRecordShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000750 ;
+    rdfs:label "Ligand Transport Event Record Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000031 ; # transportsLigand
+        sh:class cdbo:CDBO_0000760 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000024 ; # computedByMethod
+        sh:class cdbo:CDBO_0000740 ; # LigandTransportMethod
+        sh:minCount 1 ;
+    ] .

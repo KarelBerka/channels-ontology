@@ -1,0 +1,197 @@
+# ============================================================================
+# ChannelsDB Ontology (CDBO) — Executable SPARQL Competency Questions
+# ============================================================================
+# Each query is separated by `# --- QUERY: <ID> | <Title> ---` so that
+# scripts/validate_ontology.py can execute and assert results against
+# examples/golden_examples.ttl + cdbo.ttl.
+# ============================================================================
+
+# --- QUERY: CQ1 | Classify all Channels into Tunnels vs. Pores ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?channel ?label ?category ?specificTypeLabel ?structureLabel ?lengthA ?bottleneckR
+WHERE {
+  ?channel rdf:type ?specificType .
+  ?specificType rdfs:subClassOf* cdbo:CDBO_0000010 .
+  FILTER (?specificType != cdbo:CDBO_0000010)
+  FILTER NOT EXISTS {
+    ?channel rdf:type ?subType .
+    ?subType rdfs:subClassOf+ ?specificType .
+  }
+  BIND (
+    IF(EXISTS { ?specificType rdfs:subClassOf* cdbo:CDBO_0000011 }, "Tunnel",
+      IF(EXISTS { ?specificType rdfs:subClassOf* cdbo:CDBO_0000030 }, "Pore", "ChannelSystem"))
+    AS ?category
+  )
+  ?channel rdfs:label ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  ?specificType rdfs:label ?specificTypeLabel .
+  FILTER (lang(?specificTypeLabel) = "en")
+  ?channel cdbo:CDBO_1000001 ?structure .
+  ?structure rdfs:label ?structureLabel .
+  FILTER (lang(?structureLabel) = "en" || lang(?structureLabel) = "")
+  OPTIONAL { ?channel cdbo:CDBO_2000001 ?lengthA . }
+  OPTIONAL { ?channel cdbo:CDBO_2000002 ?bottleneckR . }
+}
+ORDER BY ?category ?label
+
+
+# --- QUERY: CQ2 | Membrane-Oriented & Lipid-Facing Tunnels ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?tunnel ?label ?zoneLabel ?hydropathy ?bottleneckR
+WHERE {
+  ?tunnel rdf:type/rdfs:subClassOf* cdbo:CDBO_0000020 . # MembraneOrientedTunnel
+  ?tunnel rdfs:label ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  ?tunnel cdbo:CDBO_1000011 ?zone .
+  ?zone rdf:type/rdfs:subClassOf* cdbo:CDBO_0000300 .
+  ?zone rdfs:label ?zoneLabel .
+  FILTER (lang(?zoneLabel) = "en" || lang(?zoneLabel) = "")
+  OPTIONAL { ?tunnel cdbo:CDBO_2000020 ?hydropathy . }
+  OPTIONAL { ?tunnel cdbo:CDBO_2000002 ?bottleneckR . }
+}
+ORDER BY DESC(?hydropathy)
+
+
+# --- QUERY: CQ3 | Physically Validated Transmembrane Pores & Gating States ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?pore ?label ?stateLabel ?stoich ?bottleneckR ?freeR ?tmSegs
+WHERE {
+  ?pore rdf:type/rdfs:subClassOf* cdbo:CDBO_0000031 . # TransmembranePore
+  ?pore cdbo:CDBO_1000016/rdf:type cdbo:CDBO_0000411 . # PhysicallyValidatedChannel
+  ?pore rdfs:label ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  OPTIONAL {
+    ?pore cdbo:CDBO_1000015 ?state .
+    ?state rdfs:label ?stateLabel .
+    FILTER (lang(?stateLabel) = "en" || lang(?stateLabel) = "")
+  }
+  OPTIONAL { ?pore cdbo:CDBO_2000072 ?stoich . }
+  OPTIONAL { ?pore cdbo:CDBO_2000002 ?bottleneckR . }
+  OPTIONAL { ?pore cdbo:CDBO_2000003 ?freeR . }
+  OPTIONAL { ?pore cdbo:CDBO_2000010 ?tmSegs . }
+}
+ORDER BY DESC(?bottleneckR)
+
+
+# --- QUERY: CQ4 | Key Functional Residues (Bottleneck, Gating, Selectivity Filter) ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?channelLabel ?uniprot ?pos ?resName ?chain ?roleLabel ?occupancy
+WHERE {
+  ?channel cdbo:CDBO_1000013 ?contact .
+  ?channel rdfs:label ?channelLabel .
+  FILTER (lang(?channelLabel) = "en" || lang(?channelLabel) = "")
+  ?contact cdbo:CDBO_1000014 ?roleNode .
+  ?roleNode rdf:type ?roleClass .
+  VALUES ?roleClass {
+    cdbo:CDBO_0000212 # BottleneckResidueRole
+    cdbo:CDBO_0000213 # GatingResidueRole
+    cdbo:CDBO_0000214 # SelectivityFilterResidueRole
+    cdbo:CDBO_0000217 # TransportBarrierResidueRole
+  }
+  ?roleClass rdfs:label ?roleLabel .
+  FILTER (lang(?roleLabel) = "en")
+  ?contact cdbo:CDBO_2000065 ?resName ;
+           cdbo:CDBO_2000063 ?chain .
+  OPTIONAL { ?contact cdbo:CDBO_2000060 ?uniprot . }
+  OPTIONAL { ?contact cdbo:CDBO_2000061 ?pos . }
+  OPTIONAL { ?contact cdbo:CDBO_2000067 ?occupancy . }
+}
+ORDER BY ?channelLabel ?pos
+
+
+# --- QUERY: CQ5 | Low-Barrier Ligand Transport Events (CaverDockKB) ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?channelLabel ?ligandName ?ccdId ?eBound ?eMax ?eABind ?hasClash
+WHERE {
+  ?channel cdbo:CDBO_1000032 ?event .
+  ?event rdf:type/rdfs:subClassOf* cdbo:CDBO_0000750 .
+  ?channel rdfs:label ?channelLabel .
+  FILTER (lang(?channelLabel) = "en" || lang(?channelLabel) = "")
+  ?event cdbo:CDBO_1000031 ?ligand .
+  ?ligand rdfs:label ?ligandName .
+  FILTER (lang(?ligandName) = "en" || lang(?ligandName) = "")
+  OPTIONAL { ?ligand cdbo:CDBO_2000076 ?ccdId . }
+  OPTIONAL { ?event cdbo:CDBO_2000050 ?eBound . }
+  OPTIONAL { ?event cdbo:CDBO_2000051 ?eMax . }
+  ?event cdbo:CDBO_2000053 ?eABind .
+  OPTIONAL { ?event cdbo:CDBO_2000056 ?hasClash . }
+  FILTER (?eABind < 5.0 && (!BOUND(?hasClash) || ?hasClash = false))
+}
+ORDER BY ?eABind
+
+
+# --- QUERY: CQ6 | Multi-Modality MD Dynamics + AQUA-DUCT Flux Superclusters ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?superLabel ?mdId ?openProb ?aqId ?influxRate ?outfluxRate ?asymmetry
+WHERE {
+  ?super rdf:type cdbo:CDBO_0000715 ; # SuperclusterRecord
+         rdfs:label ?superLabel ;
+         cdbo:CDBO_1000026 ?mdRec ;   # hasMemberPathway
+         cdbo:CDBO_1000027 ?aqRec .   # correspondsToPathway
+  FILTER (lang(?superLabel) = "en" || lang(?superLabel) = "")
+  ?mdRec rdf:type cdbo:CDBO_0000713 ; # MDTunnelClusterRecord
+         cdbo:CDBO_2000073 ?mdId ;
+         cdbo:CDBO_2000030 ?openProb .
+  ?aqRec rdf:type cdbo:CDBO_0000714 ; # SolventClusterRecord
+         cdbo:CDBO_2000073 ?aqId ;
+         cdbo:CDBO_2000040 ?influxRate ;
+         cdbo:CDBO_2000041 ?outfluxRate ;
+         cdbo:CDBO_2000042 ?asymmetry .
+}
+
+
+# --- QUERY: CQ7 | Cross-Structure Canonical Tunnel Identity Unification ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?canonicalName ?tunnelHash ?uniprot (COUNT(DISTINCT ?rec) AS ?recordCount)
+WHERE {
+  ?canon rdf:type cdbo:CDBO_0000700 ;
+         cdbo:CDBO_2000070 ?canonicalName ;
+         cdbo:CDBO_2000071 ?tunnelHash ;
+         cdbo:CDBO_2000060 ?uniprot .
+  ?channel cdbo:CDBO_1000020 ?canon .
+  ?rec cdbo:CDBO_1000022 ?channel .
+}
+GROUP BY ?canonicalName ?tunnelHash ?uniprot
+ORDER BY DESC(?recordCount) ?canonicalName
+
+
+# --- QUERY: CQ8 | Inter-Active-Site, Ribosomal & Non-Membrane Soluble Channels ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?channel ?label ?clsLabel
+WHERE {
+  ?channel rdf:type ?cls .
+  VALUES ?cls {
+    cdbo:CDBO_0000018 # InterActiveSiteTunnel
+    cdbo:CDBO_0000019 # RibosomalExitTunnel
+    cdbo:CDBO_0000038 # SolublePore
+  }
+  ?channel rdfs:label ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  ?cls rdfs:label ?clsLabel .
+  FILTER (lang(?clsLabel) = "en")
+}
+ORDER BY ?clsLabel

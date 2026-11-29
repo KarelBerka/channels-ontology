@@ -1,0 +1,235 @@
+# ============================================================================
+# ChannelsDB Ontology (CDBO) — Crosswalk & Mapping Specification
+# ============================================================================
+# Maps legacy ChannelsDB 2.0 JSON vocabularies, ChannelsDB 3.0 relational/bundle
+# schemas (schema_draft.sql / .cdb3), TmAlphaFold-MOLE verdicts, and
+# tunnel_nomenclature classes onto authoritative CDBO ontology IRIs.
+# ============================================================================
+
+ontology_prefix: "cdbo"
+ontology_base_iri: "https://w3id.org/channelsdb/ontology/"
+version: "0.1.0"
+
+# ----------------------------------------------------------------------------
+# 1. ChannelsDB 2.0 Legacy Group Decomposition
+#    (Separates conflated legacy JSON keys into orthogonal ontology axes)
+# ----------------------------------------------------------------------------
+channelsdb_v2_groups:
+  CSATunnels_MOLE:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000731"       # McsaCatalyticSiteOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  CSATunnels_Caver:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000731"       # McsaCatalyticSiteOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  CofactorTunnels_MOLE:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000732"       # CofactorOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  CofactorTunnels_Caver:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000732"       # CofactorOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  ProcognateTunnels_MOLE:
+    channel_class: "cdbo:CDBO_0000013"         # SubstrateAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000733"       # ProCognateLigandOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  ProcognateTunnels_Caver:
+    channel_class: "cdbo:CDBO_0000013"         # SubstrateAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000733"       # ProCognateLigandOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  ReviewedChannels_MOLE:
+    channel_class: "cdbo:CDBO_0000010"         # BiomacromolecularChannel (refine by annotation)
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000736"       # LiteratureReviewedOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  ReviewedChannels_Caver:
+    channel_class: "cdbo:CDBO_0000010"         # BiomacromolecularChannel (refine by annotation)
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000736"       # LiteratureReviewedOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  TransmembranePores_MOLE:
+    channel_class: "cdbo:CDBO_0000031"         # TransmembranePore
+    record_class: "cdbo:CDBO_0000712"          # TransmembranePoreRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000735"       # MembraneAxisOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  TransmembranePores_Caver:
+    channel_class: "cdbo:CDBO_0000031"         # TransmembranePore
+    record_class: "cdbo:CDBO_0000712"          # TransmembranePoreRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000735"       # MembraneAxisOrigin
+    structure_source: "cdbo:CDBO_0000761"      # ExperimentalStructureSource
+  AlphaFillTunnels_MOLE:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000721"          # MOLE2DetectionMethod
+    origin_strategy: "cdbo:CDBO_0000732"       # CofactorOrigin
+    structure_source: "cdbo:CDBO_0000763"      # AlphaFillStructureSource
+  AlphaFillTunnels_Caver:
+    channel_class: "cdbo:CDBO_0000012"         # EnzymeAccessTunnel
+    record_class: "cdbo:CDBO_0000711"          # StaticTunnelRecord
+    method_class: "cdbo:CDBO_0000722"          # Caver3StaticDetectionMethod
+    origin_strategy: "cdbo:CDBO_0000732"       # CofactorOrigin
+    structure_source: "cdbo:CDBO_0000763"      # AlphaFillStructureSource
+
+channelsdb_v2_types:
+  Tunnel: "cdbo:CDBO_0000011"
+  Pore: "cdbo:CDBO_0000030"
+  Path: "cdbo:CDBO_0000010"
+
+channelsdb_v2_properties:
+  Length: "cdbo:CDBO_2000001"
+  BottleneckRadius: "cdbo:CDBO_2000002"
+  FreeRadius: "cdbo:CDBO_2000003"
+  Curvature: "cdbo:CDBO_2000007"
+  Hydropathy: "cdbo:CDBO_2000020"
+  Hydrophobicity: "cdbo:CDBO_2000021"
+  Polarity: "cdbo:CDBO_2000022"
+  Charge: "cdbo:CDBO_2000023"
+  NumPositives: "cdbo:CDBO_2000024"
+  NumNegatives: "cdbo:CDBO_2000025"
+  Mutability: "cdbo:CDBO_2000026"
+
+# ----------------------------------------------------------------------------
+# 2. ChannelsDB 3.0 Relational Schema (schema_draft.sql / .cdb3) Mapping
+# ----------------------------------------------------------------------------
+channelsdb_v3_pathway_modality:
+  static_tunnel: "cdbo:CDBO_0000711"               # StaticTunnelRecord
+  transmembrane_pore: "cdbo:CDBO_0000712"          # TransmembranePoreRecord
+  md_tunnel_cluster: "cdbo:CDBO_0000713"           # MDTunnelClusterRecord
+  aquaduct_cluster: "cdbo:CDBO_0000714"            # SolventClusterRecord
+  transporttools_supercluster: "cdbo:CDBO_0000715" # SuperclusterRecord
+
+channelsdb_v3_computation_method:
+  mole2: "cdbo:CDBO_0000721"                       # MOLE2DetectionMethod
+  caver3_static: "cdbo:CDBO_0000722"               # Caver3StaticDetectionMethod
+  caver3_md: "cdbo:CDBO_0000723"                   # Caver3MDDetectionMethod
+  tmalphafold_mole: "cdbo:CDBO_0000724"            # TmAlphaFoldMOLEMethod
+  aquaduct: "cdbo:CDBO_0000725"                    # AquaDuctTrackingMethod
+  transporttools: "cdbo:CDBO_0000726"              # TransportToolsSuperclusteringMethod
+  caverdockkb: "cdbo:CDBO_0000741"                 # CaverDockMethod
+  md_ligand_tracking: "cdbo:CDBO_0000745"          # UnbiasedMDTransportMethod
+  plm_predictor: "cdbo:CDBO_0000728"               # PLMLiningPredictionMethod
+
+channelsdb_v3_origin_type:
+  csa: "cdbo:CDBO_0000731"                         # McsaCatalyticSiteOrigin
+  cofactor: "cdbo:CDBO_0000732"                    # CofactorOrigin
+  procognate: "cdbo:CDBO_0000733"                  # ProCognateLigandOrigin
+  fpocket: "cdbo:CDBO_0000734"                     # GeometricCavityOrigin
+  membrane_tmdet: "cdbo:CDBO_0000735"              # MembraneAxisOrigin
+  reviewed: "cdbo:CDBO_0000736"                    # LiteratureReviewedOrigin
+  aquaduct_object: "cdbo:CDBO_0000737"             # AquaDuctObjectOrigin
+  manual: "cdbo:CDBO_0000738"                      # ManualOrigin
+
+channelsdb_v3_structure_kind:
+  pdb_experimental: "cdbo:CDBO_0000761"            # ExperimentalStructureSource
+  alphafold: "cdbo:CDBO_0000762"                   # AlphaFoldStructureSource
+  alphafill: "cdbo:CDBO_0000763"                   # AlphaFillStructureSource
+  tmalphafold: "cdbo:CDBO_0000764"                 # TmAlphaFoldStructureSource
+  md_ensemble: "cdbo:CDBO_0000765"                 # MDEnsembleStructureSource
+  md_representative_frame: "cdbo:CDBO_0000766"     # MDRepresentativeFrameSource
+  user_model: "cdbo:CDBO_0000767"                  # UserModelStructureSource
+
+channelsdb_v3_residue_role:
+  lining: "cdbo:CDBO_0000211"                      # LiningResidueRole
+  bottleneck: "cdbo:CDBO_0000212"                  # BottleneckResidueRole
+  gating: "cdbo:CDBO_0000213"                      # GatingResidueRole
+  pore_filter: "cdbo:CDBO_0000214"                 # SelectivityFilterResidueRole
+  mouth_entry: "cdbo:CDBO_0000215"                 # MouthEntryResidueRole
+  catalytic_start: "cdbo:CDBO_0000216"             # CatalyticOriginResidueRole
+  barrier_emax: "cdbo:CDBO_0000217"                # TransportBarrierResidueRole
+
+channelsdb_v3_transport_method:
+  caverdock_lb: "cdbo:CDBO_0000742"                # CaverDockLowerBoundMethod
+  caverdock_contiguous: "cdbo:CDBO_0000743"        # CaverDockContiguousMethod
+  caverdock_smoothed: "cdbo:CDBO_0000744"          # CaverDockSmoothedMethod
+  aquaduct_md: "cdbo:CDBO_0000725"                 # AquaDuctTrackingMethod
+  unbiased_md: "cdbo:CDBO_0000745"                 # UnbiasedMDTransportMethod
+  ramd: "cdbo:CDBO_0000746"                        # RAMDTransportMethod
+  metadynamics: "cdbo:CDBO_0000747"                # MetadynamicsTransportMethod
+  umbrella_sampling: "cdbo:CDBO_0000748"           # UmbrellaSamplingTransportMethod
+  steered_md: "cdbo:CDBO_0000749"                  # SteeredMDTransportMethod
+
+channelsdb_v3_transport_direction:
+  IN: "cdbo:CDBO_0000601"                          # InfluxTransport
+  OUT: "cdbo:CDBO_0000602"                         # EgressTransport
+  BIDIRECTIONAL: "cdbo:CDBO_0000603"               # BidirectionalTransport
+  PASSING: "cdbo:CDBO_0000604"                     # PassingPermeation
+
+# ----------------------------------------------------------------------------
+# 3. TmAlphaFold-MOLE (tmalphafold_mole/scoring.py) Mapping
+# ----------------------------------------------------------------------------
+tmalphafold_pore_verdicts:
+  open_pore:
+    conformational_state: "cdbo:CDBO_0000401"      # OpenState
+    validation_verdict: "cdbo:CDBO_0000411"        # PhysicallyValidatedChannel
+  tight_or_loop_pinched_pore:
+    conformational_state: "cdbo:CDBO_0000402"      # ConstrictedLoopPinchedState
+    validation_verdict: "cdbo:CDBO_0000411"        # PhysicallyValidatedChannel
+  occluded_or_gated_pore:
+    conformational_state: "cdbo:CDBO_0000403"      # ClosedOccludedState
+    validation_verdict: "cdbo:CDBO_0000411"        # PhysicallyValidatedChannel
+  surface_artifact:
+    validation_verdict: "cdbo:CDBO_0000412"        # SurfaceArtifactPath
+  partial_non_spanning:
+    validation_verdict: "cdbo:CDBO_0000413"        # PartialNonSpanningPath
+
+tmalphafold_tunnel_exit_classes:
+  membrane_core:
+    tunnel_class: "cdbo:CDBO_0000021"              # MembraneCoreTunnel
+    exit_zone: "cdbo:CDBO_0000303"                 # MembraneHydrocarbonCoreZone
+  membrane_interface:
+    tunnel_class: "cdbo:CDBO_0000022"              # MembraneInterfaceTunnel
+    exit_zone: "cdbo:CDBO_0000304"                 # MembraneInterfaceZone
+  membrane_interface_extracellular:
+    tunnel_class: "cdbo:CDBO_0000022"              # MembraneInterfaceTunnel
+    exit_zone: "cdbo:CDBO_0000305"                 # ExtracellularMembraneInterfaceZone
+  membrane_interface_intracellular:
+    tunnel_class: "cdbo:CDBO_0000022"              # MembraneInterfaceTunnel
+    exit_zone: "cdbo:CDBO_0000306"                 # IntracellularMembraneInterfaceZone
+  extracellular:
+    tunnel_class: "cdbo:CDBO_0000025"              # ExtracellularFacingTunnel
+    exit_zone: "cdbo:CDBO_0000301"                 # ExtracellularAqueousZone
+  intracellular:
+    tunnel_class: "cdbo:CDBO_0000026"              # IntracellularFacingTunnel
+    exit_zone: "cdbo:CDBO_0000302"                 # IntracellularAqueousZone
+
+# ----------------------------------------------------------------------------
+# 4. Tunnel Nomenclature (tunnel_nomenclature/) Mapping
+# ----------------------------------------------------------------------------
+tunnel_nomenclature_stoichiometry:
+  "1x": "cdbo:CDBO_0000221"                        # IntraSubunitArchitecture
+  "2x": "cdbo:CDBO_0000224"                        # HomoOligomericInterfaceArchitecture
+  "3x": "cdbo:CDBO_0000223"                        # HomoOligomericAxialArchitecture
+  "4x": "cdbo:CDBO_0000223"                        # HomoOligomericAxialArchitecture
+  "Hetero-2x": "cdbo:CDBO_0000225"                 # HeteroOligomericArchitecture
+
+tunnel_nomenclature_canonical_classes:
+  T2a: "cdbo:CDBO_0000022"                         # MembraneInterfaceTunnel (CYP 2a)
+  T2b: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2b)
+  T2c: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2c)
+  T2e: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2e)
+  T2f: "cdbo:CDBO_0000022"                         # MembraneInterfaceTunnel (CYP 2f)
+  T2ac: "cdbo:CDBO_0000013"                        # SubstrateAccessTunnel (CYP 2ac)
+  TS: "cdbo:CDBO_0000015"                          # SolventTunnel (CYP solvent/water channel)
+  TW: "cdbo:CDBO_0000015"                          # SolventTunnel (CYP water channel W)
+  Tp1: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p1)
+  Tp2: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p2)
+  Tp3: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p3)
+  P-Central: "cdbo:CDBO_0000032"                   # IonChannelPore (Central axial pore)

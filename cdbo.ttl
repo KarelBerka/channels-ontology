@@ -1,0 +1,1563 @@
+@prefix cdbo:     <https://w3id.org/channelsdb/ontology/> .
+@prefix obo:      <http://purl.obolibrary.org/obo/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+
+# ============================================================================
+# ChannelsDB Ontology (CDBO) — Biomacromolecular Channels, Tunnels, and Pores
+# ============================================================================
+# Upper-level alignment: Basic Formal Ontology (BFO), Relation Ontology (RO),
+# Information Artifact Ontology (IAO), Gene Ontology (GO), ChEBI, PATO, UO.
+#
+# Core ontological distinction:
+#   - Biomacromolecular Void Spaces (cavities, pockets, channels, tunnels, pores)
+#     are immaterial 3D sites (BFO:0000029) bounded by macromolecular atoms.
+#   - Channel-forming proteins / lining walls are material entities (BFO:0000040).
+#   - Molecular transport & gating are biological processes (BFO:0000015).
+#   - Computed pathway records, canonical identities & bundles are information
+#     content entities (IAO:0000030).
+# ============================================================================
+
+<https://w3id.org/channelsdb/ontology>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/channelsdb/ontology/releases/0.1.0/cdbo.ttl> ;
+    owl:versionInfo "0.1.0-draft" ;
+    dcterms:title "ChannelsDB Ontology (CDBO): Ontology of Biomacromolecular Void Spaces, Channels, Tunnels, and Pores"@en ;
+    dcterms:title "Ontologie ChannelsDB (CDBO): Ontologie biomakromolekulárních prázdných prostorů, kanálů, tunelů a pórů"@cs ;
+    dcterms:description "An OWL 2 DL, BFO-aligned domain ontology formally describing biomacromolecular void spaces—specifically channels (general umbrella term), tunnels, pores, cavities, and pockets—together with their anatomical sub-regions, lining residue roles, membrane topology, oligomeric architecture, conformational gating states, molecular dynamics ensembles, solvent/ligand transport events, and computational provenance for ChannelsDB 2.0/3.0."@en ;
+    dcterms:description "Formální OWL 2 DL ontologie sladěná s BFO pro popis prázdných prostorů v biomakromolekulách — zejména kanálů (zastřešující pojem), tunelů, pórů, dutin a kapes — včetně jejich anatomických částí, rolí lemujících reziduí, membránové topologie, oligomerní architektury, konformačních stavů, molekulárních dynamik, transportu rozpouštědla a ligandů a výpočetní provenience pro ChannelsDB 2.0/3.0."@cs ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator "ChannelsDB / MOLE Development Team" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    oboInOwl:default-namespace "channelsdb_ontology" ;
+    skos:scopeNote "Follows the structural bioinformatics convention established in Pravda et al. (BMC Bioinformatics 2014; NAR 2018) and Špačková et al. (NAR 2024): 'channel' is the general umbrella term encompassing both 'tunnels' (connecting an internal region to the exterior or two internal active sites) and 'pores' (traversing completely through a biomacromolecule between two exterior surfaces)."@en .
+
+# ============================================================================
+# External OBO / BFO / RO / IAO / GO / ChEBI / PATO / UO Reference Declarations
+# (All IRIs verified against EMBL-EBI OLS v4)
+# ============================================================================
+
+obo:BFO_0000015 a owl:Class ; rdfs:label "process"@en .
+obo:BFO_0000019 a owl:Class ; rdfs:label "quality"@en .
+obo:BFO_0000023 a owl:Class ; rdfs:label "role"@en .
+obo:BFO_0000029 a owl:Class ; rdfs:label "site"@en ; rdfs:subClassOf obo:BFO_0000141 .
+obo:BFO_0000040 a owl:Class ; rdfs:label "material entity"@en .
+obo:BFO_0000141 a owl:Class ; rdfs:label "immaterial entity"@en .
+
+obo:IAO_0000030 a owl:Class ; rdfs:label "information content entity"@en .
+obo:IAO_0000109 a owl:Class ; rdfs:label "measurement datum"@en ; rdfs:subClassOf obo:IAO_0000030 .
+
+obo:GO_0005576 a owl:Class ; rdfs:label "extracellular region"@en .
+obo:GO_0005622 a owl:Class ; rdfs:label "intracellular anatomical structure"@en .
+obo:GO_0016020 a owl:Class ; rdfs:label "membrane"@en .
+obo:GO_0006810 a owl:Class ; rdfs:label "transport"@en ; rdfs:subClassOf obo:BFO_0000015 .
+obo:GO_0015267 a owl:Class ; rdfs:label "channel activity"@en .
+obo:GO_0022857 a owl:Class ; rdfs:label "transmembrane transporter activity"@en .
+obo:GO_0032991 a owl:Class ; rdfs:label "protein-containing complex"@en .
+obo:GO_0034702 a owl:Class ; rdfs:label "monoatomic ion channel complex"@en .
+
+obo:CHEBI_24431 a owl:Class ; rdfs:label "chemical entity"@en .
+obo:CHEBI_33694 a owl:Class ; rdfs:label "biomacromolecule"@en ; rdfs:subClassOf obo:CHEBI_24431 .
+obo:CHEBI_36080 a owl:Class ; rdfs:label "protein"@en ; rdfs:subClassOf obo:CHEBI_33694 .
+obo:CHEBI_15377 a owl:Class ; rdfs:label "water"@en ; rdfs:subClassOf obo:CHEBI_24431 .
+
+obo:PATO_0000122 a owl:Class ; rdfs:label "length"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0002390 a owl:Class ; rdfs:label "radius"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0001591 a owl:Class ; rdfs:label "curvature"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0001884 a owl:Class ; rdfs:label "hydrophobicity"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0002193 a owl:Class ; rdfs:label "electric charge"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0000610 a owl:Class ; rdfs:label "open"@en ; rdfs:subClassOf obo:BFO_0000019 .
+obo:PATO_0000608 a owl:Class ; rdfs:label "closed"@en ; rdfs:subClassOf obo:BFO_0000019 .
+
+obo:UO_0000019 a owl:Class ; rdfs:label "angstrom"@en .
+obo:UO_0000150 a owl:Class ; rdfs:label "nanosecond"@en .
+
+obo:BFO_0000050 a owl:ObjectProperty ; rdfs:label "part of"@en .
+obo:BFO_0000051 a owl:ObjectProperty ; rdfs:label "has part"@en .
+obo:RO_0001025  a owl:ObjectProperty ; rdfs:label "located in"@en .
+obo:RO_0000086  a owl:ObjectProperty ; rdfs:label "has quality"@en .
+obo:RO_0000087  a owl:ObjectProperty ; rdfs:label "has role"@en .
+obo:RO_0000057  a owl:ObjectProperty ; rdfs:label "has participant"@en .
+obo:RO_0002220  a owl:ObjectProperty ; rdfs:label "adjacent to"@en .
+obo:RO_0002000  a owl:ObjectProperty ; rdfs:label "2D boundary of"@en .
+obo:IAO_0000136 a owl:ObjectProperty ; rdfs:label "is about"@en .
+
+# ============================================================================
+# MODULE 1: Core Biomacromolecular Void Spaces (CDBO_0000001 - CDBO_0000049)
+# ============================================================================
+
+cdbo:CDBO_0000001 a owl:Class ;
+    oboInOwl:id "CDBO:0000001" ;
+    rdfs:subClassOf obo:BFO_0000029 ;
+    rdfs:label "biomacromolecular void space"@en , "biomakromolekulární prázdný prostor"@cs ;
+    skos:altLabel "macromolecular void"@en , "protein void space"@en ;
+    skos:definition "An immaterial three-dimensional spatial region (BFO site) bounded in whole or in part by the molecular surface of a biomacromolecule or macromolecular complex and unoccupied by its van der Waals atomic volume."@en ;
+    skos:definition "Nehmotná trojrozměrná prostorová oblast (BFO site) ohraničená zcela nebo zčásti molekulovým povrchem biomakromolekuly či makromolekulárního komplexu, neobsazená van der Waalsovým objemem jejích atomů."@cs .
+
+# --- 1.1 Internal Cavities / Voids (0 exterior openings at probe radius) ---
+
+cdbo:CDBO_0000002 a owl:Class ;
+    oboInOwl:id "CDBO:0000002" ;
+    rdfs:subClassOf cdbo:CDBO_0000001 ;
+    rdfs:label "internal cavity"@en , "vnitřní dutina"@cs ;
+    skos:altLabel "cavity"@en , "internal void"@en , "buried cavity"@en , "dutina"@cs ;
+    skos:definition "A biomacromolecular void space completely enclosed within the interior of a biomacromolecule without direct access to the exterior solvent at a given probe radius (zero exterior mouths)."@en ;
+    skos:definition "Biomakromolekulární prázdný prostor zcela uzavřený uvnitř makromolekuly bez přímého otevření do vnějšího prostředí při daném poloměru sondy (nulový počet vnějších ústí)."@cs .
+
+cdbo:CDBO_0000003 a owl:Class ;
+    oboInOwl:id "CDBO:0000003" ;
+    rdfs:subClassOf cdbo:CDBO_0000002 ;
+    rdfs:label "buried active site cavity"@en , "zanořená dutina aktivního místa"@cs ;
+    skos:definition "An internal cavity housing catalytic residues, a cofactor, or a buried ligand-binding site, typically connected to the exterior by one or more tunnels."@en ;
+    skos:definition "Vnitřní dutina obsahující katalytická rezidua, kofaktor nebo zanořené vazebné místo ligandu, zpravidla propojená s vnějším prostředím jedním či více tunely."@cs .
+
+cdbo:CDBO_0000004 a owl:Class ;
+    oboInOwl:id "CDBO:0000004" ;
+    rdfs:subClassOf cdbo:CDBO_0000002 ;
+    rdfs:label "intermediate reaction chamber"@en , "meziproduktová reakční komora"@cs ;
+    skos:definition "An internal cavity acting as a protected central chamber or junction between distinct catalytic sites or branching tunnels."@en ;
+    skos:definition "Vnitřní dutina sloužící jako chráněná centrální komora nebo křižovatka mezi oddělenými katalytickými místy či větvícími se tunely."@cs .
+
+cdbo:CDBO_0000005 a owl:Class ;
+    oboInOwl:id "CDBO:0000005" ;
+    rdfs:subClassOf cdbo:CDBO_0000002 ;
+    rdfs:label "packing void"@en , "sbalovací dutina"@cs ;
+    skos:altLabel "packing defect"@en ;
+    skos:definition "An enclosed internal cavity arising from imperfect atomic packing in a folded macromolecule, which may be empty or contain structurally ordered water molecules or gases."@en ;
+    skos:definition "Uzavřená vnitřní dutina vzniklá nedokonalým atomárním sbalením makromolekuly; může být prázdná nebo obsahovat strukturní molekuly vody či plynů."@cs .
+
+# --- 1.2 Surface Depressions (1 wide exterior opening, non-elongated) ---
+
+cdbo:CDBO_0000006 a owl:Class ;
+    oboInOwl:id "CDBO:0000006" ;
+    rdfs:subClassOf cdbo:CDBO_0000001 ;
+    rdfs:label "surface depression"@en , "povrchová prohlubeň"@cs ;
+    skos:definition "A concave invagination on the outer molecular surface directly exposed to exterior solvent through a single wide opening, lacking the elongated enclosed corridor geometry of a channel."@en ;
+    skos:definition "Konkávní vchlípenina na vnějším molekulovém povrchu přímo otevřená do okolního rozpouštědla jedním širokým ústím, postrádající protáhlou uzavřenou geometrii kanálu."@cs .
+
+cdbo:CDBO_0000007 a owl:Class ;
+    oboInOwl:id "CDBO:0000007" ;
+    rdfs:subClassOf cdbo:CDBO_0000006 ;
+    rdfs:label "pocket"@en , "kapsa"@cs ;
+    skos:altLabel "binding pocket"@en , "surface pocket"@en , "vazebná kapsa"@cs ;
+    skos:definition "A concave, relatively deep surface depression open to the exterior solvent via a single mouth whose cross-section is comparable to or smaller than its interior breadth, commonly serving as an orthosteric or allosteric ligand-binding site."@en ;
+    skos:definition "Konkávní, relativně hluboká povrchová prohlubeň otevřená do rozpouštědla jediným ústím, často sloužící jako ortosterické nebo alosterické vazebné místo ligandu."@cs .
+
+cdbo:CDBO_0000008 a owl:Class ;
+    oboInOwl:id "CDBO:0000008" ;
+    rdfs:subClassOf cdbo:CDBO_0000006 ;
+    rdfs:label "cleft"@en , "štěrbina"@cs ;
+    skos:altLabel "groove"@en , "surface groove"@en , "rýha"@cs , "žlábek"@cs ;
+    skos:definition "An elongated, shallow, solvent-exposed furrow along the macromolecular surface (e.g., nucleic-acid- or peptide-binding groove) open along its length rather than radially enclosed."@en ;
+    skos:definition "Protáhlá mělká rýha na povrchu makromolekuly otevřená podél své délky do rozpouštědla (např. vazebný žlábek pro DNA či peptidy), nikoli radiálně uzavřená."@cs .
+
+# --- 1.3 Biomacromolecular Channel (Umbrella Term: Tunnels + Pores) ---
+
+cdbo:CDBO_0000010 a owl:Class ;
+    oboInOwl:id "CDBO:0000010" ;
+    rdfs:subClassOf cdbo:CDBO_0000001 ,
+        [ a owl:Restriction ;
+          owl:onProperty cdbo:CDBO_1000001 ; # hostedIn
+          owl:someValuesFrom cdbo:CDBO_0000200 # MacromolecularStructure
+        ] ;
+    rdfs:label "biomacromolecular channel"@en , "biomakromolekulární kanál"@cs ;
+    skos:prefLabel "channel"@en , "kanál"@cs ;
+    skos:altLabel "molecular channel"@en , "transport pathway"@en , "protein channel void"@en , "transportní cesta"@cs ;
+    skos:definition "An elongated, radially enclosed biomacromolecular void pathway characterized by a centerline axis, cross-sectional radius profile, lining residues, and at least one bottleneck constriction, capable of mediating the transit of ions, solvent, gases, small molecules, or biopolymers. Encompasses both tunnels and pores."@en ;
+    skos:definition "Protáhlá, radiálně ohraničená prázdná cesta uvnitř nebo skrz biomakromolekulu charakterizovaná středovou osou, profilem poloměrů, lemujícími rezidui a alespoň jedním zúžením (bottleneckem), schopná zprostředkovávat průchod iontů, rozpouštědla, plynů, malých molekul či biopolymerů. Zastřešující pojem zahrnující tunely i póry."@cs ;
+    skos:scopeNote "Do not confuse this immaterial void pathway (BFO:0000029 site) with the material channel-forming protein complex (e.g., GO:0034702 monoatomic ion channel complex, BFO:0000040 material entity) that hosts and bounds it."@en ;
+    skos:relatedMatch obo:GO_0015267 .
+
+# --- 1.4 Tunnels (Interior <-> Exterior OR Interior <-> Interior) ---
+
+cdbo:CDBO_0000011 a owl:Class ;
+    oboInOwl:id "CDBO:0000011" ;
+    rdfs:subClassOf cdbo:CDBO_0000010 ,
+        [ a owl:Restriction ;
+          owl:onProperty cdbo:CDBO_1000004 ; # hasOrigin
+          owl:someValuesFrom cdbo:CDBO_0000101 # ChannelOrigin
+        ] ;
+    rdfs:label "tunnel"@en , "tunel"@cs ;
+    skos:altLabel "protein tunnel"@en , "biomacromolecular tunnel"@en , "access tunnel"@en , "proteinový tunel"@cs ;
+    skos:definition "A biomacromolecular channel that connects an internal region or cavity (such as a buried active site, cofactor, or catalytic chamber) either to the exterior molecular surface (bulk solvent or lipid bilayer, with one exterior mouth) or to a second distinct internal cavity (inter-active-site tunnel)."@en ;
+    skos:definition "Biomakromolekulární kanál propojující vnitřní oblast či dutinu (např. zanořené aktivní místo, kofaktor nebo katalytickou komoru) buď s vnějším molekulovým povrchem (rozpouštědlem či lipidovou dvojvrstvou, s jedním vnějším ústím), nebo s druhou oddělenou vnitřní dutinou (mezimístní tunel)."@cs ;
+    skos:scopeNote "Topologically distinct from a pore (CDBO:0000030), which traverses completely through a macromolecule between two exterior surfaces."@en .
+
+cdbo:CDBO_0000012 a owl:Class ;
+    oboInOwl:id "CDBO:0000012" ;
+    rdfs:subClassOf cdbo:CDBO_0000011 ;
+    rdfs:label "enzyme access tunnel"@en , "enzymový přístupový tunel"@cs ;
+    skos:altLabel "catalytic access tunnel"@en , "active-site tunnel"@en ;
+    skos:definition "A tunnel connecting a buried enzymatic active site or cofactor cavity to the exterior environment, regulating substrate access, product egress, solvent exchange, or reaction selectivity."@en ;
+    skos:definition "Tunel propojující zanořené aktivní místo enzymu či kofaktorovou dutinu s vnějším prostředím a regulující přístup substrátů, odchod produktů, výměnu rozpouštědla nebo reakční selektivitu."@cs .
+
+cdbo:CDBO_0000013 a owl:Class ;
+    oboInOwl:id "CDBO:0000013" ;
+    rdfs:subClassOf cdbo:CDBO_0000012 ;
+    rdfs:label "substrate access tunnel"@en , "tunel pro přístup substrátu"@cs ;
+    skos:altLabel "substrate tunnel"@en , "substrate channel"@en ;
+    skos:definition "An enzyme access tunnel that serves primarily for the entry (influx) of substrates or small-molecule ligands from the exterior environment into the buried active site."@en ;
+    skos:definition "Enzymový přístupový tunel sloužící primárně ke vstupu (influxu) substrátů nebo nízkomolekulárních ligandů z vnějšího prostředí do zanořeného aktivního místa."@cs .
+
+cdbo:CDBO_0000014 a owl:Class ;
+    oboInOwl:id "CDBO:0000014" ;
+    rdfs:subClassOf cdbo:CDBO_0000012 ;
+    rdfs:label "product egress tunnel"@en , "tunel pro výstup produktu"@cs ;
+    skos:altLabel "product release tunnel"@en , "product exit tunnel"@en ;
+    skos:definition "An enzyme access tunnel specialized for the release (egress) of reaction products from the buried active site to the exterior environment."@en ;
+    skos:definition "Enzymový přístupový tunel specializovaný na uvolňování (egres) reakčních produktů ze zanořeného aktivního místa do vnějšího prostředí."@cs .
+
+cdbo:CDBO_0000015 a owl:Class ;
+    oboInOwl:id "CDBO:0000015" ;
+    rdfs:subClassOf cdbo:CDBO_0000012 ;
+    rdfs:label "solvent tunnel"@en , "rozpouštědlový tunel"@cs ;
+    skos:altLabel "water tunnel"@en , "solvent channel"@en , "water channel"@en , "vodní tunel"@cs ;
+    skos:definition "A tunnel primarily mediating the controlled exchange of water or solvent molecules between an internal active site and bulk aqueous solvent (e.g., cytochrome P450 S and W channels)."@en ;
+    skos:definition "Tunel zprostředkovávající především řízenou výměnu molekul vody či rozpouštědla mezi vnitřním aktivním místem a vodným prostředím (např. kanály S a W u cytochromů P450)."@cs .
+
+cdbo:CDBO_0000016 a owl:Class ;
+    oboInOwl:id "CDBO:0000016" ;
+    rdfs:subClassOf cdbo:CDBO_0000012 ;
+    rdfs:label "gas tunnel"@en , "plynový tunel"@cs ;
+    skos:altLabel "gas channel"@en , "O2 tunnel"@en , "H2 tunnel"@en ;
+    skos:definition "A narrow, typically hydrophobic tunnel mediating the diffusion of small gaseous molecules (such as O2, CO, NO, H2, NH3, or CH4) to or from a buried redox/catalytic center (e.g., hydrogenases, myoglobin, oxidases)."@en ;
+    skos:definition "Úzký, typicky hydrofobní tunel umožňující difuzi malých plynných molekul (např. O2, CO, NO, H2, NH3 nebo CH4) k zanořenému redoxnímu či katalytickému centru."@cs .
+
+cdbo:CDBO_0000017 a owl:Class ;
+    oboInOwl:id "CDBO:0000017" ;
+    rdfs:subClassOf cdbo:CDBO_0000012 ;
+    rdfs:label "proton pathway"@en , "protonová dráha"@cs ;
+    skos:altLabel "water wire"@en , "proton tunnel"@en , "proton channel"@en ;
+    skos:definition "A polar tunnel lined by ionizable side chains and ordered water molecules supporting proton translocation via a Grotthuss hopping mechanism (e.g., D- and K-pathways in cytochrome c oxidase)."@en ;
+    skos:definition "Polární tunel lemovaný ionizovatelnými postranními řetězci a uspořádanými molekulami vody podporující přenos protonů Grotthussovým mechanismem."@cs .
+
+cdbo:CDBO_0000018 a owl:Class ;
+    oboInOwl:id "CDBO:0000018" ;
+    rdfs:subClassOf cdbo:CDBO_0000011 ;
+    rdfs:label "inter-active-site tunnel"@en , "mezimístní tunel"@cs ;
+    skos:altLabel "molecular tunnel"@en , "substrate-channeling tunnel"@en , "intramolecular tunnel"@en ;
+    skos:definition "A tunnel connecting two distinct buried active sites within a bifunctional enzyme or multienzyme complex, enabling direct substrate channeling of labile or toxic reaction intermediates without exposure to bulk solvent (e.g., indole tunnel in tryptophan synthase, ammonia tunnel in carbamoyl phosphate synthetase)."@en ;
+    skos:definition "Tunel propojující dvě oddělená zanořená aktivní místa v bifunkčním enzymu či multienzymovém komplexu, který umožňuje přímý přenos nestabilních či toxických meziproduktů bez jejich úniku do okolního rozpouštědla (např. indolový tunel v tryptofansyntáze)."@cs .
+
+cdbo:CDBO_0000019 a owl:Class ;
+    oboInOwl:id "CDBO:0000019" ;
+    rdfs:subClassOf cdbo:CDBO_0000011 ;
+    rdfs:label "ribosomal exit tunnel"@en , "ribozomální výstupní tunel"@cs ;
+    skos:altLabel "nascent polypeptide exit tunnel"@en ;
+    skos:definition "A macromolecular tunnel traversing the large ribosomal subunit from the peptidyl transferase center (PTC) to the solvent-exposed exit port, through which nascent polypeptide chains emerge during translation."@en ;
+    skos:definition "Makromolekulární tunel procházející velkou ribozomální podjednotkou z peptidyltransferázového centra (PTC) na vnější povrch ribozomu, kudy během translace vystupuje nascentní polypeptidový řetězec."@cs .
+
+# --- Membrane-Orientation Subclasses of Tunnel (OWL Defined Classes!) ---
+
+cdbo:CDBO_0000020 a owl:Class ;
+    oboInOwl:id "CDBO:0000020" ;
+    rdfs:subClassOf cdbo:CDBO_0000011 ;
+    rdfs:label "membrane-oriented tunnel"@en , "membránově orientovaný tunel"@cs ;
+    skos:altLabel "lipid-facing tunnel"@en , "membrane access tunnel"@en ;
+    skos:definition "A tunnel in a membrane-associated or transmembrane protein whose exterior mouth opens into either the hydrocarbon core or the phospholipid headgroup interface of a lipid bilayer."@en ;
+    skos:definition "Tunel v membránovém či periferním membránovém proteinu, jehož vnější ústí se otevírá do hydrofobního jádra nebo fosfolipidového rozhraní lipidové dvojvrstvy."@cs .
+
+cdbo:CDBO_0000021 a owl:Class ;
+    oboInOwl:id "CDBO:0000021" ;
+    rdfs:subClassOf cdbo:CDBO_0000020 ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            cdbo:CDBO_0000011
+            [ a owl:Restriction ;
+              owl:onProperty cdbo:CDBO_1000011 ; # opensToZone
+              owl:someValuesFrom cdbo:CDBO_0000303 # MembraneHydrocarbonCoreZone
+            ]
+        )
+    ] ;
+    rdfs:label "membrane-core tunnel"@en , "tunel ústící do jádra membrány"@cs ;
+    skos:altLabel "lipid-core tunnel"@en , "hydrocarbon-facing tunnel"@en ;
+    skos:definition "A membrane-oriented tunnel whose exterior mouth lies within the hydrocarbon core of the lipid bilayer (|z_exit| <= z_half - margin), enabling uptake or release of lipophilic ligands directly from the membrane (e.g., GPCR lateral lipid tunnels, CYP membrane-buried tunnels)."@en ;
+    skos:definition "Membránově orientovaný tunel, jehož vnější ústí leží uvnitř hydrofobního jádra lipidové dvojvrstvy (|z_exit| <= z_half - margin), což umožňuje příjem nebo uvolňování lipofilních ligandů přímo z membrány."@cs .
+
+cdbo:CDBO_0000022 a owl:Class ;
+    oboInOwl:id "CDBO:0000022" ;
+    rdfs:subClassOf cdbo:CDBO_0000020 ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            cdbo:CDBO_0000011
+            [ a owl:Restriction ;
+              owl:onProperty cdbo:CDBO_1000011 ; # opensToZone
+              owl:someValuesFrom cdbo:CDBO_0000304 # MembraneInterfaceZone
+            ]
+        )
+    ] ;
+    rdfs:label "membrane-interface tunnel"@en , "tunel ústící na rozhraní membrány"@cs ;
+    skos:altLabel "headgroup-facing tunnel"@en ;
+    skos:definition "A membrane-oriented tunnel whose exterior mouth opens into the phospholipid headgroup / water-membrane interfacial zone (z_half - inner_margin < |z_exit| <= z_half + outer_margin), common for amphiphilic substrates (e.g., CYP 2a/2f channels)."@en ;
+    skos:definition "Membránově orientovaný tunel, jehož vnější ústí se otevírá do zóny polárních hlaviček fosfolipidů na rozhraní membrány a vodné fáze (např. kanály 2a/2f u cytochromů P450)."@cs .
+
+cdbo:CDBO_0000023 a owl:Class ;
+    oboInOwl:id "CDBO:0000023" ;
+    rdfs:subClassOf cdbo:CDBO_0000021 ;
+    rdfs:label "lateral fenestration"@en , "laterální fenestrace"@cs ;
+    skos:altLabel "membrane fenestration"@en , "side portal"@en ;
+    skos:definition "A specialized membrane-core tunnel opening laterally from the central vestibule or pore cavity of a transmembrane channel into the surrounding lipid bilayer (e.g., voltage-gated Nav/Cav drug-access fenestrations, K2P channels)."@en ;
+    skos:definition "Specializovaný tunel otevírající se laterálně z centrálního vestibulu či dutiny transmembránového póru přímo do okolní lipidové dvojvrstvy (např. fenestrace napěťově řízených kanálů Nav/Cav)."@cs .
+
+cdbo:CDBO_0000024 a owl:Class ;
+    oboInOwl:id "CDBO:0000024" ;
+    rdfs:subClassOf cdbo:CDBO_0000011 ;
+    rdfs:label "aqueous-facing tunnel"@en , "tunel ústící do vodné fáze"@cs ;
+    skos:definition "A tunnel whose exterior mouth opens into a bulk aqueous cellular or extracellular environment outside the lipid bilayer."@en ;
+    skos:definition "Tunel, jehož vnější ústí se otevírá do vodného prostředí mimo lipidovou dvojvrstvu."@cs .
+
+cdbo:CDBO_0000025 a owl:Class ;
+    oboInOwl:id "CDBO:0000025" ;
+    rdfs:subClassOf cdbo:CDBO_0000024 ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            cdbo:CDBO_0000011
+            [ a owl:Restriction ;
+              owl:onProperty cdbo:CDBO_1000011 ; # opensToZone
+              owl:someValuesFrom cdbo:CDBO_0000301 # ExtracellularAqueousZone
+            ]
+        )
+    ] ;
+    rdfs:label "extracellular-facing tunnel"@en , "extracelulárně orientovaný tunel"@cs ;
+    skos:definition "An aqueous-facing tunnel whose exterior mouth opens into the extracellular or luminal aqueous compartment."@en ;
+    skos:definition "Tunel ústící do vodné fáze, jehož vnější ústí směřuje do extracelulárního či luminálního kompartmentu."@cs .
+
+cdbo:CDBO_0000026 a owl:Class ;
+    oboInOwl:id "CDBO:0000026" ;
+    rdfs:subClassOf cdbo:CDBO_0000024 ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            cdbo:CDBO_0000011
+            [ a owl:Restriction ;
+              owl:onProperty cdbo:CDBO_1000011 ; # opensToZone
+              owl:someValuesFrom cdbo:CDBO_0000302 # IntracellularAqueousZone
+            ]
+        )
+    ] ;
+    rdfs:label "intracellular-facing tunnel"@en , "intracelulárně orientovaný tunel"@cs ;
+    skos:definition "An aqueous-facing tunnel whose exterior mouth opens into the intracellular (cytoplasmic) aqueous compartment."@en ;
+    skos:definition "Tunel ústící do vodné fáze, jehož vnější ústí směřuje do intracelulárního (cytoplazmatického) kompartmentu."@cs .
+
+# --- 1.5 Pores (Exterior Surface <-> Exterior Surface) ---
+
+cdbo:CDBO_0000030 a owl:Class ;
+    oboInOwl:id "CDBO:0000030" ;
+    rdfs:subClassOf cdbo:CDBO_0000010 ,
+        [ a owl:Restriction ;
+          owl:onProperty cdbo:CDBO_1000005 ; # hasMouth
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+          owl:onClass cdbo:CDBO_0000102 # ChannelMouth
+        ] ;
+    rdfs:label "pore"@en , "pór"@cs ;
+    skos:altLabel "protein pore"@en , "through-going channel"@en , "biomacromolecular pore"@en , "proteinový pór"@cs ;
+    skos:definition "A biomacromolecular channel that passes completely through a biomacromolecule or macromolecular complex, connecting two distinct exterior surfaces via at least two exterior mouths."@en ;
+    skos:definition "Biomakromolekulární kanál procházející zcela skrz biomakromolekulu či makromolekulární komplex a propojující dva oddělené vnější povrchy prostřednictvím alespoň dvou vnějších ústí."@cs .
+
+cdbo:CDBO_0000031 a owl:Class ;
+    oboInOwl:id "CDBO:0000031" ;
+    rdfs:subClassOf cdbo:CDBO_0000030 ;
+    rdfs:label "transmembrane pore"@en , "transmembránový pór"@cs ;
+    skos:altLabel "transmembrane channel"@en , "membrane pore"@en , "transmembránový kanál"@cs ;
+    skos:definition "A pore spanning a biological lipid bilayer membrane and connecting two topologically separated aqueous compartments (e.g., extracellular and intracellular, or periplasm and cytoplasm)."@en ;
+    skos:definition "Pór prostupující biologickou lipidovou dvojvrstvou a propojující dva topologicky oddělené vodné kompartmenty (např. extracelulární a intracelulární prostor)."@cs ;
+    skos:relatedMatch obo:GO_0022857 , obo:GO_0016020 .
+
+cdbo:CDBO_0000032 a owl:Class ;
+    oboInOwl:id "CDBO:0000032" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "ion channel pore"@en , "pór iontového kanálu"@cs ;
+    skos:altLabel "ion-conducting pore"@en , "ionic pore"@en ;
+    skos:definition "A transmembrane pore specialized for the selective passive conduction of inorganic ions down their electrochemical gradient (e.g., K+, Na+, Ca2+, Cl- channels such as KcsA, Nav, Cav, TRP, ClC, Cys-loop, P2X)."@en ;
+    skos:definition "Transmembránový pór specializovaný na selektivní pasivní vedení anorganických iontů po jejich elektrochemickém gradientu (např. KcsA, Nav, Cav, TRP, ClC)."@cs ;
+    skos:relatedMatch obo:GO_0034702 .
+
+cdbo:CDBO_0000033 a owl:Class ;
+    oboInOwl:id "CDBO:0000033" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "water or neutral-solute channel pore"@en , "pór vodního či solutového kanálu"@cs ;
+    skos:altLabel "aquaporin pore"@en , "aquaglyceroporin pore"@en ;
+    skos:definition "A narrow transmembrane pore facilitating rapid, selective permeation of water and/or small neutral solutes (such as glycerol, urea, NH3, or H2O2) while excluding protons and ions (e.g., aquaporins AQP1-AQP12)."@en ;
+    skos:definition "Úzký transmembránový pór umožňující rychlý a selektivní průchod vody případně malých neutrálních solutů (glycerol, močovina) při současném blokování protonů a iontů (např. akvaporiny)."@cs .
+
+cdbo:CDBO_0000034 a owl:Class ;
+    oboInOwl:id "CDBO:0000034" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "porin beta-barrel pore"@en , "porinový beta-barel pór"@cs ;
+    skos:altLabel "outer membrane porin pore"@en , "VDAC pore"@en ;
+    skos:definition "A wide transmembrane pore enclosed by a transmembrane beta-barrel fold in bacterial outer membranes, mitochondria, or plastids (e.g., OmpF, OmpC, LamB, VDAC, TolC)."@en ;
+    skos:definition "Široký transmembránový pór ohraničený transmembránovým beta-barelem ve vnější membráně bakterií, mitochondrií či plastidů (např. OmpF, VDAC, TolC)."@cs .
+
+cdbo:CDBO_0000035 a owl:Class ;
+    oboInOwl:id "CDBO:0000035" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "transporter translocation pathway"@en , "translokační dráha transportéru"@cs ;
+    skos:altLabel "alternating-access pathway"@en , "carrier translocation pore"@en ;
+    skos:definition "A transmembrane translocation pathway within a carrier or active transporter (e.g., MFS/SLC, ABC, P-type ATPase) that typically alternates between inward-facing, occluded, and outward-facing conformational states rather than remaining continuously open across the membrane."@en ;
+    skos:definition "Transmembránová translokační dráha v přenašečích a aktivních transportérech (např. MFS/SLC, ABC), která typicky střídá dovnitř otevřený, okludovaný a ven otevřený konformační stav."@cs ;
+    skos:relatedMatch obo:GO_0022857 .
+
+cdbo:CDBO_0000036 a owl:Class ;
+    oboInOwl:id "CDBO:0000036" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "protein-conducting translocon pore"@en , "translokonový pór pro přenos proteinů"@cs ;
+    skos:altLabel "translocon channel"@en ;
+    skos:definition "A transmembrane pore mediating the translocation or lateral membrane insertion of polypeptide chains across or into a biological membrane (e.g., SecYEG/Sec61, TOM40)."@en ;
+    skos:definition "Transmembránový pór zprostředkovávající translokaci polypeptidových řetězců přes membránu nebo jejich laterální inzerci do membrány (např. SecYEG/Sec61, TOM40)."@cs .
+
+cdbo:CDBO_0000037 a owl:Class ;
+    oboInOwl:id "CDBO:0000037" ;
+    rdfs:subClassOf cdbo:CDBO_0000031 ;
+    rdfs:label "pore-forming toxin or oligomeric barrel pore"@en , "pór pór-tvořícího toxinu či oligomerního komplexu"@cs ;
+    skos:altLabel "cytolytic pore"@en , "nanopore"@en ;
+    skos:definition "A large, often multi-subunit transmembrane pore assembled by pore-forming toxins, immune attack complexes, or engineered nanopores (e.g., alpha-hemolysin, aerolysin, gasdermin, MACPF)."@en ;
+    skos:definition "Rozměrný, často mnohopodjednotkový transmembránový pór tvořený pór-tvořícími toxiny, imunitními komplexy nebo nanopóry (např. alfa-hemolyzin, gasdermin)."@cs .
+
+cdbo:CDBO_0000038 a owl:Class ;
+    oboInOwl:id "CDBO:0000038" ;
+    rdfs:subClassOf cdbo:CDBO_0000030 ;
+    rdfs:label "soluble non-membrane pore"@en , "rozpustný nemembránový pór"@cs ;
+    skos:altLabel "soluble pore"@en , "ring axial pore"@en ;
+    skos:definition "A through-going pore traversing a soluble (non-membrane) macromolecule or oligomeric ring assembly, such as a chaperonin (GroEL), proteasome axial pore, AAA+ ATPase/helicase central pore, ferritin pore, or viral capsid pore."@en ;
+    skos:definition "Průchozí pór procházející rozpustnou (nemembránovou) makromolekulou či oligomerním prstencovým komplexem, např. chaperoninem GroEL, proteazomem, helikázou, feritinem nebo virovou kapsidou."@cs .
+
+# --- 1.6 Composite / Branching Channel System ---
+
+cdbo:CDBO_0000040 a owl:Class ;
+    oboInOwl:id "CDBO:0000040" ;
+    rdfs:subClassOf cdbo:CDBO_0000010 ;
+    rdfs:label "composite channel system"@en , "složený kanálový systém"@cs ;
+    skos:altLabel "branching channel network"@en , "tunnel network"@en , "větvený systém kanálů"@cs ;
+    skos:definition "An interconnected network of two or more channels (tunnels and/or pores) sharing an internal junction, vestibule, or central active-site cavity (e.g., cytochrome P450 multi-tunnel network, or a transmembrane ion pore coupled to lateral membrane fenestrations)."@en ;
+    skos:definition "Propojená síť dvou či více kanálů (tunelů a/nebo pórů) sdílejících vnitřní křižovatku, vestibul nebo centrální dutinu aktivního místa (např. síť tunelů u cytochromů P450 nebo iontový pór propojený s laterálními fenestracemi)."@cs .
+
+# Formal topological disjointness axioms
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000002 cdbo:CDBO_0000006 cdbo:CDBO_0000010 )
+] .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000011 cdbo:CDBO_0000030 cdbo:CDBO_0000040 )
+] .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000031 cdbo:CDBO_0000038 )
+] .
+
+# ============================================================================
+# MODULE 2: Channel Anatomical Sub-Regions (CDBO_0000100 - CDBO_0000119)
+# ============================================================================
+
+cdbo:CDBO_0000100 a owl:Class ;
+    oboInOwl:id "CDBO:0000100" ;
+    rdfs:subClassOf obo:BFO_0000029 ;
+    rdfs:label "channel anatomical part"@en , "anatomická část kanálu"@cs ;
+    skos:definition "A functionally or geometrically distinguishable spatial sub-region that is a part of a biomacromolecular channel."@en ;
+    skos:definition "Funkčně nebo geometricky rozlišitelná prostorová podoblast tvořící součást biomakromolekulárního kanálu."@cs .
+
+cdbo:CDBO_0000101 a owl:Class ;
+    oboInOwl:id "CDBO:0000101" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel origin"@en , "počátek kanálu"@cs ;
+    skos:altLabel "tunnel start point"@en , "origin point"@en , "startovací bod tunelu"@cs ;
+    skos:definition "The internal reference region or point from which a tunnel originates (typically a buried active site, cofactor coordination center, or cavity centroid) or where a pore profile begins."@en ;
+    skos:definition "Vnitřní referenční oblast či bod, ze kterého tunel vychází (typicky zanořené aktivní místo, kofaktor nebo těžiště dutiny), případně počátek profilu póru."@cs .
+
+cdbo:CDBO_0000102 a owl:Class ;
+    oboInOwl:id "CDBO:0000102" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel mouth"@en , "ústí kanálu"@cs ;
+    skos:altLabel "channel opening"@en , "channel exit"@en , "channel entrance"@en , "portal"@en , "východ kanálu"@cs ;
+    skos:definition "The terminal aperture where a channel meets the exterior molecular surface (bulk aqueous solvent or lipid bilayer)."@en ;
+    skos:definition "Koncový otvor, kde kanál vyúsťuje na vnější molekulový povrch (do vodného rozpouštědla nebo lipidové dvojvrstvy)."@cs .
+
+cdbo:CDBO_0000103 a owl:Class ;
+    oboInOwl:id "CDBO:0000103" ;
+    rdfs:subClassOf cdbo:CDBO_0000102 ;
+    rdfs:label "entry mouth"@en , "vstupní ústí"@cs ;
+    skos:altLabel "inlet"@en ;
+    skos:definition "A channel mouth preferentially serving as the point of molecular entry (influx), e.g., an AQUA-DUCT inlet cluster."@en ;
+    skos:definition "Ústí kanálu sloužící přednostně ke vstupu (influxu) molekul, např. vstupní klastr v AQUA-DUCTu."@cs .
+
+cdbo:CDBO_0000104 a owl:Class ;
+    oboInOwl:id "CDBO:0000104" ;
+    rdfs:subClassOf cdbo:CDBO_0000102 ;
+    rdfs:label "exit mouth"@en , "výstupní ústí"@cs ;
+    skos:altLabel "outlet"@en ;
+    skos:definition "A channel mouth preferentially serving as the point of molecular egress (outflux), e.g., an AQUA-DUCT outlet cluster."@en ;
+    skos:definition "Ústí kanálu sloužící přednostně k výstupu (egresu) molekul, např. výstupní klastr v AQUA-DUCTu."@cs .
+
+cdbo:CDBO_0000105 a owl:Class ;
+    oboInOwl:id "CDBO:0000105" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel bottleneck"@en , "zúžení kanálu (bottleneck)"@cs ;
+    skos:altLabel "bottleneck"@en , "constriction site"@en , "narrowest point"@en , "hrdlo kanálu"@cs ;
+    skos:definition "The narrowest cross-sectional region along a channel axis (minimum inscribed sphere radius r_min), acting as the primary steric gatekeeper for molecular transport."@en ;
+    skos:definition "Nejužší průřezová oblast podél osy kanálu (minimální poloměr vepsané sféry r_min), která slouží jako primární sterická bariéra transportu."@cs .
+
+cdbo:CDBO_0000106 a owl:Class ;
+    oboInOwl:id "CDBO:0000106" ;
+    rdfs:subClassOf cdbo:CDBO_0000105 ;
+    rdfs:label "membrane-core bottleneck"@en , "bottleneck v jádru membrány"@cs ;
+    skos:definition "The narrowest cross-sectional constriction of a transmembrane pore evaluated strictly within the transmembrane hydrophobic core (|z| <= z_half - margin), excluding peripheral loop constrictions."@en ;
+    skos:definition "Nejužší zúžení transmembránového póru vyhodnocené uvnitř hydrofobního jádra membrány bez vlivu periferních smyček."@cs .
+
+cdbo:CDBO_0000107 a owl:Class ;
+    oboInOwl:id "CDBO:0000107" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel vestibule"@en , "vestibul kanálu"@cs ;
+    skos:altLabel "central cavity"@en , "antechamber"@en ;
+    skos:definition "A widened void sub-region along a channel (near a mouth or centrally inside a pore) that accommodates hydrated ions, ligands, or branching junctions."@en ;
+    skos:definition "Rozšířená oblast podél kanálu (u ústí nebo ve středu póru) pojmoucí hydratované ionty, ligandy nebo větvení."@cs .
+
+cdbo:CDBO_0000108 a owl:Class ;
+    oboInOwl:id "CDBO:0000108" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "selectivity filter region"@en , "oblast selektivitního filtru"@cs ;
+    skos:definition "A structurally specialized constriction region conferring chemical, steric, or electrostatic discrimination among permeating species (e.g., TVGYG backbone carbonyls in K+ channels, ar/R and NPA motifs in aquaporins)."@en ;
+    skos:definition "Strukturně specializované zúžení zajišťující chemickou, sterickou nebo elektrostatickou selektivitu mezi procházejícími částicemi (např. motiv TVGYG u K+ kanálů či NPA u akvaporinů)."@cs .
+
+cdbo:CDBO_0000109 a owl:Class ;
+    oboInOwl:id "CDBO:0000109" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "gating region"@en , "vrátkovací oblast (gate)"@cs ;
+    skos:altLabel "channel gate"@en , "hydrophobic gate"@en , "molecular gate"@en , "brána kanálu"@cs ;
+    skos:definition "A dynamically regulated sub-region of a channel that reversibly switches between permeable (open) and impermeable (closed or dewetted) states via sidechain, loop, or helix conformational changes."@en ;
+    skos:definition "Dynamicky regulovaná podoblast kanálu, která reverzibilně přepíná mezi propustným (otevřeným) a nepropustným (uzavřeným) stavem prostřednictvím konformačních změn."@cs .
+
+cdbo:CDBO_0000110 a owl:Class ;
+    oboInOwl:id "CDBO:0000110" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel layer"@en , "vrstva kanálu"@cs ;
+    skos:altLabel "cross-sectional slice"@en , "MOLE layer"@en ;
+    skos:definition "A discrete longitudinal segment along a channel centerline delimited by changes in lining residue composition, carrying local geometric and physicochemical properties."@en ;
+    skos:definition "Diskrétní podélný úsek podél osy kanálu vymezený změnou složení lemujících reziduí a nesoucí lokální geometrické a fyzikálně-chemické vlastnosti."@cs .
+
+cdbo:CDBO_0000111 a owl:Class ;
+    oboInOwl:id "CDBO:0000111" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel centerline"@en , "středová osa kanálu"@cs ;
+    skos:altLabel "channel axis"@en , "medial axis"@en , "profile centerline"@en ;
+    skos:definition "The one-dimensional path (continuous or discretized sequence of maximally inscribed sphere centers) tracing the longitudinal trajectory of a channel from origin to exit."@en ;
+    skos:definition "Jednorozměrná křivka (spojitá nebo diskretizovaná posloupnost středů maximálně vepsaných koulí) popisující průběh kanálu od počátku k východu."@cs .
+
+cdbo:CDBO_0000112 a owl:Class ;
+    oboInOwl:id "CDBO:0000112" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel junction"@en , "křižovatka kanálů"@cs ;
+    skos:altLabel "bifurcation point"@en , "branching node"@en ;
+    skos:definition "An internal spatial intersection where two or more channels branch or merge within a composite channel system."@en ;
+    skos:definition "Vnitřní prostorové křížení, kde se v rámci složeného kanálového systému větví nebo spojují dva či více kanálů."@cs .
+
+# ============================================================================
+# MODULE 3: Material Structures, Lining Walls, Residue Roles & Stoichiometry
+#           (CDBO_0000200 - CDBO_0000229)
+# ============================================================================
+
+cdbo:CDBO_0000200 a owl:Class ;
+    oboInOwl:id "CDBO:0000200" ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    rdfs:label "macromolecular structure"@en , "makromolekulární struktura"@cs ;
+    skos:altLabel "biomacromolecular host"@en , "protein structure"@en ;
+    skos:definition "A material biomacromolecule, macromolecular complex, or conformational ensemble (experimental structure, predicted model, or MD ensemble) that hosts and physically bounds one or more biomacromolecular void spaces."@en ;
+    skos:definition "Hmotná biomakromolekula, makromolekulární komplex nebo konformační soubor (experimentální struktura, predikovaný model či MD trajektorie), který obsahuje a fyzicky ohraničuje prázdné prostory."@cs ;
+    skos:relatedMatch obo:CHEBI_33694 , obo:CHEBI_36080 , obo:GO_0032991 .
+
+cdbo:CDBO_0000201 a owl:Class ;
+    oboInOwl:id "CDBO:0000201" ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    rdfs:label "channel wall"@en , "stěna kanálu"@cs ;
+    skos:altLabel "channel lining"@en , "lining surface"@en ;
+    skos:definition "The material portion of a macromolecular structure (set of amino acid, nucleotide, or cofactor atoms) immediately bounding and defining the physical walls of a biomacromolecular channel."@en ;
+    skos:definition "Hmotná část makromolekulární struktury (množina atomů aminokyselin, nukleotidů či kofaktorů) bezprostředně ohraničující stěny biomakromolekulárního kanálu."@cs .
+
+cdbo:CDBO_0000202 a owl:Class ;
+    oboInOwl:id "CDBO:0000202" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "channel residue contact"@en , "kontakt rezidua s kanálem"@cs ;
+    skos:altLabel "lining residue annotation"@en ;
+    skos:definition "A structured association linking a biomacromolecular channel (or transport event) to a specific residue (identified by both structure author numbering and canonical UniProt coordinates), its functional/structural role, backbone-only status, and layer/frame occupancy fraction."@en ;
+    skos:definition "Strukturovaný záznam propojující kanál (nebo transportní událost) s konkrétním reziduem (v číslování struktury i kanonickém UniProt číslování), jeho rolí, příznakem hlavní kostry a frekvencí výskytu."@cs .
+
+# --- 3.1 Residue Roles (BFO:0000023) ---
+
+cdbo:CDBO_0000210 a owl:Class ;
+    oboInOwl:id "CDBO:0000210" ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    rdfs:label "channel residue role"@en , "role rezidua v kanálu"@cs ;
+    skos:definition "A role borne by a macromolecular residue by virtue of its spatial, steric, electrostatic, or dynamic contribution to a biomacromolecular channel."@en ;
+    skos:definition "Role, kterou makromolekulární reziduum plní svým prostorovým, sterickým, elektrostatickým nebo dynamickým přispěním ke struktuře a funkci kanálu."@cs .
+
+cdbo:CDBO_0000211 a owl:Class ;
+    oboInOwl:id "CDBO:0000211" ;
+    rdfs:subClassOf cdbo:CDBO_0000210 ;
+    rdfs:label "lining residue role"@en , "role lemujícího rezidua"@cs ;
+    skos:definition "Role of a residue forming part of the inner wall of a channel along one or more channel layers."@en ;
+    skos:definition "Role rezidua tvořícího součást vnitřní stěny kanálu v jedné či více jeho vrstvách."@cs .
+
+cdbo:CDBO_0000212 a owl:Class ;
+    oboInOwl:id "CDBO:0000212" ;
+    rdfs:subClassOf cdbo:CDBO_0000211 ;
+    rdfs:label "bottleneck residue role"@en , "role bottleneck rezidua"@cs ;
+    skos:definition "Role of a lining residue immediately framing the narrowest constriction (bottleneck) of a channel and directly governing its minimum radius."@en ;
+    skos:definition "Role lemujícího rezidua bezprostředně ohraničujícího nejužší zúžení (bottleneck) kanálu."@cs .
+
+cdbo:CDBO_0000213 a owl:Class ;
+    oboInOwl:id "CDBO:0000213" ;
+    rdfs:subClassOf cdbo:CDBO_0000211 ;
+    rdfs:label "gating residue role"@en , "role vrátkovacího rezidua"@cs ;
+    skos:definition "Role of a residue whose conformational transitions (sidechain rotamer flip, loop swing, or helix movement) regulate the open/closed probability of a channel."@en ;
+    skos:definition "Role rezidua, jehož konformační přechody řídí otevírání a zavírání kanálu."@cs .
+
+cdbo:CDBO_0000214 a owl:Class ;
+    oboInOwl:id "CDBO:0000214" ;
+    rdfs:subClassOf cdbo:CDBO_0000211 ;
+    rdfs:label "selectivity filter residue role"@en , "role rezidua selektivitního filtru"@cs ;
+    skos:definition "Role of a residue constituting the selectivity filter of a pore or channel and mediating chemical/ionic discrimination."@en ;
+    skos:definition "Role rezidua tvořícího selektivitní filtr póru či kanálu a zprostředkovávajícího chemickou či iontovou selektivitu."@cs .
+
+cdbo:CDBO_0000215 a owl:Class ;
+    oboInOwl:id "CDBO:0000215" ;
+    rdfs:subClassOf cdbo:CDBO_0000211 ;
+    rdfs:label "mouth entry residue role"@en , "role rezidua ústí kanálu"@cs ;
+    skos:definition "Role of a surface residue framing a channel mouth (inlet or outlet) and influencing initial ligand recognition or capture."@en ;
+    skos:definition "Role povrchového rezidua lemujícího ústí kanálu a ovlivňujícího počáteční rozpoznání či záchyt ligandu."@cs .
+
+cdbo:CDBO_0000216 a owl:Class ;
+    oboInOwl:id "CDBO:0000216" ;
+    rdfs:subClassOf cdbo:CDBO_0000210 ;
+    rdfs:label "catalytic or origin residue role"@en , "role katalytického či počátečního rezidua"@cs ;
+    skos:definition "Role of an active-site, catalytic, or cofactor-coordinating residue defining the internal origin of a tunnel."@en ;
+    skos:definition "Role katalytického či kofaktor koordinujícího rezidua vymezujícího vnitřní počátek tunelu."@cs .
+
+cdbo:CDBO_0000217 a owl:Class ;
+    oboInOwl:id "CDBO:0000217" ;
+    rdfs:subClassOf cdbo:CDBO_0000210 ;
+    rdfs:label "transport barrier residue role"@en , "role bariérového rezidua transportu"@cs ;
+    skos:definition "Role of a residue making steric or energetic contact with a migrating ligand at the transport energy maximum (E_max) during CaverDock or MD ligand transit."@en ;
+    skos:definition "Role rezidua interagujícího nebo stericky kolidujícího s procházejícím ligandem v energetickém maximu (E_max) při výpočtu transportu (CaverDock / MD)."@cs .
+
+# --- 3.2 Oligomeric / Subunit Architecture (from tunnel_nomenclature) ---
+
+cdbo:CDBO_0000220 a owl:Class ;
+    oboInOwl:id "CDBO:0000220" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    rdfs:label "subunit stoichiometry architecture"@en , "podjednotková architektura kanálu"@cs ;
+    skos:definition "A structural quality specifying how many macromolecular chains (protomers) and distinct UniProt gene products enclose the corridor and exit of a channel."@en ;
+    skos:definition "Strukturní vlastnost udávající, kolik makromolekulárních řetězců (protomerů) a různých UniProt entit ohraničuje tělo a ústí kanálu."@cs .
+
+cdbo:CDBO_0000221 a owl:Class ;
+    oboInOwl:id "CDBO:0000221" ;
+    rdfs:subClassOf cdbo:CDBO_0000220 ;
+    rdfs:label "intra-subunit (1x) architecture"@en , "vnitropodjednotková (1x) architektura"@cs ;
+    skos:definition "Subunit architecture in which a channel is enclosed entirely within a single polypeptide chain or protomer (1x; e.g., monomeric CYP tunnels, individual AQP monomer water pore)."@en ;
+    skos:definition "Architektura, při níž je kanál celý ohraničen jedinou polypeptidovou podjednotkou (1x)."@cs .
+
+cdbo:CDBO_0000222 a owl:Class ;
+    oboInOwl:id "CDBO:0000222" ;
+    rdfs:subClassOf cdbo:CDBO_0000220 ;
+    rdfs:label "inter-subunit architecture"@en , "mezipodjednotková architektura"@cs ;
+    skos:definition "Subunit architecture in which a channel is lined by residues contributed by two or more distinct macromolecular chains."@en ;
+    skos:definition "Architektura, při níž stěny kanálu tvoří rezidua ze dvou či více makromolekulárních řetězců."@cs .
+
+cdbo:CDBO_0000223 a owl:Class ;
+    oboInOwl:id "CDBO:0000223" ;
+    rdfs:subClassOf cdbo:CDBO_0000222 ;
+    rdfs:label "homo-oligomeric axial architecture"@en , "homo-oligomerní axiální architektura"@cs ;
+    skos:definition "Inter-subunit architecture running symmetrically along the central axis of a homo-oligomer (e.g., 3x P2X, 4x KcsA, 5x Cys-loop, 6x connexin)."@en ;
+    skos:definition "Mezipodjednotková architektura procházející symetricky podél centrální osy homo-oligomeru (např. 4x KcsA, 3x P2X)."@cs .
+
+cdbo:CDBO_0000224 a owl:Class ;
+    oboInOwl:id "CDBO:0000224" ;
+    rdfs:subClassOf cdbo:CDBO_0000222 ;
+    rdfs:label "homo-oligomeric interface architecture"@en , "homo-oligomerní rozhraňová architektura"@cs ;
+    skos:definition "Inter-subunit architecture formed along the contact interface between identical protomers (e.g., 2x dimer interface tunnel)."@en ;
+    skos:definition "Mezipodjednotková architektura vzniklá na rozhraní identických protomerů (např. 2x dimerní tunel)."@cs .
+
+cdbo:CDBO_0000225 a owl:Class ;
+    oboInOwl:id "CDBO:0000225" ;
+    rdfs:subClassOf cdbo:CDBO_0000222 ;
+    rdfs:label "hetero-oligomeric architecture"@en , "hetero-oligomerní architektura"@cs ;
+    skos:definition "Inter-subunit architecture lined by two or more non-identical subunits corresponding to distinct UniProt entities (Hetero-Nx; e.g., tryptophan synthase alpha/beta tunnel, heteromeric ion channels)."@en ;
+    skos:definition "Mezipodjednotková architektura lemovaná různými podjednotkami příslušejícími odlišným UniProt entitám (např. alfa/beta tunel tryptofansyntázy)."@cs .
+
+# ============================================================================
+# MODULE 4: Spatial, Cellular & Membrane Environment Context
+#           (CDBO_0000300 - CDBO_0000319)
+# ============================================================================
+
+cdbo:CDBO_0000300 a owl:Class ;
+    oboInOwl:id "CDBO:0000300" ;
+    rdfs:subClassOf obo:BFO_0000029 ;
+    rdfs:label "membrane environment zone"@en , "zóna membránového prostředí"@cs ;
+    skos:definition "A spatial environment zone relative to a biological lipid bilayer plane (defined by TMDET/OPM normal Z_half and CCTOP biological I/O polarity) into which a channel mouth opens or through which a pore traverses."@en ;
+    skos:definition "Prostorová zóna vzhledem k rovině biologické lipidové dvojvrstvy (definovaná tloušťkou Z_half a biologickou polaritou I/O), do níž kanál vyúsťuje nebo kterou pór prochází."@cs .
+
+cdbo:CDBO_0000301 a owl:Class ;
+    oboInOwl:id "CDBO:0000301" ;
+    rdfs:subClassOf cdbo:CDBO_0000300 ;
+    rdfs:label "extracellular aqueous zone"@en , "extracelulární vodná zóna"@cs ;
+    skos:altLabel "outside aqueous zone"@en , "luminal aqueous zone"@en ;
+    skos:definition "Bulk aqueous environment on the extracellular, periplasmic, or organellar-luminal side of a biological membrane (CCTOP 'O' side, |z| > z_half + outer_margin)."@en ;
+    skos:definition "Vodné prostředí na extracelulární, periplazmatické či luminální straně membrány."@cs ;
+    skos:closeMatch obo:GO_0005576 .
+
+cdbo:CDBO_0000302 a owl:Class ;
+    oboInOwl:id "CDBO:0000302" ;
+    rdfs:subClassOf cdbo:CDBO_0000300 ;
+    rdfs:label "intracellular aqueous zone"@en , "intracelulární vodná zóna"@cs ;
+    skos:altLabel "cytoplasmic aqueous zone"@en , "inside aqueous zone"@en ;
+    skos:definition "Bulk aqueous environment on the intracellular / cytoplasmic side of a biological membrane (CCTOP 'I' side, |z| > z_half + outer_margin)."@en ;
+    skos:definition "Vodné prostředí na intracelulární (cytoplazmatické) straně membrány."@cs ;
+    skos:closeMatch obo:GO_0005622 .
+
+cdbo:CDBO_0000303 a owl:Class ;
+    oboInOwl:id "CDBO:0000303" ;
+    rdfs:subClassOf cdbo:CDBO_0000300 ;
+    rdfs:label "membrane hydrocarbon core zone"@en , "hydrofobní jádro membrány"@cs ;
+    skos:altLabel "membrane core"@en , "lipid acyl-chain core"@en ;
+    skos:definition "The apolar hydrophobic interior of the lipid bilayer (|z| <= z_half - inner_margin)."@en ;
+    skos:definition "Nepolární hydrofobní vnitřek lipidové dvojvrstvy (|z| <= z_half - inner_margin)."@cs ;
+    skos:relatedMatch obo:GO_0016020 .
+
+cdbo:CDBO_0000304 a owl:Class ;
+    oboInOwl:id "CDBO:0000304" ;
+    rdfs:subClassOf cdbo:CDBO_0000300 ;
+    rdfs:label "membrane interface zone"@en , "rozhraní membrány (hlavičková zóna)"@cs ;
+    skos:altLabel "phospholipid headgroup zone"@en ;
+    skos:definition "The amphiphilic interfacial region of phospholipid headgroups flanking the lipid bilayer core (z_half - inner_margin < |z| <= z_half + outer_margin)."@en ;
+    skos:definition "Amfifilní rozhraňová zóna polárních hlaviček fosfolipidů lemující hydrofobní jádro membrány."@cs ;
+    skos:relatedMatch obo:GO_0016020 .
+
+cdbo:CDBO_0000305 a owl:Class ;
+    oboInOwl:id "CDBO:0000305" ;
+    rdfs:subClassOf cdbo:CDBO_0000304 ;
+    rdfs:label "extracellular membrane interface zone"@en , "extracelulární rozhraní membrány"@cs ;
+    skos:definition "The phospholipid headgroup interface on the extracellular / outer leaflet side of the membrane."@en ;
+    skos:definition "Rozhraní fosfolipidových hlaviček na vnější (extracelulární) straně membrány."@cs .
+
+cdbo:CDBO_0000306 a owl:Class ;
+    oboInOwl:id "CDBO:0000306" ;
+    rdfs:subClassOf cdbo:CDBO_0000304 ;
+    rdfs:label "intracellular membrane interface zone"@en , "intracelulární rozhraní membrány"@cs ;
+    skos:definition "The phospholipid headgroup interface on the intracellular / cytoplasmic leaflet side of the membrane."@en ;
+    skos:definition "Rozhraní fosfolipidových hlaviček na vnitřní (cytoplazmatické) straně membrány."@cs .
+
+# --- 4.1 Pore Fold / Structural Architecture ---
+
+cdbo:CDBO_0000310 a owl:Class ;
+    oboInOwl:id "CDBO:0000310" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    rdfs:label "pore structural fold architecture"@en , "strukturní architektura stěny póru"@cs ;
+    skos:definition "Secondary-structure topology of the macromolecular elements enclosing a transmembrane or soluble pore."@en ;
+    skos:definition "Topologie sekundárních struktur ohraničujících stěnu transmembránového či rozpustného póru."@cs .
+
+cdbo:CDBO_0000311 a owl:Class ;
+    oboInOwl:id "CDBO:0000311" ;
+    rdfs:subClassOf cdbo:CDBO_0000310 ;
+    rdfs:label "alpha-helical bundle pore architecture"@en , "alfa-helikální svazková architektura póru"@cs ;
+    skos:definition "Pore wall enclosed primarily by transmembrane or soluble alpha-helices arranged in a bundle."@en ;
+    skos:definition "Stěna póru ohraničená převážně svazkem alfa-šroubovic."@cs .
+
+cdbo:CDBO_0000312 a owl:Class ;
+    oboInOwl:id "CDBO:0000312" ;
+    rdfs:subClassOf cdbo:CDBO_0000310 ;
+    rdfs:label "beta-barrel pore architecture"@en , "beta-barelová architektura póru"@cs ;
+    skos:definition "Pore wall enclosed by an antiparallel or parallel closed transmembrane beta-sheet barrel (e.g., OmpF, VDAC, alpha-hemolysin)."@en ;
+    skos:definition "Stěna póru ohraničená uzavřeným transmembránovým beta-barelem."@cs .
+
+cdbo:CDBO_0000313 a owl:Class ;
+    oboInOwl:id "CDBO:0000313" ;
+    rdfs:subClassOf cdbo:CDBO_0000310 ;
+    rdfs:label "re-entrant loop-lined pore architecture"@en , "architektura póru s re-entrantní smyčkou"@cs ;
+    skos:definition "Pore wall incorporating membrane-dipping re-entrant loops (TMDET 'L' segments) that form selectivity filters or constriction regions (e.g., AQP NPA loops, KcsA P-loop, ClC/GLUT re-entrant elements)."@en ;
+    skos:definition "Stěna póru obsahující do membrány zanořené re-entrantní smyčky tvořící selektivitní filtr či zúžení (např. NPA smyčky akvaporinů, P-smyčka K+ kanálů)."@cs .
+
+# ============================================================================
+# MODULE 5: Conformational, Gating & Physical Validation States
+#           (CDBO_0000400 - CDBO_0000419)
+# ============================================================================
+
+cdbo:CDBO_0000400 a owl:Class ;
+    oboInOwl:id "CDBO:0000400" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    rdfs:label "channel conformational gating state"@en , "konformační stav propustnosti kanálu"@cs ;
+    skos:definition "A structural permeability or gating state characterizing whether a biomacromolecular channel permits continuous transit in a given conformation or conformational ensemble."@en ;
+    skos:definition "Strukturní stav propustnosti či vrátkování popisující, zda kanál v dané konformaci nebo dynamickém souboru umožňuje průchod."@cs .
+
+cdbo:CDBO_0000401 a owl:Class ;
+    oboInOwl:id "CDBO:0000401" ;
+    rdfs:subClassOf cdbo:CDBO_0000400 , obo:PATO_0000610 ;
+    rdfs:label "open channel state"@en , "otevřený stav kanálu"@cs ;
+    skos:definition "Conformational state in which the channel bottleneck radius exceeds the probe threshold (e.g., r_min >= 0.75 A for TmAlphaFold pores or probe_radius in CAVER/MOLE), providing a continuous unobstructed pathway."@en ;
+    skos:definition "Konformační stav, v němž poloměr bottlenecku překračuje prahový poloměr sondy a kanál tvoří spojitou průchozí cestu."@cs .
+
+cdbo:CDBO_0000402 a owl:Class ;
+    oboInOwl:id "CDBO:0000402" ;
+    rdfs:subClassOf cdbo:CDBO_0000400 ;
+    rdfs:label "constricted or loop-pinched state"@en , "zúžený či smyčkou přiškrcený stav"@cs ;
+    skos:altLabel "tight pore state"@en ;
+    skos:definition "Conformational state in which sidechain packing or a flexible loop narrows the atomic bottleneck radius below the open threshold while the backbone-only FreeRadius remains permeable (commonly observed in AlphaFold2 aquaporin and transporter models)."@en ;
+    skos:definition "Konformační stav, kdy postranní řetězce či ohebná smyčka zúží atomární poloměr pod práh otevřenosti, zatímco poloměr hlavní kostry (FreeRadius) zůstává průchozí."@cs .
+
+cdbo:CDBO_0000403 a owl:Class ;
+    oboInOwl:id "CDBO:0000403" ;
+    rdfs:subClassOf cdbo:CDBO_0000400 , obo:PATO_0000608 ;
+    rdfs:label "closed or occluded channel state"@en , "uzavřený nebo okludovaný stav kanálu"@cs ;
+    skos:altLabel "gated state"@en ;
+    skos:definition "Conformational state in which one or more gates sterically or hydrophobically block continuous transit through the channel."@en ;
+    skos:definition "Konformační stav, v němž jedna či více bran stericky nebo hydrofobně blokují spojitý průchod kanálem."@cs .
+
+cdbo:CDBO_0000404 a owl:Class ;
+    oboInOwl:id "CDBO:0000404" ;
+    rdfs:subClassOf cdbo:CDBO_0000403 ;
+    rdfs:label "inward-facing state"@en , "dovnitř otevřený stav"@cs ;
+    skos:definition "Alternating-access transporter state open to the intracellular compartment and closed to the extracellular compartment."@en ;
+    skos:definition "Stav transportéru otevřený směrem do intracelulárního prostoru a uzavřený z extracelulární strany."@cs .
+
+cdbo:CDBO_0000405 a owl:Class ;
+    oboInOwl:id "CDBO:0000405" ;
+    rdfs:subClassOf cdbo:CDBO_0000403 ;
+    rdfs:label "outward-facing state"@en , "ven otevřený stav"@cs ;
+    skos:definition "Alternating-access transporter state open to the extracellular compartment and closed to the intracellular compartment."@en ;
+    skos:definition "Stav transportéru otevřený směrem do extracelulárního prostoru a uzavřený z intracelulární strany."@cs .
+
+cdbo:CDBO_0000406 a owl:Class ;
+    oboInOwl:id "CDBO:0000406" ;
+    rdfs:subClassOf cdbo:CDBO_0000403 ;
+    rdfs:label "occluded state"@en , "okludovaný stav"@cs ;
+    skos:definition "Alternating-access state sealed simultaneously on both extracellular and intracellular sides around a central binding cavity."@en ;
+    skos:definition "Konformační stav současně uzavřený na extracelulární i intracelulární straně kolem centrální vazebné dutiny."@cs .
+
+cdbo:CDBO_0000407 a owl:Class ;
+    oboInOwl:id "CDBO:0000407" ;
+    rdfs:subClassOf cdbo:CDBO_0000400 ;
+    rdfs:label "transient dynamic channel state"@en , "tranzientní dynamický stav kanálu"@cs ;
+    skos:definition "Dynamic persistence quality of a channel that opens intermittently across a molecular dynamics ensemble (0 < openProbability < 1), often invisible in static crystal structures."@en ;
+    skos:definition "Dynamický charakter kanálu, který se v průběhu molekulární dynamiky otevírá přerušovaně (0 < P_open < 1) a v krystalové struktuře může být neviditelný."@cs .
+
+cdbo:CDBO_0000408 a owl:Class ;
+    oboInOwl:id "CDBO:0000408" ;
+    rdfs:subClassOf cdbo:CDBO_0000400 ;
+    rdfs:label "permanent constitutive channel state"@en , "permanentní konstitutivní stav kanálu"@cs ;
+    skos:definition "Dynamic persistence quality of a channel that remains persistently open across conformational ensembles (openProbability approaching 1)."@en ;
+    skos:definition "Dynamický charakter kanálu, který zůstává trvale otevřený napříč konformačními soubory."@cs .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000401 cdbo:CDBO_0000402 cdbo:CDBO_0000403 )
+] .
+
+# --- 5.1 Computational Physical Validation Verdicts ---
+
+cdbo:CDBO_0000410 a owl:Class ;
+    oboInOwl:id "CDBO:0000410" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "physical validation verdict"@en , "fyzikální validační verdikt"@cs ;
+    skos:definition "A quality-control classification distinguishing physically enclosed biomacromolecular pathways from geometric detection artifacts."@en ;
+    skos:definition "Klasifikace kontroly kvality odlišující fyzikálně uzavřené biomakromolekulární dráhy od geometrických artefaktů detekce."@cs .
+
+cdbo:CDBO_0000411 a owl:Class ;
+    oboInOwl:id "CDBO:0000411" ;
+    rdfs:subClassOf cdbo:CDBO_0000410 ;
+    rdfs:label "physically validated channel verdict"@en , "fyzikálně validovaný kanál"@cs ;
+    skos:definition "Verdict confirming that a computed channel is genuinely enclosed within the macromolecular interior (passes radial burial / angular enclosure and span checks)."@en ;
+    skos:definition "Verdikt potvrzující, že spočtený kanál je skutečně uzavřen uvnitř makromolekuly (splňuje kritéria radiálního obklopení a rozsahu)."@cs .
+
+cdbo:CDBO_0000412 a owl:Class ;
+    oboInOwl:id "CDBO:0000412" ;
+    rdfs:subClassOf cdbo:CDBO_0000410 ;
+    rdfs:label "surface artifact path verdict"@en , "povrchový artefakt"@cs ;
+    skos:definition "Verdict indicating that a computed path crawls along the exterior protein surface rather than passing through an enclosed internal void (fails radial angular enclosure or TM-helix burial)."@en ;
+    skos:definition "Verdikt označující spočtenou dráhu běžící po vnějším povrchu proteinu namísto průchodu vnitřním prázdným prostorem."@cs .
+
+cdbo:CDBO_0000413 a owl:Class ;
+    oboInOwl:id "CDBO:0000413" ;
+    rdfs:subClassOf cdbo:CDBO_0000410 ;
+    rdfs:label "partial non-spanning path verdict"@en , "částečná neprostupující dráha"@cs ;
+    skos:definition "Verdict indicating that a candidate pore path does not span across the full thickness of the target lipid bilayer membrane."@en ;
+    skos:definition "Verdikt označující kandidátní pór, který neprochází celou tloušťkou cílové lipidové membrány."@cs .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000411 cdbo:CDBO_0000412 cdbo:CDBO_0000413 )
+] .
+
+# ============================================================================
+# MODULE 6: Channel Qualities & Measurement Datums (CDBO_0000500 - CDBO_0000539)
+# ============================================================================
+
+cdbo:CDBO_0000500 a owl:Class ;
+    oboInOwl:id "CDBO:0000500" ;
+    rdfs:subClassOf obo:IAO_0000109 ;
+    rdfs:label "channel measurement datum"@en , "naměřená metrika kanálu"@cs ;
+    skos:definition "A quantitative measurement datum describing a geometric, physicochemical, dynamic, or transport-energetic property of a biomacromolecular channel."@en ;
+    skos:definition "Kvantitativní metrika popisující geometrickou, fyzikálně-chemickou, dynamickou nebo transportně-energetickou vlastnost biomakromolekulárního kanálu."@cs .
+
+cdbo:CDBO_0000501 a owl:Class ;
+    oboInOwl:id "CDBO:0000501" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "channel geometric measurement"@en , "geometrická metrika kanálu"@cs ;
+    skos:definition "Measurement datum characterizing 3D channel geometry (length, bottleneck radius, free radius, mean/max radius, curvature, burial enclosure, membrane span)."@en ;
+    skos:relatedMatch obo:PATO_0000122 , obo:PATO_0002390 , obo:PATO_0001591 , obo:UO_0000019 .
+
+cdbo:CDBO_0000502 a owl:Class ;
+    oboInOwl:id "CDBO:0000502" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "channel physicochemical measurement"@en , "fyzikálně-chemická metrika kanálu"@cs ;
+    skos:definition "Measurement datum summarizing the chemical environment of channel-lining residues (hydropathy, hydrophobicity, polarity, net charge, positive/negative counts, mutability)."@en ;
+    skos:relatedMatch obo:PATO_0002193 , obo:PATO_0001884 .
+
+cdbo:CDBO_0000503 a owl:Class ;
+    oboInOwl:id "CDBO:0000503" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "channel dynamic measurement"@en , "dynamická metrika kanálu"@cs ;
+    skos:definition "Measurement datum quantifying temporal behavior across molecular dynamics trajectories (open probability, throughput, priority score, gating transitions, solvent influx/outflux, dwell time)."@en ;
+    skos:relatedMatch obo:UO_0000150 .
+
+cdbo:CDBO_0000504 a owl:Class ;
+    oboInOwl:id "CDBO:0000504" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "ligand transport energetic measurement"@en , "energetická metrika transportu ligandu"@cs ;
+    skos:definition "Measurement datum quantifying ligand migration energetics along a channel (E_bound, E_max, E_surface, activation barriers E_a,bind / E_a,unbind, or PMF free-energy barrier in kcal/mol)."@en .
+
+# ============================================================================
+# MODULE 7: Transport Processes, Gating & Cargo Roles (CDBO_0000600 - CDBO_0000630)
+# ============================================================================
+
+cdbo:CDBO_0000600 a owl:Class ;
+    oboInOwl:id "CDBO:0000600" ;
+    rdfs:subClassOf obo:GO_0006810 ;
+    rdfs:label "channel-mediated molecular transport"@en , "molekulární transport zprostředkovaný kanálem"@cs ;
+    skos:definition "A biological or physical transport process in which one or more chemical entities (ions, solvent, gases, substrates, products, drugs, or polypeptides) traverse a biomacromolecular channel."@en ;
+    skos:definition "Biologický nebo fyzikální transportní proces, při němž jedna či více chemických entit (ionty, rozpouštědlo, plyny, substráty, produkty, léčiva nebo polypeptidy) prochází biomakromolekulárním kanálem."@cs .
+
+cdbo:CDBO_0000601 a owl:Class ;
+    oboInOwl:id "CDBO:0000601" ;
+    rdfs:subClassOf cdbo:CDBO_0000600 ;
+    rdfs:label "influx transport"@en , "vstupní transport (influx)"@cs ;
+    skos:altLabel "access transport"@en , "IN transport"@en ;
+    skos:definition "Directional molecular transport entering a macromolecule from the exterior surface toward an internal active site or across a pore in the inward direction."@en ;
+    skos:definition "Směrový transport molekul vstupujících z vnějšího prostředí k vnitřnímu aktivnímu místu nebo dovnitř buňky."@cs .
+
+cdbo:CDBO_0000602 a owl:Class ;
+    oboInOwl:id "CDBO:0000602" ;
+    rdfs:subClassOf cdbo:CDBO_0000600 ;
+    rdfs:label "egress transport"@en , "výstupní transport (egres / eflux)"@cs ;
+    skos:altLabel "efflux transport"@en , "OUT transport"@en ;
+    skos:definition "Directional molecular transport exiting from an internal active site to the exterior surface or across a pore in the outward direction."@en ;
+    skos:definition "Směrový transport molekul vystupujících z vnitřního aktivního místa na vnější povrch nebo ven z buňky."@cs .
+
+cdbo:CDBO_0000603 a owl:Class ;
+    oboInOwl:id "CDBO:0000603" ;
+    rdfs:subClassOf cdbo:CDBO_0000600 ;
+    rdfs:label "bidirectional transport"@en , "obousměrný transport"@cs ;
+    skos:definition "Channel-mediated molecular transport occurring in both inward and outward directions along the same pathway."@en ;
+    skos:definition "Transport probíhající v obou směrech podél téhož kanálu."@cs .
+
+cdbo:CDBO_0000604 a owl:Class ;
+    oboInOwl:id "CDBO:0000604" ;
+    rdfs:subClassOf cdbo:CDBO_0000600 ;
+    rdfs:label "trans-channel passing permeation"@en , "průchozí permeace kanálem"@cs ;
+    skos:altLabel "PASSING transport"@en , "transmembrane permeation"@en ;
+    skos:definition "Complete traversal of a molecule entering through one exterior mouth and exiting through a distinct exterior mouth (via a pore or a composite tunnel pair, as classified in AQUA-DUCT 'passing' traces)."@en ;
+    skos:definition "Úplný průchod molekuly vstupující jedním vnějším ústím a vystupující jiným vnějším ústím (skrz pór nebo dvojici propojených tunelů)."@cs .
+
+cdbo:CDBO_0000605 a owl:Class ;
+    oboInOwl:id "CDBO:0000605" ;
+    rdfs:subClassOf cdbo:CDBO_0000600 ;
+    rdfs:label "substrate channeling"@en , "přímý přenos meziproduktu (substrate channeling)"@cs ;
+    skos:definition "Direct transfer of a reaction intermediate between two active sites through an inter-active-site tunnel without equilibration with bulk solvent."@en ;
+    skos:definition "Přímý přenos reakčního meziproduktu mezi dvěma aktivními místy prostřednictvím mezimístního tunelu bez úniku do okolního rozpouštědla."@cs .
+
+cdbo:CDBO_0000606 a owl:Class ;
+    oboInOwl:id "CDBO:0000606" ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:label "channel gating process"@en , "proces vrátkování kanálu"@cs ;
+    skos:definition "A conformational transition process switching a biomacromolecular channel between open and closed/occluded states in response to thermal fluctuations, ligand binding, voltage, pH, or mechanical force."@en ;
+    skos:definition "Konformační proces přepínající kanál mezi otevřeným a uzavřeným stavem vlivem tepelných fluktuací, vazby ligandu, membránového potenciálu, pH či mechanického napětí."@cs .
+
+cdbo:CDBO_0000610 a owl:Class ;
+    oboInOwl:id "CDBO:0000610" ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    rdfs:label "transported cargo role"@en , "role transportované látky"@cs ;
+    skos:definition "A biological or analytical role borne by a chemical entity traversing a channel (substrate, product, inhibitor, drug, cofactor, solvent, ion, gas, lipid, polypeptide, or molecular probe)."@en ;
+    skos:definition "Biologická nebo analytická role chemické entity procházející kanálem (substrát, produkt, inhibitor, léčivo, kofaktor, rozpouštědlo, iont, plyn, lipid, polypeptid nebo sonda)."@cs .
+
+# ============================================================================
+# MODULE 8: Information Entities, Canonical Identity, Modalities, Methods &
+#           Provenance (CDBO_0000700 - CDBO_0000779)
+# ============================================================================
+
+cdbo:CDBO_0000700 a owl:Class ;
+    oboInOwl:id "CDBO:0000700" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "canonical channel identity"@en , "kanonická identita kanálu"@cs ;
+    skos:altLabel "canonical tunnel"@en , "tunnel nomenclature cluster"@en , "kanonický tunel"@cs ;
+    skos:definition "A stable, protein-centric (UniProt-anchored) biological channel identity unifying equivalent channels detected across multiple static PDB structures, AlphaFold/AlphaFill models, MD clusters, and AQUA-DUCT analyses via deterministic barcode hash, consensus SSE topology, stoichiometry, and curated family nomenclature (e.g., CYP 2a/2f/S/W, LinB p1/p2, KcsA axial-pore)."@en ;
+    skos:definition "Stabilní protein-centrická (na UniProt ukotvená) biologická identita kanálu sjednocující ekvivalentní kanály napříč různými PDB strukturami, AlphaFold modely, MD klastry a AQUA-DUCT analýzami."@cs .
+
+# --- 8.1 Computed Pathway Records / Modalities ---
+
+cdbo:CDBO_0000710 a owl:Class ;
+    oboInOwl:id "CDBO:0000710" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "computed pathway record"@en , "výpočetní záznam cesty"@cs ;
+    skos:definition "An information artifact representing a computationally detected or simulated instance/cluster of a biomacromolecular channel within a specific ChannelsDB computation."@en ;
+    skos:definition "Informační entita reprezentující výpočetně detekovanou nebo simulovanou instanci či klastr biomakromolekulárního kanálu v rámci konkrétního výpočtu."@cs .
+
+cdbo:CDBO_0000711 a owl:Class ;
+    oboInOwl:id "CDBO:0000711" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "static tunnel record"@en , "záznam statického tunelu"@cs ;
+    skos:definition "A computed pathway record representing a single static tunnel detected on one structural snapshot (ChannelsDB 3.0 modality: static_tunnel)."@en .
+
+cdbo:CDBO_0000712 a owl:Class ;
+    oboInOwl:id "CDBO:0000712" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "transmembrane pore record"@en , "záznam transmembránového póru"@cs ;
+    skos:definition "A computed pathway record representing a membrane-spanning pore detected on a membrane-oriented structure (ChannelsDB 3.0 modality: transmembrane_pore)."@en .
+
+cdbo:CDBO_0000713 a owl:Class ;
+    oboInOwl:id "CDBO:0000713" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "MD tunnel cluster record"@en , "záznam MD klastru tunelů"@cs ;
+    skos:definition "A computed pathway record aggregating equivalent geometric tunnels across frames of a molecular dynamics trajectory (e.g., CAVER 3.0 MD cluster; modality: md_tunnel_cluster)."@en .
+
+cdbo:CDBO_0000714 a owl:Class ;
+    oboInOwl:id "CDBO:0000714" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "solvent tracking cluster record"@en , "záznam klastru sledování rozpouštědla"@cs ;
+    skos:altLabel "AQUA-DUCT cluster record"@en ;
+    skos:definition "A computed pathway record derived from clustering observed trajectories of water, ions, or probe molecules between an interior Object and exterior Scope in MD (modality: aquaduct_cluster)."@en .
+
+cdbo:CDBO_0000715 a owl:Class ;
+    oboInOwl:id "CDBO:0000715" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "multi-modality supercluster record"@en , "záznam multimodálního superklastru"@cs ;
+    skos:altLabel "TransportTools supercluster record"@en ;
+    skos:definition "A higher-order computed pathway record unifying CAVER MD tunnel clusters across multiple simulations/replicas and linking them to AQUA-DUCT solvent/ligand transport events (modality: transporttools_supercluster)."@en .
+
+cdbo:CDBO_0000716 a owl:Class ;
+    oboInOwl:id "CDBO:0000716" ;
+    rdfs:subClassOf cdbo:CDBO_0000710 ;
+    rdfs:label "PLM lining prediction record"@en , "záznam PLM predikce lemujících reziduí"@cs ;
+    skos:definition "A residue-level probability profile predicting channel-lining residues using Protein Language Models (e.g., ESM-C or SaProt 3Di) without explicit 3D Voronoi path tracing."@en .
+
+# --- 8.2 Detection & Analysis Methods ---
+
+cdbo:CDBO_0000720 a owl:Class ;
+    oboInOwl:id "CDBO:0000720" ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:label "channel detection and analysis method"@en , "metoda detekce a analýzy kanálů"@cs ;
+    skos:definition "A computational algorithm or workflow executed to detect, cluster, track, or predict biomacromolecular channels."@en .
+
+cdbo:CDBO_0000721 a owl:Class ;
+    oboInOwl:id "CDBO:0000721" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "MOLE 2 Voronoi detection method"@en , "Voronoiova detekční metoda MOLE 2"@cs ;
+    skos:definition "Voronoi-diagram-based static tunnel and pore detection algorithm implemented in MOLE 2.0 / 2.5."@en .
+
+cdbo:CDBO_0000722 a owl:Class ;
+    oboInOwl:id "CDBO:0000722" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "CAVER 3 static Voronoi detection method"@en , "statická metoda CAVER 3"@cs ;
+    skos:definition "Voronoi-diagram-based static tunnel detection algorithm implemented in CAVER 3.0x."@en .
+
+cdbo:CDBO_0000723 a owl:Class ;
+    oboInOwl:id "CDBO:0000723" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "CAVER 3 MD ensemble detection method"@en , "dynamická MD metoda CAVER 3"@cs ;
+    skos:definition "Time-resolved Voronoi tunnel detection and hierarchical clustering across MD trajectory frames in CAVER 3.0x."@en .
+
+cdbo:CDBO_0000724 a owl:Class ;
+    oboInOwl:id "CDBO:0000724" ;
+    rdfs:subClassOf cdbo:CDBO_0000721 ;
+    rdfs:label "TmAlphaFold-MOLE membrane-guided method"@en , "membránově řízená metoda TmAlphaFold-MOLE"@cs ;
+    skos:definition "TMDET/CCTOP-guided MOLE 2.5 pipeline computing radially validated transmembrane pores and membrane-oriented tunnels on TmAlphaFold structures."@en .
+
+cdbo:CDBO_0000725 a owl:Class ;
+    oboInOwl:id "CDBO:0000725" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "AQUA-DUCT molecular tracking method"@en , "metoda sledování molekul AQUA-DUCT"@cs ;
+    skos:definition "Trajectory-based tracking and inlet/outlet clustering of solvent, ion, or ligand molecules passing between an internal Object and outer Scope in MD simulations."@en .
+
+cdbo:CDBO_0000726 a owl:Class ;
+    oboInOwl:id "CDBO:0000726" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "TransportTools comparative superclustering method"@en , "komparativní superklastrování TransportTools"@cs ;
+    skos:definition "Comparative multi-simulation superclustering unifying CAVER MD tunnel clusters and mapping AQUA-DUCT transport events onto geometric pathways."@en .
+
+cdbo:CDBO_0000727 a owl:Class ;
+    oboInOwl:id "CDBO:0000727" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "grid or sphere-rolling pore detection method"@en , "mřížková či sférická metoda detekce pórů"@cs ;
+    skos:altLabel "HOLE / CHAP / MDpocket method"@en ;
+    skos:definition "Non-Voronoi geometric cavity/pore detection based on Monte Carlo sphere rolling (HOLE/CHAP) or alpha-shape / grid occupancy (fpocket/MDpocket)."@en .
+
+cdbo:CDBO_0000728 a owl:Class ;
+    oboInOwl:id "CDBO:0000728" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "PLM channel-lining prediction method"@en , "PLM predikce lemujících reziduí"@cs ;
+    skos:definition "Deep-learning prediction of channel-lining residue probabilities from protein sequence and structural tokens (e.g., ESM-C, SaProt 3Di)."@en .
+
+# --- 8.3 Origin Determination Strategies ---
+
+cdbo:CDBO_0000730 a owl:Class ;
+    oboInOwl:id "CDBO:0000730" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "channel origin determination strategy"@en , "strategie určení počátku kanálu"@cs ;
+    skos:definition "Specification of how the internal starting point or membrane axis for channel computation was chosen (orthogonal to detection algorithm)."@en .
+
+cdbo:CDBO_0000731 a owl:Class ; oboInOwl:id "CDBO:0000731" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "M-CSA catalytic site origin strategy"@en , "počátek z katalytického místa M-CSA"@cs .
+cdbo:CDBO_0000732 a owl:Class ; oboInOwl:id "CDBO:0000732" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "cofactor origin strategy"@en , "počátek z kofaktoru"@cs .
+cdbo:CDBO_0000733 a owl:Class ; oboInOwl:id "CDBO:0000733" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "ProCognate cognate ligand origin strategy"@en , "počátek z kognátního ligandu ProCognate"@cs .
+cdbo:CDBO_0000734 a owl:Class ; oboInOwl:id "CDBO:0000734" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "geometric cavity origin strategy"@en , "počátek z geometrické dutiny (fpocket / AutoOrigin)"@cs .
+cdbo:CDBO_0000735 a owl:Class ; oboInOwl:id "CDBO:0000735" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "membrane-plane axis origin strategy"@en , "počátek z membránové osy (TMDET / MEMEMBED)"@cs .
+cdbo:CDBO_0000736 a owl:Class ; oboInOwl:id "CDBO:0000736" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "literature-reviewed curated origin strategy"@en , "kurátorovaný literární počátek"@cs .
+cdbo:CDBO_0000737 a owl:Class ; oboInOwl:id "CDBO:0000737" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "AQUA-DUCT object region origin strategy"@en , "počátek z oblasti Object (AQUA-DUCT)"@cs .
+cdbo:CDBO_0000738 a owl:Class ; oboInOwl:id "CDBO:0000738" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
+    rdfs:label "manual user-defined origin strategy"@en , "manuálně definovaný počátek"@cs .
+
+# --- 8.4 Ligand Transport Simulation Methods ---
+
+cdbo:CDBO_0000740 a owl:Class ;
+    oboInOwl:id "CDBO:0000740" ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:label "ligand transport simulation method"@en , "simulační metoda transportu ligandu"@cs ;
+    skos:definition "A computational method evaluating energetic barriers, poses, or kinetics of ligand migration through a biomacromolecular channel."@en .
+
+cdbo:CDBO_0000741 a owl:Class ; oboInOwl:id "CDBO:0000741" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "CaverDock ligand transport method"@en , "metoda transportu ligandů CaverDock"@cs .
+cdbo:CDBO_0000742 a owl:Class ; oboInOwl:id "CDBO:0000742" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
+    rdfs:label "CaverDock lower-bound trajectory method"@en , "CaverDock lower-bound profil"@cs .
+cdbo:CDBO_0000743 a owl:Class ; oboInOwl:id "CDBO:0000743" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
+    rdfs:label "CaverDock contiguous upper-bound method"@en , "CaverDock kontinuální upper-bound profil"@cs .
+cdbo:CDBO_0000744 a owl:Class ; oboInOwl:id "CDBO:0000744" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
+    rdfs:label "CaverDock smoothed upper-bound method"@en , "CaverDock vyhlazený upper-bound profil"@cs .
+cdbo:CDBO_0000745 a owl:Class ; oboInOwl:id "CDBO:0000745" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "unbiased MD ligand tracking method"@en , "neovlivněná MD trajektorie ligandu"@cs .
+cdbo:CDBO_0000746 a owl:Class ; oboInOwl:id "CDBO:0000746" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "random acceleration MD (RAMD) transport method"@en , "RAMD transportní metoda"@cs .
+cdbo:CDBO_0000747 a owl:Class ; oboInOwl:id "CDBO:0000747" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "metadynamics transport method"@en , "metadynamická transportní metoda"@cs .
+cdbo:CDBO_0000748 a owl:Class ; oboInOwl:id "CDBO:0000748" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "umbrella sampling PMF transport method"@en , "umbrella sampling PMF metoda"@cs .
+cdbo:CDBO_0000749 a owl:Class ; oboInOwl:id "CDBO:0000749" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
+    rdfs:label "steered MD (SMD) transport method"@en , "steered MD transportní metoda"@cs .
+
+# --- 8.5 Transport Events, Flux Transitions, Ligands, Structure Sources, Bundles ---
+
+cdbo:CDBO_0000750 a owl:Class ;
+    oboInOwl:id "CDBO:0000750" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "ligand transport event record"@en , "záznam události transportu ligandu"@cs ;
+    skos:definition "An information artifact recording the energetic profile, kinetic observables, directionality, and barrier-residue contacts for a specific ligand traversing a specific channel."@en ;
+    skos:definition "Záznam popisující energetický profil, kinetické veličiny, směr a bariérové kontakty konkrétního ligandu procházejícího konkrétním kanálem."@cs .
+
+cdbo:CDBO_0000751 a owl:Class ;
+    oboInOwl:id "CDBO:0000751" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "inter-cluster flux transition record"@en , "záznam toku mezi klastry (inlet -> outlet)"@cs ;
+    skos:definition "An information artifact quantifying the number of molecular transitions and transit times from an entry pathway/mouth cluster to an exit pathway/mouth cluster (e.g., AQUA-DUCT transition matrix)."@en .
+
+cdbo:CDBO_0000760 a owl:Class ;
+    oboInOwl:id "CDBO:0000760" ;
+    rdfs:subClassOf obo:CHEBI_24431 ;
+    rdfs:label "transported ligand or probe chemical entity"@en , "transportovaný ligand či sonda"@cs ;
+    skos:definition "A chemical entity (substrate, product, drug, inhibitor, cofactor, water, ion, gas, lipid, or probe) identified by canonical InChIKey/SMILES and evaluated for channel transport."@en .
+
+cdbo:CDBO_0000761 a owl:Class ; oboInOwl:id "CDBO:0000761" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
+    rdfs:label "experimental macromolecular structure"@en , "experimentální makromolekulární struktura (PDB)"@cs .
+cdbo:CDBO_0000762 a owl:Class ; oboInOwl:id "CDBO:0000762" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
+    rdfs:label "AlphaFold predicted structure"@en , "predikovaná struktura AlphaFold"@cs .
+cdbo:CDBO_0000763 a owl:Class ; oboInOwl:id "CDBO:0000763" ; rdfs:subClassOf cdbo:CDBO_0000762 ;
+    rdfs:label "AlphaFill cofactor-transplanted structure"@en , "struktura AlphaFill s kofaktory"@cs .
+cdbo:CDBO_0000764 a owl:Class ; oboInOwl:id "CDBO:0000764" ; rdfs:subClassOf cdbo:CDBO_0000762 ;
+    rdfs:label "TmAlphaFold membrane-oriented structure"@en , "membránově orientovaná struktura TmAlphaFold"@cs .
+cdbo:CDBO_0000765 a owl:Class ; oboInOwl:id "CDBO:0000765" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
+    rdfs:label "molecular dynamics structural ensemble"@en , "soubor struktur z molekulární dynamiky (MD)"@cs .
+cdbo:CDBO_0000766 a owl:Class ; oboInOwl:id "CDBO:0000766" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
+    rdfs:label "MD representative conformational frame"@en , "reprezentativní snímek z MD trajektorie"@cs .
+cdbo:CDBO_0000767 a owl:Class ; oboInOwl:id "CDBO:0000767" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
+    rdfs:label "user-deposited structural model"@en , "uživatelsky nahraný strukturní model"@cs .
+
+cdbo:CDBO_0000770 a owl:Class ;
+    oboInOwl:id "CDBO:0000770" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "ChannelsDB transport bundle (.cdb3)"@en , "datový balíček ChannelsDB (.cdb3)"@cs ;
+    skos:definition "An RO-Crate / Parquet container packaging structure metadata, computed pathways, profiles, UniProt-normalized residues, MD time-series, AQUA-DUCT densities, and ligand transport events for ChannelsDB 3.0 ingestion."@en .
+
+# ============================================================================
+# OBJECT PROPERTIES (CDBO_1000001 - CDBO_1000040)
+# ============================================================================
+
+cdbo:CDBO_1000001 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000001" ;
+    rdfs:subPropertyOf obo:RO_0001025 ; # located in
+    rdfs:domain cdbo:CDBO_0000001 ;
+    rdfs:range cdbo:CDBO_0000200 ;
+    rdfs:label "hosted in"@en , "nachází se ve struktuře"@cs ;
+    skos:definition "Relates a biomacromolecular void space (channel, tunnel, pore, cavity, pocket) to the macromolecular structure or ensemble that physically encloses it."@en .
+
+cdbo:CDBO_1000002 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000002" ;
+    rdfs:subPropertyOf obo:RO_0002220 ; # adjacent to
+    rdfs:domain cdbo:CDBO_0000001 ;
+    rdfs:range cdbo:CDBO_0000201 ;
+    rdfs:label "bounded by wall"@en , "ohraničen stěnou"@cs ;
+    skos:definition "Relates an immaterial void space to the material channel wall (lining atoms/residues) that physically bounds it."@en .
+
+cdbo:CDBO_1000003 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000003" ;
+    rdfs:subPropertyOf obo:BFO_0000051 ; # has part
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000100 ;
+    rdfs:label "has anatomical part"@en , "má anatomickou část"@cs ;
+    skos:definition "Relates a biomacromolecular channel to one of its spatial anatomical sub-regions (origin, mouth, bottleneck, vestibule, selectivity filter, gate, layer, centerline, junction)."@en .
+
+cdbo:CDBO_1000004 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000004" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000003 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000101 ;
+    rdfs:label "has origin"@en , "má počátek"@cs .
+
+cdbo:CDBO_1000005 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000005" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000003 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000102 ;
+    rdfs:label "has mouth"@en , "má ústí"@cs .
+
+cdbo:CDBO_1000006 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000006" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000005 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000103 ;
+    rdfs:label "has entry mouth"@en , "má vstupní ústí"@cs .
+
+cdbo:CDBO_1000007 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000007" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000005 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000104 ;
+    rdfs:label "has exit mouth"@en , "má výstupní ústí"@cs .
+
+cdbo:CDBO_1000008 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000008" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000003 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000105 ;
+    rdfs:label "has bottleneck"@en , "má bottleneck"@cs .
+
+cdbo:CDBO_1000009 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000009" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000003 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000110 ;
+    rdfs:label "has layer"@en , "má vrstvu"@cs .
+
+cdbo:CDBO_1000010 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000010" ;
+    rdfs:subPropertyOf cdbo:CDBO_1000003 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000111 ;
+    rdfs:label "has centerline"@en , "má středovou osu"@cs .
+
+cdbo:CDBO_1000011 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000011" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000300 ;
+    rdfs:label "opens to environment zone"@en , "ústí do zóny prostředí"@cs ;
+    skos:definition "Relates a channel (via its mouth) to the cellular or membrane environment zone into which it opens."@en .
+
+cdbo:CDBO_1000012 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000012" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000002 ;
+    rdfs:label "connects internal cavity"@en , "propojuje vnitřní dutinu"@cs ;
+    skos:definition "Relates a tunnel or channel to an internal cavity (such as a buried active site or intermediate reaction chamber) that it accesses or connects."@en .
+
+cdbo:CDBO_1000013 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000013" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000202 ;
+    rdfs:label "has residue contact"@en , "má kontakt s reziduem"@cs .
+
+cdbo:CDBO_1000014 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000014" ;
+    rdfs:subPropertyOf obo:RO_0000087 ; # has role
+    rdfs:domain cdbo:CDBO_0000202 ;
+    rdfs:range cdbo:CDBO_0000210 ;
+    rdfs:label "has residue role"@en , "má roli rezidua"@cs .
+
+cdbo:CDBO_1000015 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000015" ;
+    rdfs:subPropertyOf obo:RO_0000086 ; # has quality
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000400 ;
+    rdfs:label "has conformational gating state"@en , "má konformační stav"@cs .
+
+cdbo:CDBO_1000016 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000016" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000410 ;
+    rdfs:label "has physical validation verdict"@en , "má fyzikální validační verdikt"@cs .
+
+cdbo:CDBO_1000017 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000017" ;
+    rdfs:subPropertyOf obo:RO_0000086 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000220 ;
+    rdfs:label "has subunit architecture"@en , "má podjednotkovou architekturu"@cs .
+
+cdbo:CDBO_1000018 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000018" ;
+    rdfs:subPropertyOf obo:RO_0000086 ;
+    rdfs:domain cdbo:CDBO_0000030 ;
+    rdfs:range cdbo:CDBO_0000310 ;
+    rdfs:label "has pore fold architecture"@en , "má strukturní architekturu póru"@cs .
+
+cdbo:CDBO_1000020 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000020" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000700 ;
+    rdfs:label "has canonical channel identity"@en , "má kanonickou identitu kanálu"@cs .
+
+cdbo:CDBO_1000021 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000021" ;
+    owl:inverseOf cdbo:CDBO_1000022 ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "represented by pathway record"@en , "reprezentován výpočetním záznamem"@cs .
+
+cdbo:CDBO_1000022 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000022" ;
+    rdfs:subPropertyOf obo:IAO_0000136 ; # is about
+    rdfs:domain cdbo:CDBO_0000710 ;
+    rdfs:range cdbo:CDBO_0000010 ;
+    rdfs:label "represents channel"@en , "reprezentuje kanál"@cs .
+
+cdbo:CDBO_1000023 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000023" ;
+    rdfs:domain cdbo:CDBO_0000710 ;
+    rdfs:range cdbo:CDBO_0000200 ;
+    rdfs:label "computed from structure"@en , "spočten ze struktury"@cs .
+
+cdbo:CDBO_1000024 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000024" ;
+    rdfs:range obo:BFO_0000015 ;
+    rdfs:label "computed by method"@en , "spočten metodou"@cs .
+
+cdbo:CDBO_1000025 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000025" ;
+    rdfs:domain cdbo:CDBO_0000710 ;
+    rdfs:range cdbo:CDBO_0000730 ;
+    rdfs:label "uses origin strategy"@en , "používá strategii počátku"@cs .
+
+cdbo:CDBO_1000026 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000026" ;
+    rdfs:subPropertyOf obo:BFO_0000051 ;
+    rdfs:domain cdbo:CDBO_0000715 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "has member pathway record"@en , "obsahuje členský záznam cesty"@cs .
+
+cdbo:CDBO_1000027 a owl:ObjectProperty , owl:SymmetricProperty ;
+    oboInOwl:id "CDBO:1000027" ;
+    rdfs:domain cdbo:CDBO_0000710 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "corresponds to pathway record"@en , "odpovídá záznamu cesty"@cs ;
+    skos:definition "Links corresponding pathway representations across distinct modalities (e.g., a static crystal tunnel, a CAVER MD cluster, an AQUA-DUCT solvent cluster, or a TransportTools supercluster)."@en .
+
+cdbo:CDBO_1000030 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000030" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000600 ;
+    rdfs:label "mediates transport process"@en , "zprostředkovává transportní proces"@cs .
+
+cdbo:CDBO_1000031 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000031" ;
+    rdfs:range cdbo:CDBO_0000760 ;
+    rdfs:label "transports ligand or probe"@en , "transportuje ligand nebo sondu"@cs .
+
+cdbo:CDBO_1000032 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000032" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000750 ;
+    rdfs:label "has transport event record"@en , "má záznam transportu ligandu"@cs .
+
+cdbo:CDBO_1000033 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000033" ;
+    rdfs:domain cdbo:CDBO_0000750 ;
+    rdfs:range cdbo:CDBO_0000202 ;
+    rdfs:label "has barrier residue contact"@en , "má kontakt s bariérovým reziduem"@cs .
+
+cdbo:CDBO_1000034 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000034" ;
+    rdfs:domain cdbo:CDBO_0000751 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "from entry pathway"@en , "ze vstupní cesty"@cs .
+
+cdbo:CDBO_1000035 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000035" ;
+    rdfs:domain cdbo:CDBO_0000751 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "to exit pathway"@en , "do výstupní cesty"@cs .
+
+# ============================================================================
+# DATATYPE PROPERTIES (CDBO_2000001 - CDBO_2000089)
+# ============================================================================
+
+# --- Geometric Metrics (Angstrom = UO:0000019) ---
+cdbo:CDBO_2000001 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000001" ; rdfs:range xsd:float ;
+    rdfs:label "length (Angstrom)"@en , "délka (Å)"@cs ; skos:definition "Total centerline arc length of a channel in Angstroms (UO:0000019)."@en .
+cdbo:CDBO_2000002 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000002" ; rdfs:range xsd:float ;
+    rdfs:label "bottleneck radius (Angstrom)"@en , "poloměr bottlenecku (Å)"@cs ; skos:definition "Minimum inscribed sphere radius along the channel centerline in Angstroms (UO:0000019)."@en .
+cdbo:CDBO_2000003 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000003" ; rdfs:range xsd:float ;
+    rdfs:label "free bottleneck radius (Angstrom)"@en , "volný poloměr bottlenecku (Å)"@cs ; skos:definition "Minimum backbone-only (sidechain-excluded) radius along the channel in Angstroms (MOLE FreeRadius)."@en .
+cdbo:CDBO_2000004 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000004" ; rdfs:range xsd:float ;
+    rdfs:label "membrane-core bottleneck radius (Angstrom)"@en , "poloměr bottlenecku v jádru membrány (Å)"@cs .
+cdbo:CDBO_2000005 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000005" ; rdfs:range xsd:float ;
+    rdfs:label "mean radius (Angstrom)"@en , "průměrný poloměr (Å)"@cs .
+cdbo:CDBO_2000006 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000006" ; rdfs:range xsd:float ;
+    rdfs:label "maximum radius (Angstrom)"@en , "maximální poloměr (Å)"@cs .
+cdbo:CDBO_2000007 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000007" ; rdfs:range xsd:float ;
+    rdfs:label "curvature (tortuosity ratio)"@en , "zakřivení (poměr délky a přímé vzdálenosti)"@cs ; skos:definition "Dimensionless ratio of centerline length to Euclidean distance between endpoints (>= 1.0)."@en .
+cdbo:CDBO_2000008 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000008" ; rdfs:range xsd:float ;
+    rdfs:label "radial angular enclosure"@en , "radiální úhlové obklopení"@cs ; skos:definition "Median angular enclosure 1 - max_angular_gap/(2*pi) in [0, 1] measuring physical burial inside protein atoms."@en .
+cdbo:CDBO_2000009 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000009" ; rdfs:range xsd:float ;
+    rdfs:label "membrane span ratio"@en , "poměr prostupu membránou"@cs ; skos:definition "Fraction of lipid bilayer thickness [-z_half, +z_half] spanned by a candidate transmembrane pore in [0, 1]."@en .
+cdbo:CDBO_2000010 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000010" ; rdfs:range xsd:integer ;
+    rdfs:label "lining transmembrane segment count"@en , "počet lemujících transmembránových segmentů"@cs .
+cdbo:CDBO_2000011 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000011" ; rdfs:range xsd:float ;
+    rdfs:label "bottleneck pLDDT confidence"@en , "pLDDT spolehlivost v bottlenecku"@cs .
+cdbo:CDBO_2000012 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000012" ; rdfs:range xsd:float ;
+    rdfs:label "mean lining pLDDT confidence"@en , "průměrné pLDDT lemujících reziduí"@cs .
+
+# --- Physicochemical Metrics ---
+cdbo:CDBO_2000020 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000020" ; rdfs:range xsd:float ;
+    rdfs:label "hydropathy (Kyte-Doolittle)"@en , "hydropatie (Kyte-Doolittle)"@cs .
+cdbo:CDBO_2000021 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000021" ; rdfs:range xsd:float ;
+    rdfs:label "hydrophobicity"@en , "hydrofobicita"@cs .
+cdbo:CDBO_2000022 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000022" ; rdfs:range xsd:float ;
+    rdfs:label "polarity (Zimmerman)"@en , "polarita (Zimmerman)"@cs .
+cdbo:CDBO_2000023 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000023" ; rdfs:range xsd:float ;
+    rdfs:label "net formal charge"@en , "celkový formální náboj"@cs .
+cdbo:CDBO_2000024 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000024" ; rdfs:range xsd:integer ;
+    rdfs:label "positive lining residue count"@en , "počet kladně nabitých reziduí"@cs .
+cdbo:CDBO_2000025 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000025" ; rdfs:range xsd:integer ;
+    rdfs:label "negative lining residue count"@en , "počet záporně nabitých reziduí"@cs .
+cdbo:CDBO_2000026 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000026" ; rdfs:range xsd:float ;
+    rdfs:label "mutability (Jones)"@en , "mutabilita (Jones)"@cs .
+
+# --- MD & Gating Metrics (ns = UO:0000150) ---
+cdbo:CDBO_2000030 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000030" ; rdfs:range xsd:float ;
+    rdfs:label "open probability"@en , "pravděpodobnost otevření"@cs ; skos:definition "Fraction of analyzed MD frames in which the channel is open above probeRadiusAngstrom, in [0, 1]."@en .
+cdbo:CDBO_2000031 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000031" ; rdfs:range xsd:integer ;
+    rdfs:label "total analyzed MD frames"@en , "celkový počet analyzovaných MD snímků"@cs .
+cdbo:CDBO_2000032 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000032" ; rdfs:range xsd:integer ;
+    rdfs:label "open MD frames count"@en , "počet otevřených MD snímků"@cs .
+cdbo:CDBO_2000033 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000033" ; rdfs:range xsd:float ;
+    rdfs:label "probe radius (Angstrom)"@en , "poloměr sondy (Å)"@cs .
+cdbo:CDBO_2000034 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000034" ; rdfs:range xsd:float ;
+    rdfs:label "mean CAVER throughput"@en , "průměrný throughput (CAVER)"@cs .
+cdbo:CDBO_2000035 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000035" ; rdfs:range xsd:float ;
+    rdfs:label "maximum CAVER throughput"@en , "maximální throughput (CAVER)"@cs .
+cdbo:CDBO_2000036 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000036" ; rdfs:range xsd:float ;
+    rdfs:label "CAVER priority score"@en , "skóre priority (CAVER)"@cs .
+cdbo:CDBO_2000037 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000037" ; rdfs:range xsd:float ;
+    rdfs:label "mean open duration (ns)"@en , "průměrná doba otevření (ns)"@cs .
+cdbo:CDBO_2000038 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000038" ; rdfs:range xsd:integer ;
+    rdfs:label "gating transitions count"@en , "počet přechodů otevřeno/zavřeno"@cs .
+
+# --- AQUA-DUCT Solvent / Flux Metrics ---
+cdbo:CDBO_2000040 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000040" ; rdfs:range xsd:float ;
+    rdfs:label "influx rate (events/ns)"@en , "rychlost vstupního toku (události/ns)"@cs .
+cdbo:CDBO_2000041 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000041" ; rdfs:range xsd:float ;
+    rdfs:label "outflux rate (events/ns)"@en , "rychlost výstupního toku (události/ns)"@cs .
+cdbo:CDBO_2000042 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000042" ; rdfs:range xsd:float ;
+    rdfs:label "net flux asymmetry"@en , "asymetrie čistého toku"@cs ; skos:definition "Normalized flux asymmetry (in - out) / (in + out) in [-1, 1]; positive favors influx, negative favors egress."@en .
+cdbo:CDBO_2000043 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000043" ; rdfs:range xsd:float ;
+    rdfs:label "mean dwell time (ns)"@en , "průměrná doba zdržení (ns)"@cs .
+cdbo:CDBO_2000044 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000044" ; rdfs:range xsd:integer ;
+    rdfs:label "observed transition events count"@en , "počet pozorovaných přechodových událostí"@cs .
+
+# --- Ligand Transport Energetics (kcal/mol) ---
+cdbo:CDBO_2000050 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000050" ; rdfs:range xsd:float ;
+    rdfs:label "bound state energy (kcal/mol)"@en , "energie vázaného stavu E_bound (kcal/mol)"@cs .
+cdbo:CDBO_2000051 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000051" ; rdfs:range xsd:float ;
+    rdfs:label "maximum barrier energy (kcal/mol)"@en , "maximální energie bariéry E_max (kcal/mol)"@cs .
+cdbo:CDBO_2000052 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000052" ; rdfs:range xsd:float ;
+    rdfs:label "surface energy (kcal/mol)"@en , "povrchová energie E_surface (kcal/mol)"@cs .
+cdbo:CDBO_2000053 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000053" ; rdfs:range xsd:float ;
+    rdfs:label "binding activation barrier E_a,bind (kcal/mol)"@en , "aktivační bariéra vazby E_a,bind (kcal/mol)"@cs .
+cdbo:CDBO_2000054 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000054" ; rdfs:range xsd:float ;
+    rdfs:label "unbinding activation barrier E_a,unbind (kcal/mol)"@en , "aktivační bariéra uvolnění E_a,unbind (kcal/mol)"@cs .
+cdbo:CDBO_2000055 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000055" ; rdfs:range xsd:float ;
+    rdfs:label "PMF free-energy barrier (kcal/mol)"@en , "PMF volně-energetická bariéra (kcal/mol)"@cs .
+cdbo:CDBO_2000056 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000056" ; rdfs:range xsd:boolean ;
+    rdfs:label "has steric clash warning"@en , "příznak sterické kolize"@cs .
+
+# --- Residue, Sequence, Identity & Provenance Identifiers ---
+cdbo:CDBO_2000060 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000060" ; rdfs:range xsd:string ;
+    rdfs:label "UniProtKB accession"@en , "UniProtKB přístupový kód"@cs .
+cdbo:CDBO_2000061 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000061" ; rdfs:range xsd:integer ;
+    rdfs:label "UniProt canonical residue position"@en , "kanonická UniProt pozice rezidua"@cs .
+cdbo:CDBO_2000062 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000062" ; rdfs:range xsd:string ;
+    rdfs:label "PDB identifier"@en , "PDB identifikátor"@cs .
+cdbo:CDBO_2000063 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000063" ; rdfs:range xsd:string ;
+    rdfs:label "author chain identifier"@en , "identifikátor řetězce"@cs .
+cdbo:CDBO_2000064 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000064" ; rdfs:range xsd:integer ;
+    rdfs:label "author residue sequence number"@en , "číslo rezidua ve struktuře"@cs .
+cdbo:CDBO_2000065 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000065" ; rdfs:range xsd:string ;
+    rdfs:label "residue three-letter name"@en , "třípísmenný kód rezidua"@cs .
+cdbo:CDBO_2000066 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000066" ; rdfs:range xsd:string ;
+    rdfs:label "secondary structure element (SSE) label"@en , "označení sekundární struktury (SSE)"@cs .
+cdbo:CDBO_2000067 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000067" ; rdfs:range xsd:float ;
+    rdfs:label "residue occupancy fraction"@en , "podíl výskytu rezidua"@cs .
+cdbo:CDBO_2000068 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000068" ; rdfs:range xsd:float ;
+    rdfs:label "minimum contact distance (Angstrom)"@en , "minimální kontaktní vzdálenost (Å)"@cs .
+cdbo:CDBO_2000069 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000069" ; rdfs:range xsd:boolean ;
+    rdfs:label "is backbone-only contact"@en , "kontakt pouze s hlavní kostrou"@cs .
+
+cdbo:CDBO_2000070 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000070" ; rdfs:range xsd:string ;
+    rdfs:label "canonical channel name"@en , "kanonický název kanálu"@cs .
+cdbo:CDBO_2000071 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000071" ; rdfs:range xsd:string ;
+    rdfs:label "deterministic tunnel barcode hash"@en , "deterministický barcode hash tunelu"@cs .
+cdbo:CDBO_2000072 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000072" ; rdfs:range xsd:string ;
+    rdfs:label "stoichiometry label"@en , "označení stechiometrie"@cs .
+cdbo:CDBO_2000073 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000073" ; rdfs:range xsd:string ;
+    rdfs:label "local computation pathway ID"@en , "lokální ID cesty ve výpočtu"@cs .
+cdbo:CDBO_2000074 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000074" ; rdfs:range xsd:string ;
+    rdfs:label "InChIKey"@en , "InChIKey"@cs .
+cdbo:CDBO_2000075 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000075" ; rdfs:range xsd:string ;
+    rdfs:label "canonical SMILES"@en , "kanonický SMILES"@cs .
+cdbo:CDBO_2000076 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000076" ; rdfs:range xsd:string ;
+    rdfs:label "PDB Chemical Component Dictionary (CCD) ID"@en , "kód PDB CCD"@cs .
+cdbo:CDBO_2000077 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000077" ; rdfs:range xsd:string ;
+    rdfs:label "software version"@en , "verze softwaru"@cs .
+cdbo:CDBO_2000078 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000078" ; rdfs:range xsd:string ;
+    rdfs:label "OCI container digest"@en , "hash OCI kontejneru"@cs .
+cdbo:CDBO_2000079 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000079" ; rdfs:range xsd:integer ;
+    rdfs:label "random seed"@en , "náhodný seed"@cs .
+cdbo:CDBO_2000080 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000080" ; rdfs:range xsd:anyURI ;
+    rdfs:label "artifact URI"@en , "URI datového artefaktu"@cs .
+cdbo:CDBO_2000081 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000081" ; rdfs:range xsd:float ;
+    rdfs:label "membrane half-thickness Z_half (Angstrom)"@en , "poloviční tloušťka membrány Z_half (Å)"@cs .
+cdbo:CDBO_2000082 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000082" ; rdfs:range xsd:string ;
+    rdfs:label "membrane biological polarity"@en , "biologická polarita membrány"@cs .

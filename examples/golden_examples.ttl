@@ -1,0 +1,462 @@
+@prefix cdbo:    <https://w3id.org/channelsdb/ontology/> .
+@prefix ex:      <https://w3id.org/channelsdb/examples/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# ChannelsDB Ontology (CDBO) — Golden Benchmark RDF Knowledge Graph Examples
+# ============================================================================
+# Covers 7 canonical structural biology systems illustrating tunnels, pores,
+# composite channel systems, internal cavities, membrane orientation,
+# oligomeric stoichiometry, MD dynamics, AQUA-DUCT flux, TransportTools
+# superclusters, and CaverDockKB ligand transport.
+# ============================================================================
+
+# --- Shared Reusable Method, Zone, State, Verdict, Role & Architecture Nodes ---
+
+ex:method_mole2 a cdbo:CDBO_0000721 ;
+    rdfs:label "MOLE 2.5"@en ;
+    cdbo:CDBO_2000077 "MOLE 2.5.26.10.17"^^xsd:string .
+
+ex:method_caver3_md a cdbo:CDBO_0000723 ;
+    rdfs:label "CAVER 3.02 MD"@en ;
+    cdbo:CDBO_2000077 "CAVER 3.02"^^xsd:string ;
+    cdbo:CDBO_2000079 1 .
+
+ex:method_tmaf_mole a cdbo:CDBO_0000724 ;
+    rdfs:label "TmAlphaFold-MOLE 2.5"@en ;
+    cdbo:CDBO_2000077 "tmaf_mole 0.1.0 / MOLE 2.5.26.10.17"^^xsd:string .
+
+ex:method_aquaduct a cdbo:CDBO_0000725 ;
+    rdfs:label "AQUA-DUCT 1.0"@en ;
+    cdbo:CDBO_2000077 "AQUA-DUCT 1.0.11"^^xsd:string .
+
+ex:method_transporttools a cdbo:CDBO_0000726 ;
+    rdfs:label "TransportTools"@en ;
+    cdbo:CDBO_2000077 "TransportTools 0.9.5"^^xsd:string .
+
+ex:method_caverdock_smooth a cdbo:CDBO_0000744 ;
+    rdfs:label "CaverDockKB Smoothed Upper-Bound"@en ;
+    cdbo:CDBO_2000077 "CaverDockKB 0.1.0"^^xsd:string .
+
+ex:orig_cofactor a cdbo:CDBO_0000732 ; rdfs:label "Cofactor origin (HEM)"@en .
+ex:orig_csa      a cdbo:CDBO_0000731 ; rdfs:label "M-CSA catalytic site origin"@en .
+ex:orig_tmdet    a cdbo:CDBO_0000735 ; rdfs:label "TMDET membrane axis origin"@en .
+ex:orig_auto     a cdbo:CDBO_0000734 ; rdfs:label "MOLE AutoOrigin cavity"@en .
+ex:orig_aq       a cdbo:CDBO_0000737 ; rdfs:label "AQUA-DUCT Object region"@en .
+ex:orig_reviewed a cdbo:CDBO_0000736 ; rdfs:label "Literature reviewed origin"@en .
+
+ex:zone_extra       a cdbo:CDBO_0000301 ; rdfs:label "Extracellular aqueous zone"@en .
+ex:zone_intra       a cdbo:CDBO_0000302 ; rdfs:label "Intracellular aqueous zone"@en .
+ex:zone_mem_core    a cdbo:CDBO_0000303 ; rdfs:label "Membrane hydrocarbon core"@en .
+ex:zone_mem_if_in   a cdbo:CDBO_0000306 ; rdfs:label "Intracellular membrane interface"@en .
+
+ex:state_open       a cdbo:CDBO_0000401 ; rdfs:label "Open channel state"@en .
+ex:state_tight      a cdbo:CDBO_0000402 ; rdfs:label "Constricted / loop-pinched state"@en .
+ex:state_transient  a cdbo:CDBO_0000407 ; rdfs:label "Transient dynamic channel state"@en .
+
+ex:verdict_valid    a cdbo:CDBO_0000411 ; rdfs:label "Physically validated channel"@en .
+
+ex:role_lining      a cdbo:CDBO_0000211 ; rdfs:label "Lining residue role"@en .
+ex:role_bottleneck  a cdbo:CDBO_0000212 ; rdfs:label "Bottleneck residue role"@en .
+ex:role_gating      a cdbo:CDBO_0000213 ; rdfs:label "Gating residue role"@en .
+ex:role_filter      a cdbo:CDBO_0000214 ; rdfs:label "Selectivity filter residue role"@en .
+ex:role_barrier     a cdbo:CDBO_0000217 ; rdfs:label "Transport barrier residue role"@en .
+
+ex:arch_1x          a cdbo:CDBO_0000221 ; rdfs:label "Intra-subunit (1x)"@en .
+ex:arch_4x_axial    a cdbo:CDBO_0000223 ; rdfs:label "Homo-oligomeric axial (4x)"@en .
+ex:arch_hetero_2x   a cdbo:CDBO_0000225 ; rdfs:label "Hetero-oligomeric (Hetero-2x)"@en .
+
+ex:fold_alpha       a cdbo:CDBO_0000311 ; rdfs:label "Alpha-helical bundle"@en .
+ex:fold_reentrant   a cdbo:CDBO_0000313 ; rdfs:label "Re-entrant loop-lined"@en .
+
+# ============================================================================
+# SYSTEM 1: Human CYP3A4 (P08684 / PDB 1TQN) — Enzyme Tunnels + CaverDockKB
+# ============================================================================
+
+ex:struct_1tqn a cdbo:CDBO_0000761 ;
+    rdfs:label "Human Cytochrome P450 3A4 (PDB 1TQN)"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000062 "1tqn"^^xsd:string .
+
+ex:cavity_1tqn_heme a cdbo:CDBO_0000003 ;
+    rdfs:label "CYP3A4 buried heme active site cavity"@en ;
+    cdbo:CDBO_1000001 ex:struct_1tqn .
+
+ex:canon_cyp3a4_2a a cdbo:CDBO_0000700 ;
+    rdfs:label "CYP3A4 Canonical Tunnel 2a"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000070 "2a"^^xsd:string ;
+    cdbo:CDBO_2000071 "TH1:CYP3A4:1x:BC-loop-FG-loop:A1B2C3D4"^^xsd:string ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:origin_1tqn_hem a cdbo:CDBO_0000101 ; rdfs:label "HEM 600 A distal Fe origin"@en .
+ex:mouth_1tqn_2a   a cdbo:CDBO_0000103 ; rdfs:label "CYP3A4 2a membrane-interface mouth"@en .
+ex:bn_1tqn_2a      a cdbo:CDBO_0000105 ; rdfs:label "CYP3A4 2a Phe108/Arg212 bottleneck"@en .
+
+ex:res_1tqn_f108 a cdbo:CDBO_0000202 ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000061 108 ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 108 ;
+    cdbo:CDBO_2000065 "PHE"^^xsd:string ;
+    cdbo:CDBO_2000066 "BC-loop"^^xsd:string ;
+    cdbo:CDBO_2000067 "0.62"^^xsd:float ;
+    cdbo:CDBO_2000069 false ;
+    cdbo:CDBO_1000014 ex:role_bottleneck , ex:role_barrier .
+
+ex:res_1tqn_r212 a cdbo:CDBO_0000202 ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000061 212 ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 212 ;
+    cdbo:CDBO_2000065 "ARG"^^xsd:string ;
+    cdbo:CDBO_2000066 "FG-loop"^^xsd:string ;
+    cdbo:CDBO_2000067 "0.48"^^xsd:float ;
+    cdbo:CDBO_2000069 false ;
+    cdbo:CDBO_1000014 ex:role_bottleneck .
+
+ex:ligand_testosterone a cdbo:CDBO_0000760 ;
+    rdfs:label "Testosterone"@en ;
+    cdbo:CDBO_2000074 "MUMGGOZAMZWBJJ-DYKIIFRCSA-N"^^xsd:string ;
+    cdbo:CDBO_2000075 "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]34C)[C@@H]1CC[C@@H]2O"^^xsd:string ;
+    cdbo:CDBO_2000076 "TES"^^xsd:string .
+
+ex:transport_1tqn_2a_tes a cdbo:CDBO_0000750 ;
+    rdfs:label "Testosterone influx along CYP3A4 tunnel 2a (CaverDockKB)"@en ;
+    cdbo:CDBO_1000031 ex:ligand_testosterone ;
+    cdbo:CDBO_1000024 ex:method_caverdock_smooth ;
+    cdbo:CDBO_1000033 ex:res_1tqn_f108 ;
+    cdbo:CDBO_2000050 "-8.4"^^xsd:float ;
+    cdbo:CDBO_2000051 "-4.9"^^xsd:float ;
+    cdbo:CDBO_2000052 "-8.1"^^xsd:float ;
+    cdbo:CDBO_2000053 "3.2"^^xsd:float ;
+    cdbo:CDBO_2000054 "3.5"^^xsd:float ;
+    cdbo:CDBO_2000056 false .
+
+ex:tunnel_1tqn_2a a cdbo:CDBO_0000013 , cdbo:CDBO_0000022 ; # SubstrateAccessTunnel + MembraneInterfaceTunnel
+    rdfs:label "CYP3A4 substrate access tunnel 2a"@en ;
+    cdbo:CDBO_1000001 ex:struct_1tqn ;
+    cdbo:CDBO_1000004 ex:origin_1tqn_hem ;
+    cdbo:CDBO_1000006 ex:mouth_1tqn_2a ;
+    cdbo:CDBO_1000008 ex:bn_1tqn_2a ;
+    cdbo:CDBO_1000011 ex:zone_mem_if_in ;
+    cdbo:CDBO_1000012 ex:cavity_1tqn_heme ;
+    cdbo:CDBO_1000013 ex:res_1tqn_f108 , ex:res_1tqn_r212 ;
+    cdbo:CDBO_1000015 ex:state_open ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_1000020 ex:canon_cyp3a4_2a ;
+    cdbo:CDBO_1000032 ex:transport_1tqn_2a_tes ;
+    cdbo:CDBO_2000001 "26.4"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.85"^^xsd:float ;
+    cdbo:CDBO_2000003 "2.30"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.24"^^xsd:float ;
+    cdbo:CDBO_2000020 "0.42"^^xsd:float ;
+    cdbo:CDBO_2000022 "5.80"^^xsd:float ;
+    cdbo:CDBO_2000023 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:rec_1tqn_2a_mole a cdbo:CDBO_0000711 ;
+    rdfs:label "MOLE 2.5 static record for 1TQN tunnel 2a"@en ;
+    cdbo:CDBO_2000073 "1tqn_T2a_1"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_1tqn_2a ;
+    cdbo:CDBO_1000023 ex:struct_1tqn ;
+    cdbo:CDBO_1000024 ex:method_mole2 ;
+    cdbo:CDBO_1000025 ex:orig_cofactor .
+
+ex:mouth_1tqn_S a cdbo:CDBO_0000102 ; rdfs:label "CYP3A4 solvent tunnel S aqueous mouth"@en .
+
+ex:tunnel_1tqn_S a cdbo:CDBO_0000015 , cdbo:CDBO_0000026 ; # SolventTunnel + IntracellularFacingTunnel
+    rdfs:label "CYP3A4 solvent tunnel S"@en ;
+    cdbo:CDBO_1000001 ex:struct_1tqn ;
+    cdbo:CDBO_1000004 ex:origin_1tqn_hem ;
+    cdbo:CDBO_1000005 ex:mouth_1tqn_S ;
+    cdbo:CDBO_1000011 ex:zone_intra ;
+    cdbo:CDBO_1000012 ex:cavity_1tqn_heme ;
+    cdbo:CDBO_1000015 ex:state_open ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_2000001 "22.1"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.48"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.18"^^xsd:float ;
+    cdbo:CDBO_2000020 "-0.65"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:system_1tqn_network a cdbo:CDBO_0000040 ; # CompositeChannelSystem
+    rdfs:label "CYP3A4 branched heme-cavity tunnel network"@en ;
+    cdbo:CDBO_1000001 ex:struct_1tqn ;
+    obo:BFO_0000051 ex:tunnel_1tqn_2a , ex:tunnel_1tqn_S .
+
+# ============================================================================
+# SYSTEM 2: LinB (D4Z2G1) — Static + CAVER 3.0 MD + AQUA-DUCT + TransportTools
+# ============================================================================
+
+ex:struct_linb_md a cdbo:CDBO_0000765 ;
+    rdfs:label "Haloalkane dehalogenase LinB MD ensemble (500 ns)"@en ;
+    cdbo:CDBO_2000060 "D4Z2G1"^^xsd:string ;
+    cdbo:CDBO_2000062 "1mj5"^^xsd:string .
+
+ex:canon_linb_p1 a cdbo:CDBO_0000700 ;
+    rdfs:label "LinB Canonical Main Tunnel p1"@en ;
+    cdbo:CDBO_2000060 "D4Z2G1"^^xsd:string ;
+    cdbo:CDBO_2000070 "p1"^^xsd:string ;
+    cdbo:CDBO_2000071 "TH1:LinB:1x:Cap-Core:D108.W109.L177"^^xsd:string ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:origin_linb_asp108 a cdbo:CDBO_0000101 ; rdfs:label "LinB Asp108 nucleophilic active site origin"@en .
+ex:mouth_linb_p1      a cdbo:CDBO_0000103 ; rdfs:label "LinB p1 aqueous mouth"@en .
+
+ex:res_linb_l177 a cdbo:CDBO_0000202 ;
+    cdbo:CDBO_2000060 "D4Z2G1"^^xsd:string ;
+    cdbo:CDBO_2000061 177 ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 177 ;
+    cdbo:CDBO_2000065 "LEU"^^xsd:string ;
+    cdbo:CDBO_2000067 "0.91"^^xsd:float ;
+    cdbo:CDBO_1000014 ex:role_bottleneck , ex:role_gating .
+
+ex:tunnel_linb_p1 a cdbo:CDBO_0000012 ; # EnzymeAccessTunnel
+    rdfs:label "LinB main access tunnel p1"@en ;
+    cdbo:CDBO_1000001 ex:struct_linb_md ;
+    cdbo:CDBO_1000004 ex:origin_linb_asp108 ;
+    cdbo:CDBO_1000006 ex:mouth_linb_p1 ;
+    cdbo:CDBO_1000013 ex:res_linb_l177 ;
+    cdbo:CDBO_1000015 ex:state_transient ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_1000020 ex:canon_linb_p1 ;
+    cdbo:CDBO_2000001 "15.8"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.62"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.14"^^xsd:float ;
+    cdbo:CDBO_2000030 "0.84"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:rec_linb_p1_static a cdbo:CDBO_0000711 ;
+    rdfs:label "LinB p1 static crystal MOLE record"@en ;
+    cdbo:CDBO_2000073 "1mj5_p1"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_linb_p1 ;
+    cdbo:CDBO_1000023 ex:struct_linb_md ;
+    cdbo:CDBO_1000024 ex:method_mole2 ;
+    cdbo:CDBO_1000025 ex:orig_csa .
+
+ex:rec_linb_p1_caver_md a cdbo:CDBO_0000713 ; # MDTunnelClusterRecord
+    rdfs:label "LinB p1 CAVER 3.0 MD cluster 1"@en ;
+    cdbo:CDBO_2000073 "cluster_1"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_linb_p1 ;
+    cdbo:CDBO_1000023 ex:struct_linb_md ;
+    cdbo:CDBO_1000024 ex:method_caver3_md ;
+    cdbo:CDBO_1000025 ex:orig_csa ;
+    cdbo:CDBO_2000030 "0.84"^^xsd:float ;
+    cdbo:CDBO_2000031 5000 ;
+    cdbo:CDBO_2000032 4200 ;
+    cdbo:CDBO_2000033 "0.9"^^xsd:float ;
+    cdbo:CDBO_2000034 "0.68"^^xsd:float ;
+    cdbo:CDBO_2000036 "0.57"^^xsd:float .
+
+ex:rec_linb_p1_aquaduct a cdbo:CDBO_0000714 ; # SolventClusterRecord
+    rdfs:label "LinB p1 AQUA-DUCT water cluster 1"@en ;
+    cdbo:CDBO_2000073 "aq_cluster_1"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_linb_p1 ;
+    cdbo:CDBO_1000023 ex:struct_linb_md ;
+    cdbo:CDBO_1000024 ex:method_aquaduct ;
+    cdbo:CDBO_1000025 ex:orig_aq ;
+    cdbo:CDBO_2000040 "1.85"^^xsd:float ;
+    cdbo:CDBO_2000041 "1.42"^^xsd:float ;
+    cdbo:CDBO_2000042 "0.13"^^xsd:float ;
+    cdbo:CDBO_2000043 "0.45"^^xsd:float .
+
+ex:rec_linb_p1_supercluster a cdbo:CDBO_0000715 ; # SuperclusterRecord
+    rdfs:label "LinB p1 TransportTools Supercluster SC_001"@en ;
+    cdbo:CDBO_2000073 "SC_001"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_linb_p1 ;
+    cdbo:CDBO_1000023 ex:struct_linb_md ;
+    cdbo:CDBO_1000024 ex:method_transporttools ;
+    cdbo:CDBO_1000026 ex:rec_linb_p1_caver_md ;
+    cdbo:CDBO_1000027 ex:rec_linb_p1_aquaduct .
+
+# ============================================================================
+# SYSTEM 3: KcsA Potassium Channel (P0A334 / PDB 1BL8) — 4x Ion Channel Pore
+# ============================================================================
+
+ex:struct_1bl8 a cdbo:CDBO_0000761 ;
+    rdfs:label "Streptomyces lividans KcsA K+ channel homotetramer (PDB 1BL8)"@en ;
+    cdbo:CDBO_2000060 "P0A334"^^xsd:string ;
+    cdbo:CDBO_2000062 "1bl8"^^xsd:string ;
+    cdbo:CDBO_2000081 "15.2"^^xsd:float ;
+    cdbo:CDBO_2000082 "+Z=extracellular,-Z=intracellular"^^xsd:string .
+
+ex:mouth_1bl8_ext a cdbo:CDBO_0000102 ; rdfs:label "KcsA extracellular pore mouth"@en .
+ex:mouth_1bl8_int a cdbo:CDBO_0000102 ; rdfs:label "KcsA intracellular pore mouth"@en .
+ex:filter_1bl8    a cdbo:CDBO_0000108 ; rdfs:label "KcsA TVGYG selectivity filter"@en .
+ex:vestibule_1bl8 a cdbo:CDBO_0000107 ; rdfs:label "KcsA water-filled central vestibule"@en .
+
+ex:res_1bl8_g77 a cdbo:CDBO_0000202 ;
+    cdbo:CDBO_2000060 "P0A334"^^xsd:string ;
+    cdbo:CDBO_2000061 77 ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 77 ;
+    cdbo:CDBO_2000065 "GLY"^^xsd:string ;
+    cdbo:CDBO_2000066 "P-loop"^^xsd:string ;
+    cdbo:CDBO_2000067 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000069 true ;
+    cdbo:CDBO_1000014 ex:role_filter , ex:role_bottleneck .
+
+ex:pore_1bl8_axial a cdbo:CDBO_0000032 ; # IonChannelPore (subclass of TransmembranePore -> Pore -> Channel)
+    rdfs:label "KcsA central axial potassium pore"@en ;
+    cdbo:CDBO_1000001 ex:struct_1bl8 ;
+    cdbo:CDBO_1000005 ex:mouth_1bl8_ext , ex:mouth_1bl8_int ;
+    cdbo:CDBO_1000003 ex:filter_1bl8 , ex:vestibule_1bl8 ;
+    cdbo:CDBO_1000011 ex:zone_extra , ex:zone_intra ;
+    cdbo:CDBO_1000013 ex:res_1bl8_g77 ;
+    cdbo:CDBO_1000015 ex:state_open ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_4x_axial ;
+    cdbo:CDBO_1000018 ex:fold_alpha , ex:fold_reentrant ;
+    cdbo:CDBO_2000001 "45.2"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.32"^^xsd:float ;
+    cdbo:CDBO_2000003 "1.41"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.03"^^xsd:float ;
+    cdbo:CDBO_2000008 "0.94"^^xsd:float ;
+    cdbo:CDBO_2000009 "1.00"^^xsd:float ;
+    cdbo:CDBO_2000010 8 ;
+    cdbo:CDBO_2000072 "4x"^^xsd:string .
+
+# ============================================================================
+# SYSTEM 4: Human Aquaporin-1 (P29972 / TmAlphaFold) — 1x Tight Water Pore
+# ============================================================================
+
+ex:struct_tmaf_aqp1 a cdbo:CDBO_0000764 ;
+    rdfs:label "Human Aquaporin-1 TmAlphaFold model (P29972)"@en ;
+    cdbo:CDBO_2000060 "P29972"^^xsd:string ;
+    cdbo:CDBO_2000081 "14.5"^^xsd:float ;
+    cdbo:CDBO_2000082 "+Z=extracellular,-Z=intracellular"^^xsd:string .
+
+ex:mouth_aqp1_ext a cdbo:CDBO_0000102 ; rdfs:label "AQP1 extracellular pore vestibule mouth"@en .
+ex:mouth_aqp1_int a cdbo:CDBO_0000102 ; rdfs:label "AQP1 cytoplasmic pore mouth"@en .
+
+ex:res_aqp1_r195 a cdbo:CDBO_0000202 ;
+    cdbo:CDBO_2000060 "P29972"^^xsd:string ;
+    cdbo:CDBO_2000061 195 ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 195 ;
+    cdbo:CDBO_2000065 "ARG"^^xsd:string ;
+    cdbo:CDBO_2000066 "TM6"^^xsd:string ;
+    cdbo:CDBO_2000067 "0.95"^^xsd:float ;
+    cdbo:CDBO_1000014 ex:role_filter , ex:role_bottleneck .
+
+ex:pore_aqp1_water a cdbo:CDBO_0000033 ; # WaterSoluteChannelPore
+    rdfs:label "Human AQP1 monomeric transmembrane water pore"@en ;
+    cdbo:CDBO_1000001 ex:struct_tmaf_aqp1 ;
+    cdbo:CDBO_1000005 ex:mouth_aqp1_ext , ex:mouth_aqp1_int ;
+    cdbo:CDBO_1000011 ex:zone_extra , ex:zone_intra ;
+    cdbo:CDBO_1000013 ex:res_aqp1_r195 ;
+    cdbo:CDBO_1000015 ex:state_tight ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_1000018 ex:fold_alpha , ex:fold_reentrant ;
+    cdbo:CDBO_2000001 "38.6"^^xsd:float ;
+    cdbo:CDBO_2000002 "0.68"^^xsd:float ;
+    cdbo:CDBO_2000003 "1.45"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.09"^^xsd:float ;
+    cdbo:CDBO_2000008 "0.89"^^xsd:float ;
+    cdbo:CDBO_2000009 "0.98"^^xsd:float ;
+    cdbo:CDBO_2000010 8 ;
+    cdbo:CDBO_2000011 "92.4"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:rec_aqp1_tmaf a cdbo:CDBO_0000712 ; # TransmembranePoreRecord
+    rdfs:label "TmAlphaFold-MOLE pore record for AQP1"@en ;
+    cdbo:CDBO_2000073 "P29972_pore_1"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:pore_aqp1_water ;
+    cdbo:CDBO_1000023 ex:struct_tmaf_aqp1 ;
+    cdbo:CDBO_1000024 ex:method_tmaf_mole ;
+    cdbo:CDBO_1000025 ex:orig_tmdet .
+
+# ============================================================================
+# SYSTEM 5: Human Olfactory GPCR OR7A10 (O76100) — Lateral Membrane-Core Tunnel
+# ============================================================================
+
+ex:struct_tmaf_or7a10 a cdbo:CDBO_0000764 ;
+    rdfs:label "Human Olfactory Receptor 7A10 TmAlphaFold model (O76100)"@en ;
+    cdbo:CDBO_2000060 "O76100"^^xsd:string ;
+    cdbo:CDBO_2000081 "15.0"^^xsd:float .
+
+ex:origin_or7a10 a cdbo:CDBO_0000101 ; rdfs:label "OR7A10 orthosteric odorant pocket origin"@en .
+ex:mouth_or7a10  a cdbo:CDBO_0000102 ; rdfs:label "OR7A10 lateral lipid-core exit mouth"@en .
+
+ex:tunnel_or7a10_lateral a cdbo:CDBO_0000021 ; # MembraneCoreTunnel
+    rdfs:label "OR7A10 lateral membrane-core lipid access tunnel"@en ;
+    cdbo:CDBO_1000001 ex:struct_tmaf_or7a10 ;
+    cdbo:CDBO_1000004 ex:origin_or7a10 ;
+    cdbo:CDBO_1000005 ex:mouth_or7a10 ;
+    cdbo:CDBO_1000011 ex:zone_mem_core ;
+    cdbo:CDBO_1000015 ex:state_open ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_2000001 "13.93"^^xsd:float ;
+    cdbo:CDBO_2000002 "2.77"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.12"^^xsd:float ;
+    cdbo:CDBO_2000011 "84.0"^^xsd:float ;
+    cdbo:CDBO_2000020 "0.85"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+# ============================================================================
+# SYSTEM 6: Tryptophan Synthase — Inter-Active-Site Molecular Tunnel
+# ============================================================================
+
+ex:struct_trps a cdbo:CDBO_0000761 ;
+    rdfs:label "Salmonella typhimurium Tryptophan Synthase alpha2beta2 (PDB 1KFK)"@en ;
+    cdbo:CDBO_2000062 "1kfk"^^xsd:string .
+
+ex:cavity_trps_alpha a cdbo:CDBO_0000003 ; rdfs:label "TrpS alpha-subunit active site cavity"@en ; cdbo:CDBO_1000001 ex:struct_trps .
+ex:cavity_trps_beta  a cdbo:CDBO_0000003 ; rdfs:label "TrpS beta-subunit PLP active site cavity"@en ; cdbo:CDBO_1000001 ex:struct_trps .
+ex:origin_trps_alpha a cdbo:CDBO_0000101 ; rdfs:label "TrpS alpha-site origin"@en .
+
+ex:tunnel_trps_indole a cdbo:CDBO_0000018 ; # InterActiveSiteTunnel
+    rdfs:label "Tryptophan synthase 25 A indole channeling tunnel"@en ;
+    cdbo:CDBO_1000001 ex:struct_trps ;
+    cdbo:CDBO_1000004 ex:origin_trps_alpha ;
+    cdbo:CDBO_1000012 ex:cavity_trps_alpha , ex:cavity_trps_beta ;
+    cdbo:CDBO_1000017 ex:arch_hetero_2x ;
+    cdbo:CDBO_2000001 "25.0"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.65"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.15"^^xsd:float ;
+    cdbo:CDBO_2000072 "Hetero-2x"^^xsd:string .
+
+# ============================================================================
+# SYSTEM 7: Ribosomal Exit Tunnel & GroEL Soluble Axial Pore
+# ============================================================================
+
+ex:struct_ribosome a cdbo:CDBO_0000761 ;
+    rdfs:label "Bacterial 50S Ribosomal Subunit (PDB 4V9D)"@en ;
+    cdbo:CDBO_2000062 "4v9d"^^xsd:string .
+
+ex:origin_ribo_ptc a cdbo:CDBO_0000101 ; rdfs:label "Peptidyl transferase center (PTC) origin"@en .
+ex:mouth_ribo_exit a cdbo:CDBO_0000104 ; rdfs:label "Ribosomal polypeptide exit port"@en .
+
+ex:tunnel_ribo_exit a cdbo:CDBO_0000019 ; # RibosomalExitTunnel
+    rdfs:label "50S ribosomal nascent polypeptide exit tunnel"@en ;
+    cdbo:CDBO_1000001 ex:struct_ribosome ;
+    cdbo:CDBO_1000004 ex:origin_ribo_ptc ;
+    cdbo:CDBO_1000007 ex:mouth_ribo_exit ;
+    cdbo:CDBO_2000001 "98.5"^^xsd:float ;
+    cdbo:CDBO_2000002 "4.6"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.22"^^xsd:float .
+
+ex:struct_groel a cdbo:CDBO_0000761 ;
+    rdfs:label "E. coli GroEL Chaperonin Tetradecamer (PDB 1SS8)"@en ;
+    cdbo:CDBO_2000062 "1ss8"^^xsd:string .
+
+ex:mouth_groel_cis   a cdbo:CDBO_0000102 ; rdfs:label "GroEL cis-ring axial opening"@en .
+ex:mouth_groel_trans a cdbo:CDBO_0000102 ; rdfs:label "GroEL trans-ring axial opening"@en .
+
+ex:pore_groel_axial a cdbo:CDBO_0000038 ; # SolublePore
+    rdfs:label "GroEL central soluble chaperonin axial pore"@en ;
+    cdbo:CDBO_1000001 ex:struct_groel ;
+    cdbo:CDBO_1000005 ex:mouth_groel_cis , ex:mouth_groel_trans ;
+    cdbo:CDBO_2000001 "142.0"^^xsd:float ;
+    cdbo:CDBO_2000002 "12.5"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.02"^^xsd:float .
