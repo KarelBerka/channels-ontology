@@ -7,18 +7,19 @@ Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdnýc
 | Soubor | Účel |
 | :--- | :--- |
 | [`cdbo.ttl`](cdbo.ttl) | Hlavní autoritativní OWL 2 DL ontologie v Turtle (BFO/RO/IAO/GO/ChEBI/PATO/UO zarovnání, dvojjazyčné EN/CS labely a definice, disjunktnosti, OWL definované třídy) |
+| [`vocabularies/cdbo-families.ttl`](vocabularies/cdbo-families.ttl) | Modulární rodinové nomenklatury (`CDBO_0001100`–`0001504`): CYP Cojocaru (`1`, `2a`–`2g`, `2ac`, `3`–`5`, `S`, `W`), HLD (`p1`–`p3`), iontové kanály & AQP, MFS/SLC & ABC transportéry, globiny & COX |
 | [`cdbo-context.jsonld`](cdbo-context.jsonld) | JSON-LD `@context` pro přímé sémantické anotování ChannelsDB 3.0 API a `.cdb3` RO-Crate balíčků |
 | [`SPEC.md`](SPEC.md) | Podrobná specifikace modelu, topologických definic, ortogonálních modulů a mapování na externí OBO ontologie |
 | [`shapes/cdbo-shapes.shacl.ttl`](shapes/cdbo-shapes.shacl.ttl) | Spustitelná SHACL validační pravidla (fyzikální rozsahy, topologická disjunktnost tunel vs. pór, ≥ 2 ústí u póru, validace UniProt ID) |
-| [`mappings/channelsdb_mapping.yaml`](mappings/channelsdb_mapping.yaml) | Strojově čitelný crosswalk z ChannelsDB 2.0, ChannelsDB 3.0, `tmalphafold_mole` a `tunnel_nomenclature` na CDBO IRI |
-| [`examples/golden_examples.ttl`](examples/golden_examples.ttl) | Referenční RDF znalostní graf pokrývající 7 archetypálních systémů (CYP3A4, LinB MD + AQUA-DUCT + TransportTools, KcsA 4x pór, AQP1 TmAlphaFold pór, OR7A10 laterální membránový tunel, tryptofansyntáza, ribozomální tunel & GroEL rozpustný pór) |
-| [`queries/competency_questions.sparql`](queries/competency_questions.sparql) | 8 spustitelných SPARQL kompetenčních dotazů (`CQ1`–`CQ8`) ověřujících biologické a databázové scénáře |
-| [`scripts/validate_ontology.py`](scripts/validate_ontology.py) | Automatizovaná validační sada (syntaxe, audit OBO ID a EN/CS labelů, křížová kontrola IRI, pozitivní i negativní SHACL testy, SPARQL dotazy, JSON-LD round-trip, volitelný export `cdbo.owl`) |
+| [`mappings/channelsdb_mapping.yaml`](mappings/channelsdb_mapping.yaml) | Strojově čitelný crosswalk z ChannelsDB 2.0, ChannelsDB 3.0, `tmalphafold_mole`, TCDB a `tunnel_nomenclature` na CDBO IRI |
+| [`examples/golden_examples.ttl`](examples/golden_examples.ttl) | Referenční RDF znalostní graf pokrývající 9 archetypálních systémů (CYP3A4, LinB MD + AQUA-DUCT + TransportTools, KcsA 4x pór, AQP1 TmAlphaFold pór, OR7A10 laterální membránový tunel, tryptofansyntáza, ribozomální tunel & GroEL rozpustný pór, GLUT1 MFS rocker-switch, ABCB1/P-gp pór + laterální portál) |
+| [`queries/competency_questions.sparql`](queries/competency_questions.sparql) | 10 spustitelných SPARQL kompetenčních dotazů (`CQ1`–`CQ10`) ověřujících biologické, rodinové a databázové scénáře |
+| [`scripts/validate_ontology.py`](scripts/validate_ontology.py) | Automatizovaná validační sada (syntaxe, audit OBO ID a EN/CS labelů, křížová kontrola IRI, pozitivní i negativní SHACL testy, SPARQL dotazy, JSON-LD round-trip, volitelný export `cdbo.owl`, `cdbo-families.owl`, `cdbo-full.owl`) |
 
 ## Rychlé ověření a export
 
 ```bash
-# Spuštění kompletní validace (OWL audit, IRI integrita, SHACL +/-, SPARQL CQ1-CQ8, JSON-LD)
+# Spuštění kompletní validace (OWL audit, IRI integrita, SHACL +/-, SPARQL CQ1-CQ10, JSON-LD)
 python ontology/scripts/validate_ontology.py
 
 # Validace + export RDF/XML pro Protégé / ROBOT / OLS

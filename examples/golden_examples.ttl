@@ -8,10 +8,11 @@
 # ============================================================================
 # ChannelsDB Ontology (CDBO) — Golden Benchmark RDF Knowledge Graph Examples
 # ============================================================================
-# Covers 7 canonical structural biology systems illustrating tunnels, pores,
-# composite channel systems, internal cavities, membrane orientation,
-# oligomeric stoichiometry, MD dynamics, AQUA-DUCT flux, TransportTools
-# superclusters, and CaverDockKB ligand transport.
+# Covers 9 canonical structural biology systems illustrating tunnels, pores,
+# composite channel systems, family-specific nomenclatures (CYP, HLD, KcsA,
+# AQP, MFS, ABC), internal cavities, membrane orientation, oligomeric
+# stoichiometry, MD dynamics, AQUA-DUCT flux, TransportTools superclusters,
+# and CaverDockKB ligand transport.
 # ============================================================================
 
 # --- Shared Reusable Method, Zone, State, Verdict, Role & Architecture Nodes ---
@@ -55,6 +56,7 @@ ex:zone_mem_if_in   a cdbo:CDBO_0000306 ; rdfs:label "Intracellular membrane int
 
 ex:state_open       a cdbo:CDBO_0000401 ; rdfs:label "Open channel state"@en .
 ex:state_tight      a cdbo:CDBO_0000402 ; rdfs:label "Constricted / loop-pinched state"@en .
+ex:state_inward     a cdbo:CDBO_0000404 ; rdfs:label "Inward-facing state"@en .
 ex:state_transient  a cdbo:CDBO_0000407 ; rdfs:label "Transient dynamic channel state"@en .
 
 ex:verdict_valid    a cdbo:CDBO_0000411 ; rdfs:label "Physically validated channel"@en .
@@ -136,7 +138,7 @@ ex:transport_1tqn_2a_tes a cdbo:CDBO_0000750 ;
     cdbo:CDBO_2000054 "3.5"^^xsd:float ;
     cdbo:CDBO_2000056 false .
 
-ex:tunnel_1tqn_2a a cdbo:CDBO_0000013 , cdbo:CDBO_0000022 ; # SubstrateAccessTunnel + MembraneInterfaceTunnel
+ex:tunnel_1tqn_2a a cdbo:CDBO_0001103 ; # CYPChannel2a (inherits SubstrateAccessTunnel + MembraneInterfaceTunnel)
     rdfs:label "CYP3A4 substrate access tunnel 2a"@en ;
     cdbo:CDBO_1000001 ex:struct_1tqn ;
     cdbo:CDBO_1000004 ex:origin_1tqn_hem ;
@@ -169,7 +171,7 @@ ex:rec_1tqn_2a_mole a cdbo:CDBO_0000711 ;
 
 ex:mouth_1tqn_S a cdbo:CDBO_0000102 ; rdfs:label "CYP3A4 solvent tunnel S aqueous mouth"@en .
 
-ex:tunnel_1tqn_S a cdbo:CDBO_0000015 , cdbo:CDBO_0000026 ; # SolventTunnel + IntracellularFacingTunnel
+ex:tunnel_1tqn_S a cdbo:CDBO_0001114 , cdbo:CDBO_0000026 ; # CYPSolventChannel + IntracellularFacingTunnel
     rdfs:label "CYP3A4 solvent tunnel S"@en ;
     cdbo:CDBO_1000001 ex:struct_1tqn ;
     cdbo:CDBO_1000004 ex:origin_1tqn_hem ;
@@ -218,7 +220,7 @@ ex:res_linb_l177 a cdbo:CDBO_0000202 ;
     cdbo:CDBO_2000067 "0.91"^^xsd:float ;
     cdbo:CDBO_1000014 ex:role_bottleneck , ex:role_gating .
 
-ex:tunnel_linb_p1 a cdbo:CDBO_0000012 ; # EnzymeAccessTunnel
+ex:tunnel_linb_p1 a cdbo:CDBO_0001201 ; # HLDMainTunnelP1 (inherits EnzymeAccessTunnel)
     rdfs:label "LinB main access tunnel p1"@en ;
     cdbo:CDBO_1000001 ex:struct_linb_md ;
     cdbo:CDBO_1000004 ex:origin_linb_asp108 ;
@@ -304,7 +306,7 @@ ex:res_1bl8_g77 a cdbo:CDBO_0000202 ;
     cdbo:CDBO_2000069 true ;
     cdbo:CDBO_1000014 ex:role_filter , ex:role_bottleneck .
 
-ex:pore_1bl8_axial a cdbo:CDBO_0000032 ; # IonChannelPore (subclass of TransmembranePore -> Pore -> Channel)
+ex:pore_1bl8_axial a cdbo:CDBO_0001300 ; # PotassiumChannelAxialPore (inherits IonChannelPore -> TransmembranePore -> Pore -> Channel)
     rdfs:label "KcsA central axial potassium pore"@en ;
     cdbo:CDBO_1000001 ex:struct_1bl8 ;
     cdbo:CDBO_1000005 ex:mouth_1bl8_ext , ex:mouth_1bl8_int ;
@@ -347,7 +349,7 @@ ex:res_aqp1_r195 a cdbo:CDBO_0000202 ;
     cdbo:CDBO_2000067 "0.95"^^xsd:float ;
     cdbo:CDBO_1000014 ex:role_filter , ex:role_bottleneck .
 
-ex:pore_aqp1_water a cdbo:CDBO_0000033 ; # WaterSoluteChannelPore
+ex:pore_aqp1_water a cdbo:CDBO_0001309 ; # AquaporinMonomericPore (inherits WaterSoluteChannelPore)
     rdfs:label "Human AQP1 monomeric transmembrane water pore"@en ;
     cdbo:CDBO_1000001 ex:struct_tmaf_aqp1 ;
     cdbo:CDBO_1000005 ex:mouth_aqp1_ext , ex:mouth_aqp1_int ;
@@ -460,3 +462,88 @@ ex:pore_groel_axial a cdbo:CDBO_0000038 ; # SolublePore
     cdbo:CDBO_2000001 "142.0"^^xsd:float ;
     cdbo:CDBO_2000002 "12.5"^^xsd:float ;
     cdbo:CDBO_2000007 "1.02"^^xsd:float .
+
+# ============================================================================
+# SYSTEM 8: Human GLUT1 (P11166 / PDB 4PYP) — MFS Rocker-Switch Pathway
+# ============================================================================
+
+ex:struct_4pyp a cdbo:CDBO_0000761 ;
+    rdfs:label "Human Glucose Transporter GLUT1 (PDB 4PYP)"@en ;
+    cdbo:CDBO_2000060 "P11166"^^xsd:string ;
+    cdbo:CDBO_2000062 "4pyp"^^xsd:string ;
+    cdbo:CDBO_2000081 "15.5"^^xsd:float ;
+    cdbo:CDBO_2000082 "+Z=extracellular,-Z=intracellular"^^xsd:string .
+
+ex:mouth_glut1_ext a cdbo:CDBO_0000103 ; rdfs:label "GLUT1 extracellular closed vestibule mouth"@en .
+ex:mouth_glut1_int a cdbo:CDBO_0000104 ; rdfs:label "GLUT1 intracellular open vestibule mouth"@en .
+
+ex:pore_glut1_mfs a cdbo:CDBO_0001400 ; # MFSRockerSwitchPathway (inherits TransporterTranslocationPathway)
+    rdfs:label "GLUT1 MFS rocker-switch glucose translocation pathway"@en ;
+    cdbo:CDBO_1000001 ex:struct_4pyp ;
+    cdbo:CDBO_1000005 ex:mouth_glut1_ext , ex:mouth_glut1_int ;
+    cdbo:CDBO_1000011 ex:zone_extra , ex:zone_intra ;
+    cdbo:CDBO_1000015 ex:state_inward ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_1000018 ex:fold_alpha ;
+    cdbo:CDBO_2000001 "41.2"^^xsd:float ;
+    cdbo:CDBO_2000002 "0.62"^^xsd:float ;
+    cdbo:CDBO_2000003 "1.18"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.11"^^xsd:float ;
+    cdbo:CDBO_2000008 "0.92"^^xsd:float ;
+    cdbo:CDBO_2000009 "0.96"^^xsd:float ;
+    cdbo:CDBO_2000010 12 ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+# ============================================================================
+# SYSTEM 9: Human P-glycoprotein / ABCB1 (P08183 / PDB 6QEX) — ABC Pore + Portal
+# ============================================================================
+
+ex:struct_6qex a cdbo:CDBO_0000761 ;
+    rdfs:label "Human P-glycoprotein ABCB1 (PDB 6QEX)"@en ;
+    cdbo:CDBO_2000060 "P08183"^^xsd:string ;
+    cdbo:CDBO_2000062 "6qex"^^xsd:string ;
+    cdbo:CDBO_2000081 "16.0"^^xsd:float ;
+    cdbo:CDBO_2000082 "+Z=extracellular,-Z=intracellular"^^xsd:string .
+
+ex:mouth_pgp_ext     a cdbo:CDBO_0000104 ; rdfs:label "ABCB1 extracellular exit mouth"@en .
+ex:mouth_pgp_int     a cdbo:CDBO_0000103 ; rdfs:label "ABCB1 cytoplasmic V-shaped mouth"@en .
+ex:origin_pgp_cavity a cdbo:CDBO_0000101 ; rdfs:label "ABCB1 central drug-binding cavity origin"@en .
+ex:mouth_pgp_lateral a cdbo:CDBO_0000103 ; rdfs:label "ABCB1 inner-leaflet lateral portal mouth"@en .
+
+ex:pore_pgp_tmd a cdbo:CDBO_0001404 ; # ABCTranslocationPathway
+    rdfs:label "ABCB1 central TMD translocation pathway"@en ;
+    cdbo:CDBO_1000001 ex:struct_6qex ;
+    cdbo:CDBO_1000005 ex:mouth_pgp_ext , ex:mouth_pgp_int ;
+    cdbo:CDBO_1000011 ex:zone_extra , ex:zone_intra ;
+    cdbo:CDBO_1000015 ex:state_inward ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_1000018 ex:fold_alpha ;
+    cdbo:CDBO_2000001 "48.5"^^xsd:float ;
+    cdbo:CDBO_2000002 "0.85"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.14"^^xsd:float ;
+    cdbo:CDBO_2000008 "0.90"^^xsd:float ;
+    cdbo:CDBO_2000009 "0.95"^^xsd:float ;
+    cdbo:CDBO_2000010 12 ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:tunnel_pgp_portal a cdbo:CDBO_0001405 ; # ABCLateralPortal (inherits MembraneCoreTunnel)
+    rdfs:label "ABCB1 inner-leaflet lateral membrane entry portal"@en ;
+    cdbo:CDBO_1000001 ex:struct_6qex ;
+    cdbo:CDBO_1000004 ex:origin_pgp_cavity ;
+    cdbo:CDBO_1000006 ex:mouth_pgp_lateral ;
+    cdbo:CDBO_1000011 ex:zone_mem_core ;
+    cdbo:CDBO_1000015 ex:state_open ;
+    cdbo:CDBO_1000016 ex:verdict_valid ;
+    cdbo:CDBO_1000017 ex:arch_1x ;
+    cdbo:CDBO_2000001 "16.4"^^xsd:float ;
+    cdbo:CDBO_2000002 "2.15"^^xsd:float ;
+    cdbo:CDBO_2000007 "1.10"^^xsd:float ;
+    cdbo:CDBO_2000020 "0.92"^^xsd:float ;
+    cdbo:CDBO_2000072 "1x"^^xsd:string .
+
+ex:system_pgp_abc a cdbo:CDBO_0000040 ; # CompositeChannelSystem
+    rdfs:label "ABCB1 coupled translocation pore and lateral membrane portal system"@en ;
+    cdbo:CDBO_1000001 ex:struct_6qex ;
+    obo:BFO_0000051 ex:pore_pgp_tmd , ex:tunnel_pgp_portal .

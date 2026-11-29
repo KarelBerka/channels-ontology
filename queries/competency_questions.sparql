@@ -195,3 +195,46 @@ WHERE {
   FILTER (lang(?clsLabel) = "en")
 }
 ORDER BY ?clsLabel
+
+
+# --- QUERY: CQ9 | Summarize Family Nomenclature Schemes & Term Counts ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?scheme ?schemeLabel (COUNT(DISTINCT ?concept) AS ?termCount)
+WHERE {
+  ?scheme rdf:type cdbo:CDBO_0000701 ;
+          rdfs:label ?schemeLabel .
+  FILTER (lang(?schemeLabel) = "en")
+  ?concept skos:inScheme ?scheme .
+}
+GROUP BY ?scheme ?schemeLabel
+ORDER BY DESC(?termCount) ?schemeLabel
+
+
+# --- QUERY: CQ10 | Query Golden Instances by Family Nomenclature & Inherited Core Category ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?instanceLabel ?schemeLabel ?notation ?sseLandmarks ?coreCategory
+WHERE {
+  ?instance rdf:type ?famCls ;
+            rdfs:label ?instanceLabel .
+  FILTER (lang(?instanceLabel) = "en" || lang(?instanceLabel) = "")
+  ?famCls skos:inScheme ?scheme ;
+          cdbo:CDBO_2000087 ?notation .
+  ?scheme rdf:type cdbo:CDBO_0000701 ;
+          rdfs:label ?schemeLabel .
+  FILTER (lang(?schemeLabel) = "en")
+  OPTIONAL { ?famCls cdbo:CDBO_2000085 ?sseLandmarks . }
+  BIND (
+    IF(EXISTS { ?famCls rdfs:subClassOf* cdbo:CDBO_0000011 }, "Tunnel",
+      IF(EXISTS { ?famCls rdfs:subClassOf* cdbo:CDBO_0000030 }, "Pore", "Channel"))
+    AS ?coreCategory
+  )
+}
+ORDER BY ?schemeLabel ?notation ?instanceLabel

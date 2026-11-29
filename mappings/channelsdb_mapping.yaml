@@ -221,15 +221,40 @@ tunnel_nomenclature_stoichiometry:
   "Hetero-2x": "cdbo:CDBO_0000225"                 # HeteroOligomericArchitecture
 
 tunnel_nomenclature_canonical_classes:
-  T2a: "cdbo:CDBO_0000022"                         # MembraneInterfaceTunnel (CYP 2a)
-  T2b: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2b)
-  T2c: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2c)
-  T2e: "cdbo:CDBO_0000013"                         # SubstrateAccessTunnel (CYP 2e)
-  T2f: "cdbo:CDBO_0000022"                         # MembraneInterfaceTunnel (CYP 2f)
-  T2ac: "cdbo:CDBO_0000013"                        # SubstrateAccessTunnel (CYP 2ac)
-  TS: "cdbo:CDBO_0000015"                          # SolventTunnel (CYP solvent/water channel)
-  TW: "cdbo:CDBO_0000015"                          # SolventTunnel (CYP water channel W)
-  Tp1: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p1)
-  Tp2: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p2)
-  Tp3: "cdbo:CDBO_0000012"                         # EnzymeAccessTunnel (Haloalkane dehalogenase p3)
-  P-Central: "cdbo:CDBO_0000032"                   # IonChannelPore (Central axial pore)
+  T2a: "cdbo:CDBO_0001103"                         # CYPChannel2a (Cojocaru 2a)
+  T2b: "cdbo:CDBO_0001104"                         # CYPChannel2b (Cojocaru 2b)
+  T2c: "cdbo:CDBO_0001105"                         # CYPChannel2c (Cojocaru 2c)
+  T2d: "cdbo:CDBO_0001106"                         # CYPChannel2d (Cojocaru 2d)
+  T2e: "cdbo:CDBO_0001107"                         # CYPChannel2e (Cojocaru 2e)
+  T2f: "cdbo:CDBO_0001108"                         # CYPChannel2f (Cojocaru 2f)
+  T2ac: "cdbo:CDBO_0001109"                        # CYPChannel2ac (Cojocaru 2ac)
+  T2g: "cdbo:CDBO_0001110"                         # CYPChannel2g (Cojocaru 2g)
+  T4: "cdbo:CDBO_0001112"                          # CYPChannel4 (Cojocaru 4)
+  TS: "cdbo:CDBO_0001114"                          # CYPSolventChannel (Cojocaru S)
+  TW: "cdbo:CDBO_0001115"                          # CYPWaterChannel (Cojocaru W)
+  Tp1: "cdbo:CDBO_0001201"                         # HLDMainTunnelP1 (Haloalkane dehalogenase p1)
+  Tp1a: "cdbo:CDBO_0001202"                        # HLDMainTunnelP1a (Haloalkane dehalogenase p1a)
+  Tp1b: "cdbo:CDBO_0001203"                        # HLDMainTunnelP1b (Haloalkane dehalogenase p1b)
+  Tp2: "cdbo:CDBO_0001204"                         # HLDSlotTunnelP2 (Haloalkane dehalogenase p2)
+  Tp2a: "cdbo:CDBO_0001205"                        # HLDSlotTunnelP2a (Haloalkane dehalogenase p2a)
+  Tp2b: "cdbo:CDBO_0001206"                        # HLDSlotTunnelP2b (Haloalkane dehalogenase p2b)
+  Tp2c: "cdbo:CDBO_0001207"                        # HLDSlotTunnelP2c (Haloalkane dehalogenase p2c)
+  Tp3: "cdbo:CDBO_0001208"                         # HLDAuxiliaryTunnelP3 (Haloalkane dehalogenase p3)
+  P-Central: "cdbo:CDBO_0001300"                   # PotassiumChannelAxialPore (Central axial pore)
+
+# ----------------------------------------------------------------------------
+# 5. TCDB Transporter & Channel Family Mapping (tmalphafold_mole / UniProt)
+# ----------------------------------------------------------------------------
+tcdb_family_pathways:
+  "1.A.1": "cdbo:CDBO_0001300"                     # PotassiumChannelAxialPore / Voltage-gated cation channels
+  "1.A.4": "cdbo:CDBO_0001304"                     # TRPChannelPore
+  "1.A.7": "cdbo:CDBO_0001308"                     # P2XCationPore
+  "1.A.8": "cdbo:CDBO_0001309"                     # AquaporinMonomericPore
+  "1.A.9": "cdbo:CDBO_0001305"                     # PentamericLigandGatedChannelPore
+  "2.A.1": "cdbo:CDBO_0001400"                     # MFSRockerSwitchPathway
+  "2.A.7": "cdbo:CDBO_0001403"                     # DMTTranslocationPathway
+  "2.A.22": "cdbo:CDBO_0001401"                    # LeuTRockingBundlePathway
+  "2.A.23": "cdbo:CDBO_0001402"                    # ElevatorTranslocationPathway
+  "2.A.49": "cdbo:CDBO_0001307"                    # ClCChloridePore
+  "3.A.1": "cdbo:CDBO_0001404"                     # ABCTranslocationPathway
+  "3.A.1.202": "cdbo:CDBO_0001406"                 # CFTRPore

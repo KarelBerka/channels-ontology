@@ -1004,6 +1004,13 @@ cdbo:CDBO_0000700 a owl:Class ;
     skos:definition "A stable, protein-centric (UniProt-anchored) biological channel identity unifying equivalent channels detected across multiple static PDB structures, AlphaFold/AlphaFill models, MD clusters, and AQUA-DUCT analyses via deterministic barcode hash, consensus SSE topology, stoichiometry, and curated family nomenclature (e.g., CYP 2a/2f/S/W, LinB p1/p2, KcsA axial-pore)."@en ;
     skos:definition "Stabilní protein-centrická (na UniProt ukotvená) biologická identita kanálu sjednocující ekvivalentní kanály napříč různými PDB strukturami, AlphaFold modely, MD klastry a AQUA-DUCT analýzami."@cs .
 
+cdbo:CDBO_0000701 a owl:Class ;
+    oboInOwl:id "CDBO:0000701" ;
+    rdfs:subClassOf obo:IAO_0000030 , skos:ConceptScheme ;
+    rdfs:label "family channel nomenclature scheme"@en , "rodinová nomenklatura kanálů"@cs ;
+    skos:definition "A curated controlled vocabulary and classification scheme defining standardized channel, tunnel, or pore names and secondary-structure landmarks for a specific protein family or superfamily (e.g., Cojocaru CYP nomenclature, Klvana-Brezovsky HLD nomenclature, TCDB transporter families)."@en ;
+    skos:definition "Kurátorovaný řízený slovník a klasifikační schéma definující standardizované názvy kanálů, tunelů nebo pórů a klíčové prvky sekundární struktury pro konkrétní proteinovou rodinu či nadrodinu."@cs .
+
 # --- 8.1 Computed Pathway Records / Modalities ---
 
 cdbo:CDBO_0000710 a owl:Class ;
@@ -1384,6 +1391,13 @@ cdbo:CDBO_1000027 a owl:ObjectProperty , owl:SymmetricProperty ;
     rdfs:label "corresponds to pathway record"@en , "odpovídá záznamu cesty"@cs ;
     skos:definition "Links corresponding pathway representations across distinct modalities (e.g., a static crystal tunnel, a CAVER MD cluster, an AQUA-DUCT solvent cluster, or a TransportTools supercluster)."@en .
 
+cdbo:CDBO_1000028 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000028" ;
+    rdfs:subPropertyOf skos:inScheme ;
+    rdfs:range cdbo:CDBO_0000701 ;
+    rdfs:label "belongs to nomenclature scheme"@en , "patří do rodinové nomenklatury"@cs ;
+    skos:definition "Links a family-specific channel, tunnel, or pore concept/class to its authoritative family nomenclature scheme."@en .
+
 cdbo:CDBO_1000030 a owl:ObjectProperty ;
     oboInOwl:id "CDBO:1000030" ;
     rdfs:domain cdbo:CDBO_0000010 ;
@@ -1561,3 +1575,13 @@ cdbo:CDBO_2000081 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000081" ; rdfs:ran
     rdfs:label "membrane half-thickness Z_half (Angstrom)"@en , "poloviční tloušťka membrány Z_half (Å)"@cs .
 cdbo:CDBO_2000082 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000082" ; rdfs:range xsd:string ;
     rdfs:label "membrane biological polarity"@en , "biologická polarita membrány"@cs .
+cdbo:CDBO_2000083 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000083" ; rdfs:range xsd:string ;
+    rdfs:label "Pfam family identifier"@en , "identifikátor rodiny Pfam"@cs .
+cdbo:CDBO_2000084 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000084" ; rdfs:range xsd:string ;
+    rdfs:label "TCDB transporter family identifier"@en , "identifikátor rodiny TCDB"@cs .
+cdbo:CDBO_2000085 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000085" ; rdfs:range xsd:string ;
+    rdfs:label "defining secondary structure landmarks"@en , "definující prvky sekundární struktury (SSE)"@cs .
+cdbo:CDBO_2000086 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000086" ; rdfs:range xsd:string ;
+    rdfs:label "literature reference DOI"@en , "literární reference DOI"@cs .
+cdbo:CDBO_2000087 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000087" ; rdfs:range xsd:string ;
+    rdfs:label "family nomenclature notation"@en , "zkratka v rodinové nomenklatuře"@cs .

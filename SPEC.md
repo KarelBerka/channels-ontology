@@ -90,9 +90,10 @@ Namísto kombinatorické exploze podtříd (např. *OpenMonomericMembraneCoreCav
 | **5. Gating & Validation** | `CDBO_0000400`–`0000419` | Konformační stavy (open, tight/loop-pinched, closed/occluded, inward/outward, transient/permanent) a fyzikální validační verdikty |
 | **6. Measurements** | `CDBO_0000500`–`0000539` | Geometrické, fyzikálně-chemické, MD dynamické a energetické metriky |
 | **7. Transport Processes** | `CDBO_0000600`–`0000630` | Influx, egres, obousměrný transport, permeace, substrate channeling, vrátkování, role transportovaného nákladu |
-| **8. Information & Provenance** | `CDBO_0000700`–`0000779` | Kanonické identity (`tunnel_nomenclature`), výpočetní modality, detekční metody (MOLE, CAVER, TmAlphaFold-MOLE, AQUA-DUCT, TransportTools, PLM), strategie počátku, transportní metody (CaverDockKB, MD), `.cdb3` balíček |
-| **Object Properties** | `CDBO_1000001`–`1000099` | Vztahy mapované na RO/BFO/IAO (`hostedIn`, `boundedBy`, `hasOrigin`, `hasMouth`, `hasBottleneck`, `opensToZone`, `hasCanonicalIdentity`, `representsChannel`, ...) |
-| **Datatype Properties** | `CDBO_2000001`–`2000099` | Numerické a identifikační vlastnosti sladěné s ChannelsDB 2.0/3.0 (`lengthAngstrom`, `bottleneckRadiusAngstrom`, `openProbability`, `eABindKcalMol`, `uniprotAccession`, `tunnelHash`, ...) |
+| **8. Information & Provenance** | `CDBO_0000700`–`0000779` | Kanonické identity (`tunnel_nomenclature`), schémata rodinových nomenklatur (`CDBO_0000701`), výpočetní modality, detekční metody (MOLE, CAVER, TmAlphaFold-MOLE, AQUA-DUCT, TransportTools, PLM), strategie počátku, transportní metody (CaverDockKB, MD), `.cdb3` balíček |
+| **9. Family Nomenclatures** | `CDBO_0001000`–`0001999` | Modulární slovník [`vocabularies/cdbo-families.ttl`](vocabularies/cdbo-families.ttl) (`owl:Class` + `skos:Concept`): CYP Cojocaru (`1`, `2a`–`2g`, `2ac`, `3`–`5`, `S`, `W`), HLD (`p1`–`p3`), iontové kanály & AQP, MFS/SLC & ABC transportéry, globiny & COX |
+| **Object Properties** | `CDBO_1000001`–`1000099` | Vztahy mapované na RO/BFO/IAO/SKOS (`hostedIn`, `boundedBy`, `hasOrigin`, `hasMouth`, `hasBottleneck`, `opensToZone`, `hasCanonicalIdentity`, `belongsToNomenclatureScheme`, `representsChannel`, ...) |
+| **Datatype Properties** | `CDBO_2000001`–`2000099` | Numerické a identifikační vlastnosti sladěné s ChannelsDB 2.0/3.0 (`lengthAngstrom`, `bottleneckRadiusAngstrom`, `openProbability`, `eABindKcalMol`, `uniprotAccession`, `tunnelHash`, `pfamFamilyId`, `tcdbFamilyId`, `definingSseLandmarks`, `referenceDoi`, `nomenclatureNotation`, ...) |
 
 ---
 
@@ -116,7 +117,7 @@ Všechna externí IRI byla ověřena proti **EMBL-EBI OLS v4**:
 
 - **ChannelsDB 2.0 → CDBO:** Kompletní dekompozice 12 legacy skupin (např. `CSATunnels_MOLE`, `TransmembranePores_MOLE`, `AlphaFillTunnels_Caver`) na 5 ortogonálních CDBO tříd je uložena ve strojově čitelném crosswalku [`mappings/channelsdb_mapping.yaml`](mappings/channelsdb_mapping.yaml).
 - **ChannelsDB 3.0 (`.cdb3` & REST API v3) → CDBO:** Všechny enumy a metriky z `channelsdb3/schema_draft.sql` (`pathway_modality`, `computation_method`, `structure_kind`, `residue_role`, `transport_method`) mají 1:1 mapování v `channelsdb_mapping.yaml` a JSON-LD `@context` v [`cdbo-context.jsonld`](cdbo-context.jsonld) umožňuje přímý sémantický export z API a RO-Crate manifestů.
+- **Rodinové nomenklatury (`vocabularies/cdbo-families.ttl`):** 5 SKOS `ConceptScheme` schémat (`CDBO:0000701`) a 48 OWL/SKOS tříd (`CDBO_0001100`–`0001504`) s SSE orientačními body, Pfam/TCDB kódy a DOI referencemi, ověřitelné přes `CQ9` a `CQ10` v [`queries/competency_questions.sparql`](queries/competency_questions.sparql).
 - **Další kroky pro publikaci a OBO Foundry / OLS registraci:**
-  1. Doplnit kurátorované taxonomické slovníky rodinových nomenklatur (CYP Cojocaru 2a–5/S/W, haloalkan dehalogenázy p1–p3, akvaporiny, napěťově řízené iontové kanály, ABC/MFS transportéry).
-  2. Nasadit **ODK (Ontology Development Kit)** + **ROBOT** pipeline (HermiT/ELK OWL 2 DL reasoner, generování `cdbo.obo`, `cdbo-base.owl`, `cdbo-full.owl`, GitHub Actions CI).
-  3. Zaregistrovat persistentní namespace `https://w3id.org/channelsdb/ontology/` (W3ID) a požádat o zařazení do **EMBL-EBI OLS / FAIRsharing / OBO Foundry**.
+  1. Nasadit **ODK (Ontology Development Kit)** + **ROBOT** pipeline (HermiT/ELK OWL 2 DL reasoner, generování `cdbo.obo`, `cdbo-base.owl`, `cdbo-full.owl`, GitHub Actions CI).
+  2. Zaregistrovat persistentní namespace `https://w3id.org/channelsdb/ontology/` (W3ID) a požádat o zařazení do **EMBL-EBI OLS / FAIRsharing / OBO Foundry**.

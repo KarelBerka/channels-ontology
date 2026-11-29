@@ -2,15 +2,15 @@
 """Automated validation suite for the ChannelsDB Ontology (CDBO).
 
 Checks:
-  1. RDF/Turtle parsing of cdbo.ttl, SHACL shapes, and golden examples.
-  2. Ontology hygiene (OBO IDs, bilingual EN/CS labels, no duplicate IDs).
+  1. RDF/Turtle parsing of cdbo.ttl, vocabularies/cdbo-families.ttl, SHACL shapes, and golden examples.
+  2. Ontology hygiene (OBO IDs, bilingual EN/CS labels, no duplicate IDs, family SKOS scheme & subClassOf Channel check).
   3. Cross-file IRI integrity across cdbo-context.jsonld, channelsdb_mapping.yaml,
-     SHACL shapes, and golden_examples.ttl.
+     SHACL shapes, golden_examples.ttl, and competency_questions.sparql.
   4. Positive SHACL validation (RDFS-inferred) on examples/golden_examples.ttl.
   5. Negative SHACL validation (5 synthetic invalid cases must be rejected).
-  6. Executable SPARQL competency questions (CQ1-CQ8).
+  6. Executable SPARQL competency questions (CQ1-CQ10).
   7. JSON-LD @context round-trip parsing + SHACL validation.
-  8. Optional RDF/XML export (`--export-owl`) for Protege / ROBOT / OLS.
+  8. Optional RDF/XML export (`--export-owl`) for Protege / ROBOT / OLS (cdbo.owl, cdbo-families.owl, cdbo-full.owl).
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ import pyshacl
 import rdflib
 import yaml
 from rdflib import Graph, Namespace, RDF, RDFS, OWL
+from rdflib.namespace import SKOS
 
 CDBO_NS = "https://w3id.org/channelsdb/ontology/"
 CDBO = Namespace(CDBO_NS)
@@ -37,16 +38,26 @@ def load_graph(path: Path) -> Graph:
     return g
 
 
-def audit_ontology(ont: Graph) -> list[str]:
+def merge_graphs(*graphs: Graph) -> Graph:
+    merged = Graph()
+    for g in graphs:
+        for prefix, ns in g.namespace_manager.namespaces():
+            merged.namespace_manager.bind(prefix, ns, override=False)
+        for triple in g:
+            merged.add(triple)
+    return merged
+
+
+def audit_ontology(ont_merged: Graph, ont_families: Graph) -> list[str]:
     errors: list[str] = []
     classes = sorted(
-        s for s in ont.subjects(RDF.type, OWL.Class) if str(s).startswith(CDBO_NS)
+        s for s in ont_merged.subjects(RDF.type, OWL.Class) if str(s).startswith(CDBO_NS)
     )
     obj_props = sorted(
-        s for s in ont.subjects(RDF.type, OWL.ObjectProperty) if str(s).startswith(CDBO_NS)
+        s for s in ont_merged.subjects(RDF.type, OWL.ObjectProperty) if str(s).startswith(CDBO_NS)
     )
     data_props = sorted(
-        s for s in ont.subjects(RDF.type, OWL.DatatypeProperty) if str(s).startswith(CDBO_NS)
+        s for s in ont_merged.subjects(RDF.type, OWL.DatatypeProperty) if str(s).startswith(CDBO_NS)
     )
 
     all_terms = classes + obj_props + data_props
@@ -54,7 +65,7 @@ def audit_ontology(ont: Graph) -> list[str]:
 
     missing_cs: list[str] = []
     for term in all_terms:
-        obo_ids = list(ont.objects(term, OBO_IN_OWL.id))
+        obo_ids = list(ont_merged.objects(term, OBO_IN_OWL.id))
         if len(obo_ids) != 1:
             errors.append(f"{term}: expected exactly 1 oboInOwl:id, found {len(obo_ids)}")
         else:
@@ -63,8 +74,8 @@ def audit_ontology(ont: Graph) -> list[str]:
                 errors.append(f"Duplicate oboInOwl:id {oid}: {seen_obo_ids[oid]} and {term}")
             seen_obo_ids[oid] = str(term)
 
-        labels_en = [l for l in ont.objects(term, RDFS.label) if getattr(l, "language", None) == "en"]
-        labels_cs = [l for l in ont.objects(term, RDFS.label) if getattr(l, "language", None) == "cs"]
+        labels_en = [l for l in ont_merged.objects(term, RDFS.label) if getattr(l, "language", None) == "en"]
+        labels_cs = [l for l in ont_merged.objects(term, RDFS.label) if getattr(l, "language", None) == "cs"]
         if not labels_en:
             errors.append(f"{term}: missing @en rdfs:label")
         if not labels_cs:
@@ -73,13 +84,48 @@ def audit_ontology(ont: Graph) -> list[str]:
     if missing_cs:
         errors.append(f"Terms missing @cs rdfs:label ({len(missing_cs)}): {missing_cs[:5]}")
 
-    disjoint_axioms = list(ont.subjects(RDF.type, OWL.AllDisjointClasses))
-    equiv_axioms = list(ont.triples((None, OWL.equivalentClass, None)))
+    # Family nomenclature checks
+    schemes = sorted(ont_merged.subjects(RDF.type, CDBO.CDBO_0000701))
+    for sc in schemes:
+        sc_en = [l for l in ont_merged.objects(sc, RDFS.label) if getattr(l, "language", None) == "en"]
+        sc_cs = [l for l in ont_merged.objects(sc, RDFS.label) if getattr(l, "language", None) == "cs"]
+        if not sc_en or not sc_cs:
+            errors.append(f"Scheme {sc}: missing bilingual @en/@cs rdfs:label")
+
+    family_classes = sorted(
+        s for s in ont_families.subjects(RDF.type, OWL.Class) if str(s).startswith(CDBO_NS)
+    )
+    for fc in family_classes:
+        if not list(ont_families.objects(fc, SKOS.inScheme)):
+            errors.append(f"Family class {fc}: missing skos:inScheme")
+        if not list(ont_families.objects(fc, SKOS.notation)):
+            errors.append(f"Family class {fc}: missing skos:notation")
+
+    # Verify every family class inherits from BiomacromolecularChannel (CDBO_0000010)
+    non_channel_fam = list(
+        ont_merged.query(
+            """
+            PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+            PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT ?fc WHERE {
+              ?fc a owl:Class ; skos:inScheme ?s .
+              FILTER NOT EXISTS { ?fc rdfs:subClassOf+ cdbo:CDBO_0000010 . }
+            }
+            """
+        )
+    )
+    for (fc,) in non_channel_fam:
+        errors.append(f"Family class {fc}: does not inherit from cdbo:CDBO_0000010 (Channel)")
+
+    disjoint_axioms = list(ont_merged.subjects(RDF.type, OWL.AllDisjointClasses))
+    equiv_axioms = list(ont_merged.triples((None, OWL.equivalentClass, None)))
 
     print(
-        f"[OK] Ontology audit: {len(classes)} CDBO classes, "
+        f"[OK] Ontology audit: {len(classes)} CDBO classes ({len(classes) - len(family_classes)} core + {len(family_classes)} family), "
         f"{len(obj_props)} object properties, {len(data_props)} datatype properties, "
-        f"{len(disjoint_axioms)} AllDisjointClasses axioms, {len(equiv_axioms)} OWL defined classes."
+        f"{len(schemes)} nomenclature schemes, {len(disjoint_axioms)} AllDisjointClasses axioms, {len(equiv_axioms)} OWL defined classes."
     )
     return errors
 
@@ -114,8 +160,12 @@ def check_cross_file_iris(ont: Graph, ont_dir: Path) -> list[str]:
         if iri not in declared:
             errors.append(f"channelsdb_mapping.yaml references undeclared IRI {iri}")
 
-    # 3. SHACL shapes & golden examples
-    for rel in ("shapes/cdbo-shapes.shacl.ttl", "examples/golden_examples.ttl"):
+    # 3. SHACL shapes, golden examples & SPARQL competency questions
+    for rel in (
+        "shapes/cdbo-shapes.shacl.ttl",
+        "examples/golden_examples.ttl",
+        "queries/competency_questions.sparql",
+    ):
         txt = (ont_dir / rel).read_text(encoding="utf-8")
         for curie in sorted(set(re.findall(r"cdbo:CDBO_\d{7}", txt))):
             iri = CDBO_NS + curie.split(":", 1)[1]
@@ -123,7 +173,7 @@ def check_cross_file_iris(ont: Graph, ont_dir: Path) -> list[str]:
                 errors.append(f"{rel} references undeclared IRI {iri}")
 
     if not errors:
-        print("[OK] Cross-file IRI integrity verified (JSON-LD context, YAML crosswalk, SHACL, examples).")
+        print("[OK] Cross-file IRI integrity verified (JSON-LD context, YAML crosswalk, SHACL, examples, SPARQL).")
     return errors
 
 
@@ -304,26 +354,32 @@ def main() -> int:
     args = parser.parse_args()
 
     ont_dir = Path(__file__).resolve().parent.parent
-    ont = load_graph(ont_dir / "cdbo.ttl")
+    ont_core = load_graph(ont_dir / "cdbo.ttl")
+    ont_families = load_graph(ont_dir / "vocabularies" / "cdbo-families.ttl")
+    ont_merged = merge_graphs(ont_core, ont_families)
     shapes = load_graph(ont_dir / "shapes" / "cdbo-shapes.shacl.ttl")
     examples = load_graph(ont_dir / "examples" / "golden_examples.ttl")
 
     all_errors: list[str] = []
-    all_errors.extend(audit_ontology(ont))
-    all_errors.extend(check_cross_file_iris(ont, ont_dir))
-    all_errors.extend(run_shacl_positive(examples, shapes, ont))
-    all_errors.extend(run_shacl_negative(shapes, ont))
+    all_errors.extend(audit_ontology(ont_merged, ont_families))
+    all_errors.extend(check_cross_file_iris(ont_merged, ont_dir))
+    all_errors.extend(run_shacl_positive(examples, shapes, ont_merged))
+    all_errors.extend(run_shacl_negative(shapes, ont_merged))
     all_errors.extend(
         run_sparql_competency_questions(
-            ont, examples, ont_dir / "queries" / "competency_questions.sparql"
+            ont_merged, examples, ont_dir / "queries" / "competency_questions.sparql"
         )
     )
-    all_errors.extend(run_jsonld_roundtrip(ont_dir, shapes, ont))
+    all_errors.extend(run_jsonld_roundtrip(ont_dir, shapes, ont_merged))
 
     if args.export_owl and not all_errors:
-        owl_out = ont_dir / "cdbo.owl"
-        ont.serialize(destination=str(owl_out), format="xml")
-        print(f"[OK] Exported RDF/XML ontology to {owl_out}")
+        owl_core_out = ont_dir / "cdbo.owl"
+        owl_fam_out = ont_dir / "vocabularies" / "cdbo-families.owl"
+        owl_full_out = ont_dir / "cdbo-full.owl"
+        ont_core.serialize(destination=str(owl_core_out), format="xml")
+        ont_families.serialize(destination=str(owl_fam_out), format="xml")
+        ont_merged.serialize(destination=str(owl_full_out), format="xml")
+        print(f"[OK] Exported RDF/XML ontologies to {owl_core_out}, {owl_fam_out}, and {owl_full_out}")
 
     if all_errors:
         print("\nVALIDATION FAILED:", file=sys.stderr)
