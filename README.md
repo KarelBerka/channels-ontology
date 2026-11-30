@@ -15,10 +15,19 @@ Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdnýc
 | [`examples/golden_examples.ttl`](examples/golden_examples.ttl) | Referenční RDF znalostní graf pokrývající 9 archetypálních systémů (CYP3A4, LinB MD + AQUA-DUCT + TransportTools, KcsA 4x pór, AQP1 TmAlphaFold pór, OR7A10 laterální membránový tunel, tryptofansyntáza, ribozomální tunel & GroEL rozpustný pór, GLUT1 MFS rocker-switch, ABCB1/P-gp pór + laterální portál) |
 | [`queries/competency_questions.sparql`](queries/competency_questions.sparql) | 10 spustitelných SPARQL kompetenčních dotazů (`CQ1`–`CQ10`) ověřujících biologické, rodinové a databázové scénáře |
 | [`scripts/validate_ontology.py`](scripts/validate_ontology.py) | Automatizovaná validační sada (syntaxe, audit OBO ID a EN/CS labelů, křížová kontrola IRI, pozitivní i negativní SHACL testy, SPARQL dotazy, JSON-LD round-trip, volitelný export `cdbo.owl`, `cdbo-families.owl`, `cdbo-full.owl`) |
+| [`scripts/build_viewer.py`](scripts/build_viewer.py) | Generátor samostatného offline interaktivního HTML/SVG prohlížeče ontologie (vzor IDSM / MolMeDB) |
+| [`viewer/index.html`](viewer/index.html) | Interaktivní RDF/OWL prohlížeč (`Schema Graph`, `Instance RDF Graph`, `SPARQL Explorer`, strom tříd, rodinové slovníky, CS/EN) |
 
-## Rychlé ověření a export
+## Interaktivní prohlížeč & Rychlé ověření
 
 ```bash
+# Otevření interaktivního RDF/OWL prohlížeče přímo v prohlížeči (file:///.../ontology/viewer/index.html)
+# nebo přes lokální HTTP server (ideální i pro GitHub Pages):
+python -m http.server 8080 -d ontology/viewer
+
+# Přegenerování prohlížeče po úpravě ontologie či příkladů:
+python ontology/scripts/build_viewer.py
+
 # Spuštění kompletní validace (OWL audit, IRI integrita, SHACL +/-, SPARQL CQ1-CQ10, JSON-LD)
 python ontology/scripts/validate_ontology.py
 
