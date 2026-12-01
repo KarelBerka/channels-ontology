@@ -88,6 +88,10 @@ obo:RO_0002220  a owl:ObjectProperty ; rdfs:label "adjacent to"@en .
 obo:RO_0002000  a owl:ObjectProperty ; rdfs:label "2D boundary of"@en .
 obo:IAO_0000136 a owl:ObjectProperty ; rdfs:label "is about"@en .
 
+skos:Concept       a owl:Class ; rdfs:label "SKOS concept"@en .
+skos:ConceptScheme a owl:Class ; rdfs:label "SKOS concept scheme"@en .
+skos:inScheme      a owl:ObjectProperty ; rdfs:label "is in scheme"@en .
+
 # ============================================================================
 # MODULE 1: Core Biomacromolecular Void Spaces (CDBO_0000001 - CDBO_0000049)
 # ============================================================================
@@ -906,6 +910,7 @@ cdbo:CDBO_0000501 a owl:Class ;
     rdfs:subClassOf cdbo:CDBO_0000500 ;
     rdfs:label "channel geometric measurement"@en , "geometrická metrika kanálu"@cs ;
     skos:definition "Measurement datum characterizing 3D channel geometry (length, bottleneck radius, free radius, mean/max radius, curvature, burial enclosure, membrane span)."@en ;
+    skos:definition "Naměřená metrika popisující 3D geometrii kanálu (délka, poloměr bottlenecku, volný poloměr, průměrný/maximální poloměr, zakřivení, radiální obklopení a rozsah v membráně)."@cs ;
     skos:relatedMatch obo:PATO_0000122 , obo:PATO_0002390 , obo:PATO_0001591 , obo:UO_0000019 .
 
 cdbo:CDBO_0000502 a owl:Class ;
@@ -913,6 +918,7 @@ cdbo:CDBO_0000502 a owl:Class ;
     rdfs:subClassOf cdbo:CDBO_0000500 ;
     rdfs:label "channel physicochemical measurement"@en , "fyzikálně-chemická metrika kanálu"@cs ;
     skos:definition "Measurement datum summarizing the chemical environment of channel-lining residues (hydropathy, hydrophobicity, polarity, net charge, positive/negative counts, mutability)."@en ;
+    skos:definition "Naměřená metrika shrnující fyzikálně-chemické vlastnosti stěny kanálu (hydropatie, hydrofobicita, polarita, celkový náboj, počty nabitých reziduí a mutabilita)."@cs ;
     skos:relatedMatch obo:PATO_0002193 , obo:PATO_0001884 .
 
 cdbo:CDBO_0000503 a owl:Class ;
@@ -920,13 +926,15 @@ cdbo:CDBO_0000503 a owl:Class ;
     rdfs:subClassOf cdbo:CDBO_0000500 ;
     rdfs:label "channel dynamic measurement"@en , "dynamická metrika kanálu"@cs ;
     skos:definition "Measurement datum quantifying temporal behavior across molecular dynamics trajectories (open probability, throughput, priority score, gating transitions, solvent influx/outflux, dwell time)."@en ;
+    skos:definition "Naměřená metrika kvantifikující časové chování kanálu v molekulární dynamice (pravděpodobnost otevření, throughput, priorita, přechody vrátkování, toky rozpouštědla a doba zdržení)."@cs ;
     skos:relatedMatch obo:UO_0000150 .
 
 cdbo:CDBO_0000504 a owl:Class ;
     oboInOwl:id "CDBO:0000504" ;
     rdfs:subClassOf cdbo:CDBO_0000500 ;
     rdfs:label "ligand transport energetic measurement"@en , "energetická metrika transportu ligandu"@cs ;
-    skos:definition "Measurement datum quantifying ligand migration energetics along a channel (E_bound, E_max, E_surface, activation barriers E_a,bind / E_a,unbind, or PMF free-energy barrier in kcal/mol)."@en .
+    skos:definition "Measurement datum quantifying ligand migration energetics along a channel (E_bound, E_max, E_surface, activation barriers E_a,bind / E_a,unbind, or PMF free-energy barrier in kcal/mol)."@en ;
+    skos:definition "Naměřená metrika kvantifikující energetiku průchodu ligandu kanálem (E_bound, E_max, E_surface, aktivační bariéry E_a,bind / E_a,unbind nebo volně-energetická bariéra PMF v kcal/mol)."@cs .
 
 # ============================================================================
 # MODULE 7: Transport Processes, Gating & Cargo Roles (CDBO_0000600 - CDBO_0000630)
@@ -1024,39 +1032,45 @@ cdbo:CDBO_0000711 a owl:Class ;
     oboInOwl:id "CDBO:0000711" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "static tunnel record"@en , "záznam statického tunelu"@cs ;
-    skos:definition "A computed pathway record representing a single static tunnel detected on one structural snapshot (ChannelsDB 3.0 modality: static_tunnel)."@en .
+    skos:definition "A computed pathway record representing a single static tunnel detected on one structural snapshot (ChannelsDB 3.0 modality: static_tunnel)."@en ;
+    skos:definition "Výpočetní záznam reprezentující jediný statický tunel detekovaný na jednom strukturním snímku (modalita ChannelsDB 3.0: static_tunnel)."@cs .
 
 cdbo:CDBO_0000712 a owl:Class ;
     oboInOwl:id "CDBO:0000712" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "transmembrane pore record"@en , "záznam transmembránového póru"@cs ;
-    skos:definition "A computed pathway record representing a membrane-spanning pore detected on a membrane-oriented structure (ChannelsDB 3.0 modality: transmembrane_pore)."@en .
+    skos:definition "A computed pathway record representing a membrane-spanning pore detected on a membrane-oriented structure (ChannelsDB 3.0 modality: transmembrane_pore)."@en ;
+    skos:definition "Výpočetní záznam reprezentující pór procházející membránou, detekovaný na membránově orientované struktuře (modalita ChannelsDB 3.0: transmembrane_pore)."@cs .
 
 cdbo:CDBO_0000713 a owl:Class ;
     oboInOwl:id "CDBO:0000713" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "MD tunnel cluster record"@en , "záznam MD klastru tunelů"@cs ;
-    skos:definition "A computed pathway record aggregating equivalent geometric tunnels across frames of a molecular dynamics trajectory (e.g., CAVER 3.0 MD cluster; modality: md_tunnel_cluster)."@en .
+    skos:definition "A computed pathway record aggregating equivalent geometric tunnels across frames of a molecular dynamics trajectory (e.g., CAVER 3.0 MD cluster; modality: md_tunnel_cluster)."@en ;
+    skos:definition "Výpočetní záznam agregující ekvivalentní geometrické tunely napříč snímky trajektorie molekulární dynamiky (např. klastr CAVER 3.0 MD; modalita md_tunnel_cluster)."@cs .
 
 cdbo:CDBO_0000714 a owl:Class ;
     oboInOwl:id "CDBO:0000714" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "solvent tracking cluster record"@en , "záznam klastru sledování rozpouštědla"@cs ;
     skos:altLabel "AQUA-DUCT cluster record"@en ;
-    skos:definition "A computed pathway record derived from clustering observed trajectories of water, ions, or probe molecules between an interior Object and exterior Scope in MD (modality: aquaduct_cluster)."@en .
+    skos:definition "A computed pathway record derived from clustering observed trajectories of water, ions, or probe molecules between an interior Object and exterior Scope in MD (modality: aquaduct_cluster)."@en ;
+    skos:definition "Výpočetní záznam vzniklý shlukováním pozorovaných drah molekul vody, iontů či sond mezi vnitřní oblastí Object a vnější hranicí Scope v MD simulaci (modalita aquaduct_cluster)."@cs .
 
 cdbo:CDBO_0000715 a owl:Class ;
     oboInOwl:id "CDBO:0000715" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "multi-modality supercluster record"@en , "záznam multimodálního superklastru"@cs ;
     skos:altLabel "TransportTools supercluster record"@en ;
-    skos:definition "A higher-order computed pathway record unifying CAVER MD tunnel clusters across multiple simulations/replicas and linking them to AQUA-DUCT solvent/ligand transport events (modality: transporttools_supercluster)."@en .
+    skos:definition "A higher-order computed pathway record unifying CAVER MD tunnel clusters across multiple simulations/replicas and linking them to AQUA-DUCT solvent/ligand transport events (modality: transporttools_supercluster)."@en ;
+    skos:definition "Nadřazený výpočetní záznam sjednocující MD klastry tunelů z více simulací či replik a propojující je s transportními událostmi rozpouštědla z AQUA-DUCTu (modalita transporttools_supercluster)."@cs .
 
 cdbo:CDBO_0000716 a owl:Class ;
     oboInOwl:id "CDBO:0000716" ;
     rdfs:subClassOf cdbo:CDBO_0000710 ;
     rdfs:label "PLM lining prediction record"@en , "záznam PLM predikce lemujících reziduí"@cs ;
-    skos:definition "A residue-level probability profile predicting channel-lining residues using Protein Language Models (e.g., ESM-C or SaProt 3Di) without explicit 3D Voronoi path tracing."@en .
+    skos:definition "A residue-level probability profile predicting channel-lining residues using Protein Language Models (e.g., ESM-C or SaProt 3Di) without explicit 3D Voronoi path tracing."@en ;
+    skos:definition "Pravděpodobnostní profil na úrovni jednotlivých reziduí predikující stěny kanálu pomocí proteinových jazykových modelů (např. ESM-C nebo SaProt 3Di) bez explicitního trasování 3D Voronoiových cest."@cs .
 
 # --- 8.2 Detection & Analysis Methods ---
 
@@ -1064,56 +1078,65 @@ cdbo:CDBO_0000720 a owl:Class ;
     oboInOwl:id "CDBO:0000720" ;
     rdfs:subClassOf obo:BFO_0000015 ;
     rdfs:label "channel detection and analysis method"@en , "metoda detekce a analýzy kanálů"@cs ;
-    skos:definition "A computational algorithm or workflow executed to detect, cluster, track, or predict biomacromolecular channels."@en .
+    skos:definition "A computational algorithm or workflow executed to detect, cluster, track, or predict biomacromolecular channels."@en ;
+    skos:definition "Výpočetní algoritmus nebo pracovní postup spuštěný za účelem detekce, shlukování, sledování či predikce biomakromolekulárních kanálů."@cs .
 
 cdbo:CDBO_0000721 a owl:Class ;
     oboInOwl:id "CDBO:0000721" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "MOLE 2 Voronoi detection method"@en , "Voronoiova detekční metoda MOLE 2"@cs ;
-    skos:definition "Voronoi-diagram-based static tunnel and pore detection algorithm implemented in MOLE 2.0 / 2.5."@en .
+    skos:definition "Voronoi-diagram-based static tunnel and pore detection algorithm implemented in MOLE 2.0 / 2.5."@en ;
+    skos:definition "Statický algoritmus pro detekci tunelů a pórů založený na Voronoiově diagramu implementovaný v nástroji MOLE 2.0 / 2.5."@cs .
 
 cdbo:CDBO_0000722 a owl:Class ;
     oboInOwl:id "CDBO:0000722" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "CAVER 3 static Voronoi detection method"@en , "statická metoda CAVER 3"@cs ;
-    skos:definition "Voronoi-diagram-based static tunnel detection algorithm implemented in CAVER 3.0x."@en .
+    skos:definition "Voronoi-diagram-based static tunnel detection algorithm implemented in CAVER 3.0x."@en ;
+    skos:definition "Statický algoritmus pro detekci tunelů založený na Voronoiově diagramu implementovaný v nástroji CAVER 3.0x."@cs .
 
 cdbo:CDBO_0000723 a owl:Class ;
     oboInOwl:id "CDBO:0000723" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "CAVER 3 MD ensemble detection method"@en , "dynamická MD metoda CAVER 3"@cs ;
-    skos:definition "Time-resolved Voronoi tunnel detection and hierarchical clustering across MD trajectory frames in CAVER 3.0x."@en .
+    skos:definition "Time-resolved Voronoi tunnel detection and hierarchical clustering across MD trajectory frames in CAVER 3.0x."@en ;
+    skos:definition "Časově rozlišená Voronoiova detekce tunelů a jejich hierarchické shlukování napříč snímky MD trajektorie v nástroji CAVER 3.0x."@cs .
 
 cdbo:CDBO_0000724 a owl:Class ;
     oboInOwl:id "CDBO:0000724" ;
     rdfs:subClassOf cdbo:CDBO_0000721 ;
     rdfs:label "TmAlphaFold-MOLE membrane-guided method"@en , "membránově řízená metoda TmAlphaFold-MOLE"@cs ;
-    skos:definition "TMDET/CCTOP-guided MOLE 2.5 pipeline computing radially validated transmembrane pores and membrane-oriented tunnels on TmAlphaFold structures."@en .
+    skos:definition "TMDET/CCTOP-guided MOLE 2.5 pipeline computing radially validated transmembrane pores and membrane-oriented tunnels on TmAlphaFold structures."@en ;
+    skos:definition "Pipeline kombinující TMDET/CCTOP membránovou orientaci s MOLE 2.5 pro výpočet radiálně validovaných transmembránových pórů a membránově orientovaných tunelů na modelech TmAlphaFold."@cs .
 
 cdbo:CDBO_0000725 a owl:Class ;
     oboInOwl:id "CDBO:0000725" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "AQUA-DUCT molecular tracking method"@en , "metoda sledování molekul AQUA-DUCT"@cs ;
-    skos:definition "Trajectory-based tracking and inlet/outlet clustering of solvent, ion, or ligand molecules passing between an internal Object and outer Scope in MD simulations."@en .
+    skos:definition "Trajectory-based tracking and inlet/outlet clustering of solvent, ion, or ligand molecules passing between an internal Object and outer Scope in MD simulations."@en ;
+    skos:definition "Metoda založená na sledování skutečných trajektorií molekul rozpouštědla, iontů či ligandů mezi vnitřní oblastí Object a vnější hranicí Scope v MD simulacích a shlukování jejich vstupů a výstupů."@cs .
 
 cdbo:CDBO_0000726 a owl:Class ;
     oboInOwl:id "CDBO:0000726" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "TransportTools comparative superclustering method"@en , "komparativní superklastrování TransportTools"@cs ;
-    skos:definition "Comparative multi-simulation superclustering unifying CAVER MD tunnel clusters and mapping AQUA-DUCT transport events onto geometric pathways."@en .
+    skos:definition "Comparative multi-simulation superclustering unifying CAVER MD tunnel clusters and mapping AQUA-DUCT transport events onto geometric pathways."@en ;
+    skos:definition "Komparativní superklastrovací metoda sjednocující MD klastry tunelů z CAVERu napříč více simulacemi a mapující na ně transportní události z AQUA-DUCTu."@cs .
 
 cdbo:CDBO_0000727 a owl:Class ;
     oboInOwl:id "CDBO:0000727" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "grid or sphere-rolling pore detection method"@en , "mřížková či sférická metoda detekce pórů"@cs ;
     skos:altLabel "HOLE / CHAP / MDpocket method"@en ;
-    skos:definition "Non-Voronoi geometric cavity/pore detection based on Monte Carlo sphere rolling (HOLE/CHAP) or alpha-shape / grid occupancy (fpocket/MDpocket)."@en .
+    skos:definition "Non-Voronoi geometric cavity/pore detection based on Monte Carlo sphere rolling (HOLE/CHAP) or alpha-shape / grid occupancy (fpocket/MDpocket)."@en ;
+    skos:definition "Nevoronoiovská geometrická detekce dutin a pórů založená na Monte Carlo metodě valící se koule (HOLE/CHAP) nebo na alfa-tvarech a mřížkové obsazenosti (fpocket/MDpocket)."@cs .
 
 cdbo:CDBO_0000728 a owl:Class ;
     oboInOwl:id "CDBO:0000728" ;
     rdfs:subClassOf cdbo:CDBO_0000720 ;
     rdfs:label "PLM channel-lining prediction method"@en , "PLM predikce lemujících reziduí"@cs ;
-    skos:definition "Deep-learning prediction of channel-lining residue probabilities from protein sequence and structural tokens (e.g., ESM-C, SaProt 3Di)."@en .
+    skos:definition "Deep-learning prediction of channel-lining residue probabilities from protein sequence and structural tokens (e.g., ESM-C, SaProt 3Di)."@en ;
+    skos:definition "Predikce pravděpodobnosti výskytu reziduí ve stěnách kanálů pomocí hlubokého učení a proteinových jazykových modelů ze sekvence a strukturních tokenů (např. ESM-C, SaProt 3Di)."@cs .
 
 # --- 8.3 Origin Determination Strategies ---
 
@@ -1121,24 +1144,41 @@ cdbo:CDBO_0000730 a owl:Class ;
     oboInOwl:id "CDBO:0000730" ;
     rdfs:subClassOf obo:IAO_0000030 ;
     rdfs:label "channel origin determination strategy"@en , "strategie určení počátku kanálu"@cs ;
-    skos:definition "Specification of how the internal starting point or membrane axis for channel computation was chosen (orthogonal to detection algorithm)."@en .
+    skos:definition "Specification of how the internal starting point or membrane axis for channel computation was chosen (orthogonal to detection algorithm)."@en ;
+    skos:definition "Specifikace způsobu volby vnitřního startovacího bodu nebo membránové osy pro výpočet kanálů (ortogonální k samotnému detekčnímu algoritmu)."@cs .
 
 cdbo:CDBO_0000731 a owl:Class ; oboInOwl:id "CDBO:0000731" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "M-CSA catalytic site origin strategy"@en , "počátek z katalytického místa M-CSA"@cs .
+    rdfs:label "M-CSA catalytic site origin strategy"@en , "počátek z katalytického místa M-CSA"@cs ;
+    skos:definition "Origin determination strategy placing the tunnel starting point at the centroid of curated catalytic residues annotated in the Mechanism and Catalytic Site Atlas (M-CSA)."@en ;
+    skos:definition "Strategie určení počátku umístěním startovacího bodu do těžiště kurátorovaných katalytických reziduí z databáze M-CSA."@cs .
 cdbo:CDBO_0000732 a owl:Class ; oboInOwl:id "CDBO:0000732" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "cofactor origin strategy"@en , "počátek z kofaktoru"@cs .
+    rdfs:label "cofactor origin strategy"@en , "počátek z kofaktoru"@cs ;
+    skos:definition "Origin determination strategy placing the tunnel starting point at a bound enzyme cofactor (such as heme, FAD, NAD(P), or PLP) from PDB or AlphaFill."@en ;
+    skos:definition "Strategie určení počátku umístěním startovacího bodu k vázanému enzymovému kofaktoru (např. hem, FAD, NAD(P) či PLP) ze struktury PDB nebo AlphaFill."@cs .
 cdbo:CDBO_0000733 a owl:Class ; oboInOwl:id "CDBO:0000733" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "ProCognate cognate ligand origin strategy"@en , "počátek z kognátního ligandu ProCognate"@cs .
+    rdfs:label "ProCognate cognate ligand origin strategy"@en , "počátek z kognátního ligandu ProCognate"@cs ;
+    skos:definition "Origin determination strategy placing the tunnel starting point at a cognate substrate or product analog mapped via ProCognate."@en ;
+    skos:definition "Strategie určení počátku umístěním startovacího bodu ke kognátnímu ligandu či substrátovému analogu mapovanému přes databázi ProCognate."@cs .
 cdbo:CDBO_0000734 a owl:Class ; oboInOwl:id "CDBO:0000734" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "geometric cavity origin strategy"@en , "počátek z geometrické dutiny (fpocket / AutoOrigin)"@cs .
+    rdfs:label "geometric cavity origin strategy"@en , "počátek z geometrické dutiny (fpocket / AutoOrigin)"@cs ;
+    skos:definition "Origin determination strategy automatically selecting an internal pocket or deep Voronoi cavity centroid (e.g., fpocket or MOLE AutoOrigin) without prior functional annotation."@en ;
+    skos:definition "Automatická strategie volící startovací bod v těžišti vnitřní kapsy či hluboké Voronoiovy dutiny (např. fpocket nebo MOLE AutoOrigin) bez předchozí funkční anotace."@cs .
 cdbo:CDBO_0000735 a owl:Class ; oboInOwl:id "CDBO:0000735" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "membrane-plane axis origin strategy"@en , "počátek z membránové osy (TMDET / MEMEMBED)"@cs .
+    rdfs:label "membrane-plane axis origin strategy"@en , "počátek z membránové osy (TMDET / MEMEMBED)"@cs ;
+    skos:definition "Origin determination strategy placing pore boundary endpoints above and below the lipid bilayer normal planes determined by TMDET or MEMEMBED."@en ;
+    skos:definition "Strategie určení počátku umisťující koncové body výpočtu póru nad a pod roviny lipidové dvojvrstvy určené nástroji TMDET nebo MEMEMBED."@cs .
 cdbo:CDBO_0000736 a owl:Class ; oboInOwl:id "CDBO:0000736" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "literature-reviewed curated origin strategy"@en , "kurátorovaný literární počátek"@cs .
+    rdfs:label "literature-reviewed curated origin strategy"@en , "kurátorovaný literární počátek"@cs ;
+    skos:definition "Origin determination strategy using manually curated starting coordinates verified against primary structural biology literature."@en ;
+    skos:definition "Strategie využívající manuálně kurátorované startovací souřadnice ověřené podle primární vědecké literatury."@cs .
 cdbo:CDBO_0000737 a owl:Class ; oboInOwl:id "CDBO:0000737" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "AQUA-DUCT object region origin strategy"@en , "počátek z oblasti Object (AQUA-DUCT)"@cs .
+    rdfs:label "AQUA-DUCT object region origin strategy"@en , "počátek z oblasti Object (AQUA-DUCT)"@cs ;
+    skos:definition "Origin determination strategy defining an internal 3D target volume (AQUA-DUCT Object) within which entering and exiting solvent or probe traces are tracked."@en ;
+    skos:definition "Strategie definující vnitřní 3D cílovou oblast (AQUA-DUCT Object), v jejímž rámci jsou sledovány vstupy a výstupy molekul rozpouštědla či sond."@cs .
 cdbo:CDBO_0000738 a owl:Class ; oboInOwl:id "CDBO:0000738" ; rdfs:subClassOf cdbo:CDBO_0000730 ;
-    rdfs:label "manual user-defined origin strategy"@en , "manuálně definovaný počátek"@cs .
+    rdfs:label "manual user-defined origin strategy"@en , "manuálně definovaný počátek"@cs ;
+    skos:definition "Origin determination strategy specifying explicit user-chosen 3D coordinates or residue selections."@en ;
+    skos:definition "Strategie definující počátek kanálu pomocí uživatelem zadaných 3D souřadnic nebo výběru reziduí."@cs .
 
 # --- 8.4 Ligand Transport Simulation Methods ---
 
@@ -1146,26 +1186,45 @@ cdbo:CDBO_0000740 a owl:Class ;
     oboInOwl:id "CDBO:0000740" ;
     rdfs:subClassOf obo:BFO_0000015 ;
     rdfs:label "ligand transport simulation method"@en , "simulační metoda transportu ligandu"@cs ;
-    skos:definition "A computational method evaluating energetic barriers, poses, or kinetics of ligand migration through a biomacromolecular channel."@en .
+    skos:definition "A computational method evaluating energetic barriers, poses, or kinetics of ligand migration through a biomacromolecular channel."@en ;
+    skos:definition "Výpočetní metoda vyhodnocující energetické bariéry, 3D pózy nebo kinetiku migrace ligandu skrz biomakromolekulární kanál."@cs .
 
 cdbo:CDBO_0000741 a owl:Class ; oboInOwl:id "CDBO:0000741" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "CaverDock ligand transport method"@en , "metoda transportu ligandů CaverDock"@cs .
+    rdfs:label "CaverDock ligand transport method"@en , "metoda transportu ligandů CaverDock"@cs ;
+    skos:definition "Discretized iterative molecular docking method along a tunnel centerline computing lower-bound and upper-bound ligand migration energy profiles."@en ;
+    skos:definition "Metoda diskretizovaného iterativního dokování ligandu podél středové osy tunelu počítající dolní (lower-bound) a horní (upper-bound) energetický profil transportu."@cs .
 cdbo:CDBO_0000742 a owl:Class ; oboInOwl:id "CDBO:0000742" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
-    rdfs:label "CaverDock lower-bound trajectory method"@en , "CaverDock lower-bound profil"@cs .
+    rdfs:label "CaverDock lower-bound trajectory method"@en , "CaverDock lower-bound profil"@cs ;
+    skos:definition "CaverDock mode independently docking the ligand at each tunnel disc without spatial continuity restraints between consecutive discs."@en ;
+    skos:definition "Režim CaverDocku dokující ligand nezávisle v každém disku tunelu bez omezení prostorové spojitosti mezi sousedními disky."@cs .
 cdbo:CDBO_0000743 a owl:Class ; oboInOwl:id "CDBO:0000743" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
-    rdfs:label "CaverDock contiguous upper-bound method"@en , "CaverDock kontinuální upper-bound profil"@cs .
+    rdfs:label "CaverDock contiguous upper-bound method"@en , "CaverDock kontinuální upper-bound profil"@cs ;
+    skos:definition "CaverDock mode enforcing continuous ligand translation and conformational continuity between consecutive tunnel discs along the transport trajectory."@en ;
+    skos:definition "Režim CaverDocku vynucující spojitý posun a konformační návaznost ligandu mezi po sobě jdoucími disky podél transportní dráhy."@cs .
 cdbo:CDBO_0000744 a owl:Class ; oboInOwl:id "CDBO:0000744" ; rdfs:subClassOf cdbo:CDBO_0000741 ;
-    rdfs:label "CaverDock smoothed upper-bound method"@en , "CaverDock vyhlazený upper-bound profil"@cs .
+    rdfs:label "CaverDock smoothed upper-bound method"@en , "CaverDock vyhlazený upper-bound profil"@cs ;
+    skos:definition "CaverDock upper-bound profile post-processed with backward/forward smoothing passes to remove artificial backtracking energy spikes."@en ;
+    skos:definition "Upper-bound profil CaverDocku dodatečně vyhlazený dopřednými a zpětnými průchody za účelem odstranění umělých energetických špiček."@cs .
 cdbo:CDBO_0000745 a owl:Class ; oboInOwl:id "CDBO:0000745" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "unbiased MD ligand tracking method"@en , "neovlivněná MD trajektorie ligandu"@cs .
+    rdfs:label "unbiased MD ligand tracking method"@en , "neovlivněná MD trajektorie ligandu"@cs ;
+    skos:definition "Ligand transport analysis derived from spontaneous entry/exit events observed in unbiased classical molecular dynamics simulations."@en ;
+    skos:definition "Analýza transportu ligandu založená na spontánních vstupech a výstupech pozorovaných v neovlivněné klasické molekulární dynamice."@cs .
 cdbo:CDBO_0000746 a owl:Class ; oboInOwl:id "CDBO:0000746" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "random acceleration MD (RAMD) transport method"@en , "RAMD transportní metoda"@cs .
+    rdfs:label "random acceleration MD (RAMD) transport method"@en , "RAMD transportní metoda"@cs ;
+    skos:definition "Enhanced-sampling molecular dynamics applying a randomly oriented external force to accelerate ligand egress and discover exit tunnels."@en ;
+    skos:definition "Metoda urychlené molekulární dynamiky aplikující náhodně orientovanou sílu na ligand pro urychlení jeho úniku a objevení výstupních tunelů."@cs .
 cdbo:CDBO_0000747 a owl:Class ; oboInOwl:id "CDBO:0000747" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "metadynamics transport method"@en , "metadynamická transportní metoda"@cs .
+    rdfs:label "metadynamics transport method"@en , "metadynamická transportní metoda"@cs ;
+    skos:definition "Enhanced-sampling free-energy simulation depositing history-dependent bias potentials along collective variables describing ligand transport."@en ;
+    skos:definition "Simulace volné energie přidávající historicky závislé bias potenciály podél kolektivních proměnných popisujících průchod ligandu kanálem."@cs .
 cdbo:CDBO_0000748 a owl:Class ; oboInOwl:id "CDBO:0000748" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "umbrella sampling PMF transport method"@en , "umbrella sampling PMF metoda"@cs .
+    rdfs:label "umbrella sampling PMF transport method"@en , "umbrella sampling PMF metoda"@cs ;
+    skos:definition "Restrained MD sampling across windows along a channel reaction coordinate to reconstruct the potential of mean force (PMF) free-energy profile."@en ;
+    skos:definition "Vzorkování MD v sérii zadržených oken podél reakční souřadnice kanálu pro rekonstrukci profilu volné energie (PMF)."@cs .
 cdbo:CDBO_0000749 a owl:Class ; oboInOwl:id "CDBO:0000749" ; rdfs:subClassOf cdbo:CDBO_0000740 ;
-    rdfs:label "steered MD (SMD) transport method"@en , "steered MD transportní metoda"@cs .
+    rdfs:label "steered MD (SMD) transport method"@en , "steered MD transportní metoda"@cs ;
+    skos:definition "Non-equilibrium molecular dynamics pulling a ligand through a channel with a harmonic spring along a defined pulling vector."@en ;
+    skos:definition "Nerovnovážná molekulární dynamika protahující ligand kanálem pomocí harmonické pružiny podél definovaného směrového vektoru."@cs .
 
 # --- 8.5 Transport Events, Flux Transitions, Ligands, Structure Sources, Bundles ---
 
@@ -1180,34 +1239,51 @@ cdbo:CDBO_0000751 a owl:Class ;
     oboInOwl:id "CDBO:0000751" ;
     rdfs:subClassOf obo:IAO_0000030 ;
     rdfs:label "inter-cluster flux transition record"@en , "záznam toku mezi klastry (inlet -> outlet)"@cs ;
-    skos:definition "An information artifact quantifying the number of molecular transitions and transit times from an entry pathway/mouth cluster to an exit pathway/mouth cluster (e.g., AQUA-DUCT transition matrix)."@en .
+    skos:definition "An information artifact quantifying the number of molecular transitions and transit times from an entry pathway/mouth cluster to an exit pathway/mouth cluster (e.g., AQUA-DUCT transition matrix)."@en ;
+    skos:definition "Informační záznam kvantifikující počet molekulárních přechodů a doby průchodu mezi vstupním a výstupním klastrem ústí (např. přechodová matice AQUA-DUCTu)."@cs .
 
 cdbo:CDBO_0000760 a owl:Class ;
     oboInOwl:id "CDBO:0000760" ;
     rdfs:subClassOf obo:CHEBI_24431 ;
     rdfs:label "transported ligand or probe chemical entity"@en , "transportovaný ligand či sonda"@cs ;
-    skos:definition "A chemical entity (substrate, product, drug, inhibitor, cofactor, water, ion, gas, lipid, or probe) identified by canonical InChIKey/SMILES and evaluated for channel transport."@en .
+    skos:definition "A chemical entity (substrate, product, drug, inhibitor, cofactor, water, ion, gas, lipid, or probe) identified by canonical InChIKey/SMILES and evaluated for channel transport."@en ;
+    skos:definition "Chemická entita (substrát, produkt, léčivo, inhibitor, kofaktor, voda, iont, plyn, lipid nebo sonda) identifikovaná kanonickým InChIKey/SMILES a hodnocená z hlediska transportu kanálem."@cs .
 
 cdbo:CDBO_0000761 a owl:Class ; oboInOwl:id "CDBO:0000761" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
-    rdfs:label "experimental macromolecular structure"@en , "experimentální makromolekulární struktura (PDB)"@cs .
+    rdfs:label "experimental macromolecular structure"@en , "experimentální makromolekulární struktura (PDB)"@cs ;
+    skos:definition "An experimentally determined 3D biomacromolecular structure (X-ray crystallography, cryo-EM, or NMR biological assembly) deposited in the Protein Data Bank."@en ;
+    skos:definition "Experimentálně určená 3D struktura biomakromolekuly (rentgenová krystalografie, kryo-EM nebo NMR biologický komplex) uložená v databázi PDB."@cs .
 cdbo:CDBO_0000762 a owl:Class ; oboInOwl:id "CDBO:0000762" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
-    rdfs:label "AlphaFold predicted structure"@en , "predikovaná struktura AlphaFold"@cs .
+    rdfs:label "AlphaFold predicted structure"@en , "predikovaná struktura AlphaFold"@cs ;
+    skos:definition "A computationally predicted 3D protein structure model generated by AlphaFold with per-residue pLDDT confidence scores."@en ;
+    skos:definition "Výpočetně predikovaný 3D model struktury proteinu vytvořený systémem AlphaFold s reziduální spolehlivostí pLDDT."@cs .
 cdbo:CDBO_0000763 a owl:Class ; oboInOwl:id "CDBO:0000763" ; rdfs:subClassOf cdbo:CDBO_0000762 ;
-    rdfs:label "AlphaFill cofactor-transplanted structure"@en , "struktura AlphaFill s kofaktory"@cs .
+    rdfs:label "AlphaFill cofactor-transplanted structure"@en , "struktura AlphaFill s kofaktory"@cs ;
+    skos:definition "An AlphaFold predicted protein structure enriched by transplanting missing ligands, metal ions, and cofactors from homologous experimental PDB structures via AlphaFill."@en ;
+    skos:definition "Predikovaná struktura AlphaFold obohacená přenesením chybějících kofaktorů, iontů kovů a ligandů z homologních experimentálních PDB struktur pomocí databáze AlphaFill."@cs .
 cdbo:CDBO_0000764 a owl:Class ; oboInOwl:id "CDBO:0000764" ; rdfs:subClassOf cdbo:CDBO_0000762 ;
-    rdfs:label "TmAlphaFold membrane-oriented structure"@en , "membránově orientovaná struktura TmAlphaFold"@cs .
+    rdfs:label "TmAlphaFold membrane-oriented structure"@en , "membránově orientovaná struktura TmAlphaFold"@cs ;
+    skos:definition "An AlphaFold transmembrane protein structure aligned along the membrane Z-normal by TMDET with lipid-bilayer half-thickness Z_half and CCTOP biological I/O polarity."@en ;
+    skos:definition "Struktura transmembránového proteinu z databáze TmAlphaFold zarovnaná podél membránové normály Z nástrojem TMDET s poloviční tloušťkou membrány Z_half a biologickou polaritou CCTOP."@cs .
 cdbo:CDBO_0000765 a owl:Class ; oboInOwl:id "CDBO:0000765" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
-    rdfs:label "molecular dynamics structural ensemble"@en , "soubor struktur z molekulární dynamiky (MD)"@cs .
+    rdfs:label "molecular dynamics structural ensemble"@en , "soubor struktur z molekulární dynamiky (MD)"@cs ;
+    skos:definition "A time-ordered conformational ensemble generated by a molecular dynamics simulation trajectory (optionally federated with MDDB, GPCRmd, or Zenodo)."@en ;
+    skos:definition "Časově uspořádaný soubor konformací vygenerovaný trajektorií molekulární dynamiky (volitelně propojený s databázemi MDDB, GPCRmd či Zenodo)."@cs .
 cdbo:CDBO_0000766 a owl:Class ; oboInOwl:id "CDBO:0000766" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
-    rdfs:label "MD representative conformational frame"@en , "reprezentativní snímek z MD trajektorie"@cs .
+    rdfs:label "MD representative conformational frame"@en , "reprezentativní snímek z MD trajektorie"@cs ;
+    skos:definition "A single conformational snapshot or cluster medoid extracted from a molecular dynamics trajectory for static channel or ligand-transport evaluation."@en ;
+    skos:definition "Jednotlivý konformační snímek či medoid klastru vybraný z trajektorie molekulární dynamiky pro výpočet statických kanálů nebo transportu ligandu."@cs .
 cdbo:CDBO_0000767 a owl:Class ; oboInOwl:id "CDBO:0000767" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
-    rdfs:label "user-deposited structural model"@en , "uživatelsky nahraný strukturní model"@cs .
+    rdfs:label "user-deposited structural model"@en , "uživatelsky nahraný strukturní model"@cs ;
+    skos:definition "A community-deposited structural model (e.g., engineered mutant, homology model, or docked complex) submitted to ChannelsDB via a .cdb3 bundle."@en ;
+    skos:definition "Komunitou nahraný strukturní model (např. cílený mutant, homologní model či komplex) předaný do ChannelsDB prostřednictvím balíčku .cdb3."@cs .
 
 cdbo:CDBO_0000770 a owl:Class ;
     oboInOwl:id "CDBO:0000770" ;
     rdfs:subClassOf obo:IAO_0000030 ;
     rdfs:label "ChannelsDB transport bundle (.cdb3)"@en , "datový balíček ChannelsDB (.cdb3)"@cs ;
-    skos:definition "An RO-Crate / Parquet container packaging structure metadata, computed pathways, profiles, UniProt-normalized residues, MD time-series, AQUA-DUCT densities, and ligand transport events for ChannelsDB 3.0 ingestion."@en .
+    skos:definition "An RO-Crate / Parquet container packaging structure metadata, computed pathways, profiles, UniProt-normalized residues, MD time-series, AQUA-DUCT densities, and ligand transport events for ChannelsDB 3.0 ingestion."@en ;
+    skos:definition "Otevřený kontejnerový balíček (RO-Crate / Parquet) sdružující metadata struktury, spočtené cesty, profily, UniProt-normalizovaná rezidua, MD časové řady, AQUA-DUCT hustoty a transportní události ligandů pro ingest do ChannelsDB 3.0."@cs .
 
 # ============================================================================
 # OBJECT PROPERTIES (CDBO_1000001 - CDBO_1000040)

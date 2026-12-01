@@ -3,28 +3,35 @@
 
 Checks:
   1. RDF/Turtle parsing of cdbo.ttl, vocabularies/cdbo-families.ttl, SHACL shapes, and golden examples.
-  2. Ontology hygiene (OBO IDs, bilingual EN/CS labels, no duplicate IDs, family SKOS scheme & subClassOf Channel check).
+  2. Ontology hygiene & strict OWL 2 DL / OBO Foundry checks (URI <-> oboInOwl:id match,
+     bilingual EN/CS labels & skos:definition coverage, no cycles, no unsatisfiable classes,
+     no undeclared superclasses/super-properties/restriction properties, family SKOS scheme check).
   3. Cross-file IRI integrity across cdbo-context.jsonld, channelsdb_mapping.yaml,
      SHACL shapes, golden_examples.ttl, and competency_questions.sparql.
   4. Positive SHACL validation (RDFS-inferred) on examples/golden_examples.ttl.
   5. Negative SHACL validation (5 synthetic invalid cases must be rejected).
-  6. Executable SPARQL competency questions (CQ1-CQ10).
-  7. JSON-LD @context round-trip parsing + SHACL validation.
-  8. Optional RDF/XML export (`--export-owl`) for Protege / ROBOT / OLS (cdbo.owl, cdbo-families.owl, cdbo-full.owl).
+  6. OWL-RL deductive closure consistency & inference checks (owl:Nothing == 0,
+     disjointness conflicts == 0, inverseOf, SymmetricProperty, defined-class classification).
+  7. Executable SPARQL competency questions (CQ1-CQ10).
+  8. JSON-LD @context round-trip parsing + SHACL validation.
+  9. Optional RDF/XML export (`--export-owl`) for Protege / ROBOT / OLS (cdbo.owl, cdbo-families.owl, cdbo-full.owl).
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import re
 import sys
 from pathlib import Path
 
+import owlrl
 import pyshacl
 import rdflib
 import yaml
-from rdflib import Graph, Namespace, RDF, RDFS, OWL
+from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import SKOS
 
 CDBO_NS = "https://w3id.org/channelsdb/ontology/"
@@ -64,12 +71,18 @@ def audit_ontology(ont_merged: Graph, ont_families: Graph) -> list[str]:
     seen_obo_ids: dict[str, str] = {}
 
     missing_cs: list[str] = []
+    missing_def_en: list[str] = []
+    missing_def_cs: list[str] = []
     for term in all_terms:
+        local = str(term)[len(CDBO_NS):]
+        expected_obo = local.replace("_", ":", 1)
         obo_ids = list(ont_merged.objects(term, OBO_IN_OWL.id))
         if len(obo_ids) != 1:
             errors.append(f"{term}: expected exactly 1 oboInOwl:id, found {len(obo_ids)}")
         else:
             oid = str(obo_ids[0])
+            if oid != expected_obo:
+                errors.append(f"{term}: oboInOwl:id '{oid}' does not match URI local name '{expected_obo}'")
             if oid in seen_obo_ids:
                 errors.append(f"Duplicate oboInOwl:id {oid}: {seen_obo_ids[oid]} and {term}")
             seen_obo_ids[oid] = str(term)
@@ -81,8 +94,74 @@ def audit_ontology(ont_merged: Graph, ont_families: Graph) -> list[str]:
         if not labels_cs:
             missing_cs.append(str(term))
 
+        if term in classes:
+            defs_en = [d for d in ont_merged.objects(term, SKOS.definition) if getattr(d, "language", None) == "en"]
+            defs_cs = [d for d in ont_merged.objects(term, SKOS.definition) if getattr(d, "language", None) == "cs"]
+            if not defs_en:
+                missing_def_en.append(local)
+            if not defs_cs:
+                missing_def_cs.append(local)
+
     if missing_cs:
         errors.append(f"Terms missing @cs rdfs:label ({len(missing_cs)}): {missing_cs[:5]}")
+    if missing_def_en:
+        errors.append(f"Classes missing @en skos:definition ({len(missing_def_en)}): {missing_def_en[:5]}")
+    if missing_def_cs:
+        errors.append(f"Classes missing @cs skos:definition ({len(missing_def_cs)}): {missing_def_cs[:5]}")
+
+    # Strict OWL 2 DL declaration, cycle & disjointness satisfiability checks
+    all_decl_cls = {c for c in ont_merged.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef)}
+    all_decl_obj = {p for p in ont_merged.subjects(RDF.type, OWL.ObjectProperty) if isinstance(p, URIRef)}
+    all_decl_data = {p for p in ont_merged.subjects(RDF.type, OWL.DatatypeProperty) if isinstance(p, URIRef)}
+    all_decl_ann = {p for p in ont_merged.subjects(RDF.type, OWL.AnnotationProperty) if isinstance(p, URIRef)}
+
+    prop_overlap = (all_decl_obj & all_decl_data) | (all_decl_obj & all_decl_ann) | (all_decl_data & all_decl_ann)
+    if prop_overlap:
+        errors.append(f"OWL 2 DL property type overlap: {[str(p) for p in prop_overlap]}")
+
+    parents_map: dict[URIRef, set[URIRef]] = defaultdict(set)
+    for s, o in ont_merged.subject_objects(RDFS.subClassOf):
+        if isinstance(s, URIRef) and isinstance(o, URIRef):
+            parents_map[s].add(o)
+            if o not in all_decl_cls:
+                errors.append(f"Undeclared superclass {o} referenced by {s}")
+
+    for s, o in ont_merged.subject_objects(RDFS.subPropertyOf):
+        if isinstance(o, URIRef) and o not in all_decl_obj and o not in all_decl_data and o not in all_decl_ann:
+            errors.append(f"Undeclared super-property {o} referenced by {s}")
+
+    for _, p in ont_merged.subject_objects(OWL.onProperty):
+        if isinstance(p, URIRef) and p not in all_decl_obj and p not in all_decl_data:
+            errors.append(f"Undeclared restriction onProperty {p}")
+
+    def _ancestors(node: URIRef) -> set[URIRef]:
+        vis: set[URIRef] = set()
+        stack = list(parents_map.get(node, ()))
+        while stack:
+            curr = stack.pop()
+            if curr not in vis:
+                vis.add(curr)
+                stack.extend(parents_map.get(curr, ()))
+        return vis
+
+    for c in list(parents_map):
+        if c in _ancestors(c):
+            errors.append(f"Cycle detected in rdfs:subClassOf involving {c}")
+
+    disj_pairs: list[tuple[URIRef, URIRef]] = []
+    for disj in ont_merged.subjects(RDF.type, OWL.AllDisjointClasses):
+        head = next(ont_merged.objects(disj, OWL.members), None)
+        if head is not None:
+            members = [m for m in Collection(ont_merged, head) if isinstance(m, URIRef)]
+            for i in range(len(members)):
+                for j in range(i + 1, len(members)):
+                    disj_pairs.append((members[i], members[j]))
+
+    for c in all_decl_cls:
+        anc = _ancestors(c) | {c}
+        for a, b in disj_pairs:
+            if a in anc and b in anc:
+                errors.append(f"Unsatisfiable class {c}: inherits from disjoint classes {a} and {b}")
 
     # Family nomenclature checks
     schemes = sorted(ont_merged.subjects(RDF.type, CDBO.CDBO_0000701))
@@ -122,11 +201,64 @@ def audit_ontology(ont_merged: Graph, ont_families: Graph) -> list[str]:
     disjoint_axioms = list(ont_merged.subjects(RDF.type, OWL.AllDisjointClasses))
     equiv_axioms = list(ont_merged.triples((None, OWL.equivalentClass, None)))
 
-    print(
-        f"[OK] Ontology audit: {len(classes)} CDBO classes ({len(classes) - len(family_classes)} core + {len(family_classes)} family), "
-        f"{len(obj_props)} object properties, {len(data_props)} datatype properties, "
-        f"{len(schemes)} nomenclature schemes, {len(disjoint_axioms)} AllDisjointClasses axioms, {len(equiv_axioms)} OWL defined classes."
-    )
+    if not errors:
+        print(
+            f"[OK] Ontology audit & OWL 2 DL / OBO hygiene: {len(classes)} CDBO classes "
+            f"({len(classes) - len(family_classes)} core + {len(family_classes)} family, 100% EN/CS definitions), "
+            f"{len(obj_props)} object properties, {len(data_props)} datatype properties, "
+            f"{len(schemes)} nomenclature schemes, {len(disjoint_axioms)} AllDisjointClasses axioms, {len(equiv_axioms)} OWL defined classes."
+        )
+    return errors
+
+
+def run_owlrl_consistency(ont_merged: Graph, examples: Graph) -> list[str]:
+    errors: list[str] = []
+    g_inf = merge_graphs(ont_merged, examples)
+    before = len(g_inf)
+    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g_inf)
+    after = len(g_inf)
+
+    nothings = list(g_inf.subjects(RDF.type, OWL.Nothing))
+    if nothings:
+        errors.append(f"OWL-RL consistency FAILED: owl:Nothing has instances {[str(x) for x in nothings[:5]]}")
+
+    disj_pairs: list[tuple[URIRef, URIRef]] = []
+    for disj in ont_merged.subjects(RDF.type, OWL.AllDisjointClasses):
+        head = next(ont_merged.objects(disj, OWL.members), None)
+        if head is not None:
+            members = [m for m in Collection(ont_merged, head) if isinstance(m, URIRef)]
+            for i in range(len(members)):
+                for j in range(i + 1, len(members)):
+                    disj_pairs.append((members[i], members[j]))
+
+    for ind in set(examples.subjects(RDF.type, None)):
+        if not isinstance(ind, URIRef):
+            continue
+        itypes = set(g_inf.objects(ind, RDF.type))
+        for a, b in disj_pairs:
+            if a in itypes and b in itypes:
+                errors.append(f"OWL-RL disjoint conflict on {ind}: {a} and {b}")
+
+    ex_ns = Namespace("https://w3id.org/channelsdb/examples/")
+    if (ex_ns.tunnel_1tqn_2a, CDBO.CDBO_1000021, ex_ns.rec_1tqn_2a_mole) not in g_inf:
+        errors.append("OWL-RL inference failed: owl:inverseOf (representedBy) not inferred on tunnel_1tqn_2a")
+    if (ex_ns.rec_linb_p1_aquaduct, CDBO.CDBO_1000027, ex_ns.rec_linb_p1_supercluster) not in g_inf:
+        errors.append("OWL-RL inference failed: owl:SymmetricProperty (correspondsToPathway) not inferred")
+
+    # Verify automatic OWL defined-class classification (Tunnel + opensToZone Core -> MembraneCoreTunnel)
+    g_cls = merge_graphs(ont_merged)
+    g_cls.add((ex_ns.test_auto_tun, RDF.type, CDBO.CDBO_0000011))
+    g_cls.add((ex_ns.test_auto_tun, CDBO.CDBO_1000011, ex_ns.test_core_zone))
+    g_cls.add((ex_ns.test_core_zone, RDF.type, CDBO.CDBO_0000303))
+    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g_cls)
+    if (ex_ns.test_auto_tun, RDF.type, CDBO.CDBO_0000021) not in g_cls:
+        errors.append("OWL-RL defined-class classification failed for MembraneCoreTunnel (CDBO_0000021)")
+
+    if not errors:
+        print(
+            f"[OK] OWL-RL consistency & inference checks passed "
+            f"({before} -> {after} triples, 0 owl:Nothing, inverseOf/symmetric/defined-class verified)."
+        )
     return errors
 
 
@@ -365,6 +497,7 @@ def main() -> int:
     all_errors.extend(check_cross_file_iris(ont_merged, ont_dir))
     all_errors.extend(run_shacl_positive(examples, shapes, ont_merged))
     all_errors.extend(run_shacl_negative(shapes, ont_merged))
+    all_errors.extend(run_owlrl_consistency(ont_merged, examples))
     all_errors.extend(
         run_sparql_competency_questions(
             ont_merged, examples, ont_dir / "queries" / "competency_questions.sparql"
