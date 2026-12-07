@@ -26,12 +26,12 @@
 
 <https://w3id.org/channelsdb/ontology>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/channelsdb/ontology/releases/0.1.0/cdbo.ttl> ;
-    owl:versionInfo "0.1.0-draft" ;
+    owl:versionIRI <https://w3id.org/channelsdb/ontology/releases/0.2.0/cdbo.ttl> ;
+    owl:versionInfo "0.2.0-draft" ;
     dcterms:title "ChannelsDB Ontology (CDBO): Ontology of Biomacromolecular Void Spaces, Channels, Tunnels, and Pores"@en ;
     dcterms:title "Ontologie ChannelsDB (CDBO): Ontologie biomakromolekulárních prázdných prostorů, kanálů, tunelů a pórů"@cs ;
-    dcterms:description "An OWL 2 DL, BFO-aligned domain ontology formally describing biomacromolecular void spaces—specifically channels (general umbrella term), tunnels, pores, cavities, and pockets—together with their anatomical sub-regions, lining residue roles, membrane topology, oligomeric architecture, conformational gating states, molecular dynamics ensembles, solvent/ligand transport events, and computational provenance for ChannelsDB 2.0/3.0."@en ;
-    dcterms:description "Formální OWL 2 DL ontologie sladěná s BFO pro popis prázdných prostorů v biomakromolekulách — zejména kanálů (zastřešující pojem), tunelů, pórů, dutin a kapes — včetně jejich anatomických částí, rolí lemujících reziduí, membránové topologie, oligomerní architektury, konformačních stavů, molekulárních dynamik, transportu rozpouštědla a ligandů a výpočetní provenience pro ChannelsDB 2.0/3.0."@cs ;
+    dcterms:description "An OWL 2 DL, BFO-aligned domain ontology formally describing biomacromolecular void spaces—specifically channels (general umbrella term), tunnels, pores, cavities, and pockets—together with their anatomical sub-regions, lining residue roles, membrane topology, oligomeric architecture, conformational gating states, molecular dynamics ensembles, simulated and experimentally observed in-tunnel ligands (Ligands-in-Tunnels Atlas), and computational provenance for ChannelsDB 2.0/3.0."@en ;
+    dcterms:description "Formální OWL 2 DL ontologie sladěná s BFO pro popis prázdných prostorů v biomakromolekulách — zejména kanálů (zastřešující pojem), tunelů, pórů, dutin a kapes — včetně jejich anatomických částí, rolí lemujících reziduí, membránové topologie, oligomerní architektury, konformačních stavů, molekulárních dynamik, simulovaného i experimentálně pozorovaného obsazení tunelů ligandy (Atlas ligandů v tunelech) a výpočetní provenience pro ChannelsDB 2.0/3.0."@cs ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator "ChannelsDB / MOLE Development Team" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -562,6 +562,59 @@ cdbo:CDBO_0000112 a owl:Class ;
     skos:definition "An internal spatial intersection where two or more channels branch or merge within a composite channel system."@en ;
     skos:definition "Vnitřní prostorové křížení, kde se v rámci složeného kanálového systému větví nebo spojují dva či více kanálů."@cs .
 
+# --- 2.1 Spatial Ligand Occupancy Zones along Normalized Channel Axis ---
+
+cdbo:CDBO_0000113 a owl:Class ;
+    oboInOwl:id "CDBO:0000113" ;
+    rdfs:subClassOf cdbo:CDBO_0000100 ;
+    rdfs:label "channel ligand occupancy zone"@en , "prostorová zóna obsazení ligandem v kanálu"@cs ;
+    skos:definition "A spatial sub-region along the normalized channel centerline axis (rel_pos in [0, 1], from internal origin at 0 to exterior mouth at 1) occupied by an experimentally observed in-tunnel ligand."@en ;
+    skos:definition "Prostorová podoblast podél normalizované středové osy kanálu (rel_pos v intervalu [0, 1] od vnitřního počátku 0 po vnější ústí 1) obsazená experimentálně pozorovaným ligandem."@cs .
+
+cdbo:CDBO_0000114 a owl:Class ;
+    oboInOwl:id "CDBO:0000114" ;
+    rdfs:subClassOf cdbo:CDBO_0000113 ;
+    rdfs:label "active-site origin occupancy zone"@en , "zóna aktivního místa / počátku tunelu"@cs ;
+    skos:altLabel "active_site_origin"@en ;
+    skos:definition "Channel ligand occupancy zone localized near the internal origin or active site (rel_pos_mean < 0.25 and rel_pos_max < 0.35 in the Ligands-in-Tunnels Atlas)."@en ;
+    skos:definition "Prostorová zóna kanálu lokalizovaná přímo v oblasti vnitřního počátku či aktivního místa (rel_pos_mean < 0,25 a rel_pos_max < 0,35 v Atlasu ligandů v tunelech)."@cs .
+
+cdbo:CDBO_0000115 a owl:Class ;
+    oboInOwl:id "CDBO:0000115" ;
+    rdfs:subClassOf cdbo:CDBO_0000113 ;
+    rdfs:label "origin-to-tunnel spanning occupancy zone"@en , "zóna překlenující počátek a tělo tunelu"@cs ;
+    skos:altLabel "spanning"@en ;
+    skos:definition "Channel ligand occupancy zone anchored at or near the active-site origin while extending deeply into the tunnel corridor (rel_pos_min < 0.15 and rel_pos_max >= 0.35)."@en ;
+    skos:definition "Prostorová zóna obsazení ukotvená u aktivního místa a zasahující hluboko do těla tunelu (rel_pos_min < 0,15 a rel_pos_max >= 0,35)."@cs .
+
+cdbo:CDBO_0000116 a owl:Class ;
+    oboInOwl:id "CDBO:0000116" ;
+    rdfs:subClassOf cdbo:CDBO_0000113 ;
+    rdfs:label "bottleneck occupancy zone"@en , "zóna zúžení (bottlenecku)"@cs ;
+    skos:altLabel "bottleneck"@en ;
+    skos:definition "Channel ligand occupancy zone located away from the active-site origin that directly spans the channel bottleneck constriction within +/- 1.5 A (spans_bottleneck = 1, rel_pos_min >= 0.15, rel_pos_mean <= 0.85)."@en ;
+    skos:definition "Prostorová zóna obsazení mimo aktivní místo, která přímo překrývá nejužší zúžení kanálu (bottleneck v toleranci +/- 1,5 A; spans_bottleneck = 1, rel_pos_min >= 0,15, rel_pos_mean <= 0,85)."@cs .
+
+cdbo:CDBO_0000117 a owl:Class ;
+    oboInOwl:id "CDBO:0000117" ;
+    rdfs:subClassOf cdbo:CDBO_0000113 ;
+    rdfs:label "mid-tunnel shaft occupancy zone"@en , "zóna středního úseku tunelu"@cs ;
+    skos:altLabel "mid_tunnel"@en ;
+    skos:definition "Channel ligand occupancy zone situated inside the interior tunnel shaft off both the active-site origin and exterior mouth without directly spanning the bottleneck constriction."@en ;
+    skos:definition "Prostorová zóna obsazení uvnitř střední části těla tunelu mimo aktivní místo i ústí, aniž by přímo překrývala bottleneck."@cs .
+
+cdbo:CDBO_0000118 a owl:Class ;
+    oboInOwl:id "CDBO:0000118" ;
+    rdfs:subClassOf cdbo:CDBO_0000113 ;
+    rdfs:label "tunnel mouth occupancy zone"@en , "zóna ústí tunelu"@cs ;
+    skos:altLabel "tunnel_mouth"@en ;
+    skos:definition "Channel ligand occupancy zone positioned at the outer entrance or vestibule near the protein surface (rel_pos_mean > 0.75 or (rel_pos_min >= 0.50 and rel_pos_max > 0.85))."@en ;
+    skos:definition "Prostorová zóna obsazení na vnějším vstupu či výstupu u povrchu proteinu (rel_pos_mean > 0,75 nebo (rel_pos_min >= 0,50 a rel_pos_max > 0,85))."@cs .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000114 cdbo:CDBO_0000115 cdbo:CDBO_0000116 cdbo:CDBO_0000117 cdbo:CDBO_0000118 )
+] .
+
 # ============================================================================
 # MODULE 3: Material Structures, Lining Walls, Residue Roles & Stoichiometry
 #           (CDBO_0000200 - CDBO_0000229)
@@ -649,6 +702,13 @@ cdbo:CDBO_0000217 a owl:Class ;
     rdfs:label "transport barrier residue role"@en , "role bariérového rezidua transportu"@cs ;
     skos:definition "Role of a residue making steric or energetic contact with a migrating ligand at the transport energy maximum (E_max) during CaverDock or MD ligand transit."@en ;
     skos:definition "Role rezidua interagujícího nebo stericky kolidujícího s procházejícím ligandem v energetickém maximu (E_max) při výpočtu transportu (CaverDock / MD)."@cs .
+
+cdbo:CDBO_0000218 a owl:Class ;
+    oboInOwl:id "CDBO:0000218" ;
+    rdfs:subClassOf cdbo:CDBO_0000210 ;
+    rdfs:label "in-tunnel ligand contact residue role"@en , "role rezidua v kontaktu s ligandem v tunelu"@cs ;
+    skos:definition "Role of a polymer amino-acid or nucleotide residue located within heavy-atom contact distance (4.0 A) of an experimentally observed in-tunnel crystallographic ligand."@en ;
+    skos:definition "Role polymerního rezidua nacházejícího se v kontaktní vzdálenosti těžkých atomů (<= 4,0 A) od experimentálně pozorovaného krystalografického ligandu v tunelu."@cs .
 
 # --- 3.2 Oligomeric / Subunit Architecture (from tunnel_nomenclature) ---
 
@@ -936,6 +996,20 @@ cdbo:CDBO_0000504 a owl:Class ;
     skos:definition "Measurement datum quantifying ligand migration energetics along a channel (E_bound, E_max, E_surface, activation barriers E_a,bind / E_a,unbind, or PMF free-energy barrier in kcal/mol)."@en ;
     skos:definition "Naměřená metrika kvantifikující energetiku průchodu ligandu kanálem (E_bound, E_max, E_surface, aktivační bariéry E_a,bind / E_a,unbind nebo volně-energetická bariéra PMF v kcal/mol)."@cs .
 
+cdbo:CDBO_0000505 a owl:Class ;
+    oboInOwl:id "CDBO:0000505" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "in-tunnel ligand steric and occupancy measurement"@en , "metrika sterického zapadnutí a obsazení ligandu v tunelu"@cs ;
+    skos:definition "Measurement datum quantifying the 3D shape, cross-section radius, bottleneck/local steric fit ratio, strict/free/padded in-tunnel atom fraction, axial projection, and crystallographic occupancy/B-factor of a bound in-tunnel ligand."@en ;
+    skos:definition "Naměřená metrika kvantifikující 3D tvar, poloměr průřezu, poměr sterického zapadnutí vůči bottlenecku a lokálnímu poloměru, podíl atomů uvnitř tunelu, axiální projekci a krystalografickou obsazenost či B-faktor ligandu v tunelu."@cs .
+
+cdbo:CDBO_0000506 a owl:Class ;
+    oboInOwl:id "CDBO:0000506" ;
+    rdfs:subClassOf cdbo:CDBO_0000500 ;
+    rdfs:label "ligand physicochemical descriptor measurement"@en , "fyzikálně-chemický deskriptor ligandu"@cs ;
+    skos:definition "Measurement datum quantifying small-molecule chemical descriptors computed from SMILES/structure (molecular weight, heavy-atom count, cLogP, TPSA, HBD/HBA counts, rotatable bonds, rings, Fsp3, formal charge, QED) alongside DrugBank/ChEMBL drug annotations."@en ;
+    skos:definition "Naměřená metrika kvantifikující fyzikálně-chemické deskriptory malé molekuly (molekulová hmotnost, počet těžkých atomů, cLogP, TPSA, HBD/HBA, rotovatelné vazby, kruhy, Fsp3, formální náboj, QED) včetně anotací DrugBank a ChEMBL."@cs .
+
 # ============================================================================
 # MODULE 7: Transport Processes, Gating & Cargo Roles (CDBO_0000600 - CDBO_0000630)
 # ============================================================================
@@ -998,6 +1072,73 @@ cdbo:CDBO_0000610 a owl:Class ;
     rdfs:label "transported cargo role"@en , "role transportované látky"@cs ;
     skos:definition "A biological or analytical role borne by a chemical entity traversing a channel (substrate, product, inhibitor, drug, cofactor, solvent, ion, gas, lipid, polypeptide, or molecular probe)."@en ;
     skos:definition "Biologická nebo analytická role chemické entity procházející kanálem (substrát, produkt, inhibitor, léčivo, kofaktor, rozpouštědlo, iont, plyn, lipid, polypeptid nebo sonda)."@cs .
+
+cdbo:CDBO_0000611 a owl:Class ;
+    oboInOwl:id "CDBO:0000611" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "drug-like organic ligand role"@en , "role léčivu podobného organického ligandu"@cs ;
+    skos:altLabel "drug_like"@en ;
+    skos:definition "Cargo role of a synthetic or bioactive small organic molecule (>= 6 heavy carbon-bearing atoms, typically 100-1000 Da or annotated in DrugBank/ChEMBL) capable of entering or modulating biomacromolecular tunnels."@en ;
+    skos:definition "Role syntetické nebo bioaktivní malé organické molekuly (>= 6 těžkých atomů s uhlíkem, typicky 100-1000 Da nebo s anotací DrugBank/ChEMBL) vstupující do proteinového tunelu či jej modulující."@cs .
+
+cdbo:CDBO_0000612 a owl:Class ;
+    oboInOwl:id "CDBO:0000612" ;
+    rdfs:subClassOf cdbo:CDBO_0000611 ;
+    rdfs:label "approved drug cargo role"@en , "role schváleného léčiva"@cs ;
+    skos:definition "Drug-like ligand role borne specifically by a clinically approved pharmaceutical compound (DrugBank approved group or ChEMBL maximum clinical phase 4) observed inside a protein channel."@en ;
+    skos:definition "Role léčivu podobného ligandu připadající klinicky schválenému léčivu (status approved v DrugBank nebo maximální fáze 4 v ChEMBL) pozorovanému v proteinovém kanálu."@cs .
+
+cdbo:CDBO_0000613 a owl:Class ;
+    oboInOwl:id "CDBO:0000613" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "cognate or endogenous organic ligand role"@en , "role kognátního či endogenního organického ligandu"@cs ;
+    skos:altLabel "cognate_or_organic"@en ;
+    skos:definition "Cargo role of a non-artifact, biologically relevant endogenous organic substrate, product, intermediate, or metabolite associated with a protein tunnel."@en ;
+    skos:definition "Role biologicky relevantního endogenního organického substrátu, produktu, meziproduktu nebo metabolitu pozorovaného v proteinovém tunelu."@cs .
+
+cdbo:CDBO_0000614 a owl:Class ;
+    oboInOwl:id "CDBO:0000614" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "enzymatic cofactor role"@en , "role enzymového kofaktoru"@cs ;
+    skos:altLabel "cofactor"@en ;
+    skos:definition "Role of a catalytic coenzyme or prosthetic group (e.g., heme, FAD, FMN, NAD(P), PLP, CoA, nucleotides, iron-sulfur clusters) located at or extending from a tunnel origin cavity."@en ;
+    skos:definition "Role katalytického koenzymu či prostetické skupiny (např. hem, FAD, FMN, NAD(P), PLP, CoA, nukleotidy, Fe-S klastry) vázané v počáteční dutině nebo těle tunelu."@cs .
+
+cdbo:CDBO_0000615 a owl:Class ;
+    oboInOwl:id "CDBO:0000615" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "metal ion cargo role"@en , "role kovového iontu"@cs ;
+    skos:altLabel "metal_ion"@en ;
+    skos:definition "Cargo role of a monoatomic metal or halide ion (e.g., K+, Na+, Ca2+, Mg2+, Zn2+, Fe2+/3+, Cl-) traversing a pore or coordinating inside a channel."@en ;
+    skos:definition "Role jednoatomového kationtu či aniontu (např. K+, Na+, Ca2+, Mg2+, Zn2+, Fe2+/3+, Cl-) procházejícího pórem nebo koordinovaného v kanálu."@cs .
+
+cdbo:CDBO_0000616 a owl:Class ;
+    oboInOwl:id "CDBO:0000616" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "gas or small molecular probe role"@en , "role plynu nebo malé molekulární sondy"@cs ;
+    skos:altLabel "gas_or_probe"@en ;
+    skos:definition "Cargo role of a dissolved gas molecule or noble-gas crystallographic probe (e.g., O2, CO, NO, CO2, H2O2, Xe, Kr, Ar) mapping gas access tunnels."@en ;
+    skos:definition "Role rozpuštěné molekuly plynu nebo vzácného plynu použitého jako krystalografická sonda (např. O2, CO, NO, CO2, H2O2, Xe, Kr, Ar) mapující přístupové tunely."@cs .
+
+cdbo:CDBO_0000617 a owl:Class ;
+    oboInOwl:id "CDBO:0000617" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "covalent glycan ligand role"@en , "role kovalentního glykanu"@cs ;
+    skos:altLabel "glycan_covalent"@en ;
+    skos:definition "Role of a covalently attached post-translational oligosaccharide or monosaccharide residue (e.g., NAG, MAN, BMA, FUC) projecting into or flanking a channel entrance."@en ;
+    skos:definition "Role kovalentně připojeného posttranslačního glykanu či monosacharidu (např. NAG, MAN, BMA, FUC) zasahujícího do ústí nebo prostoru kanálu."@cs .
+
+cdbo:CDBO_0000618 a owl:Class ;
+    oboInOwl:id "CDBO:0000618" ;
+    rdfs:subClassOf cdbo:CDBO_0000610 ;
+    rdfs:label "crystallization artifact or buffer role"@en , "role krystalizačního artefaktu či pufru"@cs ;
+    skos:altLabel "crystallization_artifact"@en ;
+    skos:definition "Analytical classification role for non-physiological precipitants, cryoprotectants, detergents, buffers, and solvent additives (e.g., GOL, EDO, PEG, DMS, SO4, PO4) observed inside channels."@en ;
+    skos:definition "Analytická klasifikační role nefyziologických složek krystalizačních roztoků, kryoprotektantů, detergentů a pufrů (např. GOL, EDO, PEG, DMS, SO4, PO4) pozorovaných v kanálech."@cs .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000611 cdbo:CDBO_0000613 cdbo:CDBO_0000614 cdbo:CDBO_0000615 cdbo:CDBO_0000616 cdbo:CDBO_0000617 cdbo:CDBO_0000618 )
+] .
 
 # ============================================================================
 # MODULE 8: Information Entities, Canonical Identity, Modalities, Methods &
@@ -1138,6 +1279,13 @@ cdbo:CDBO_0000728 a owl:Class ;
     skos:definition "Deep-learning prediction of channel-lining residue probabilities from protein sequence and structural tokens (e.g., ESM-C, SaProt 3Di)."@en ;
     skos:definition "Predikce pravděpodobnosti výskytu reziduí ve stěnách kanálů pomocí hlubokého učení a proteinových jazykových modelů ze sekvence a strukturních tokenů (např. ESM-C, SaProt 3Di)."@cs .
 
+cdbo:CDBO_0000729 a owl:Class ;
+    oboInOwl:id "CDBO:0000729" ;
+    rdfs:subClassOf cdbo:CDBO_0000720 ;
+    rdfs:label "3D geometric ligand-in-tunnel overlap detection method"@en , "3D geometrická metoda detekce překryvu ligandu v tunelu"@cs ;
+    skos:definition "Geometric pipeline verifying coordinate-frame alignment (BA1 vs. AU) and testing 3D overlap between non-water HETATM ligand atoms/centroids and ChannelsDB Voronoi sphere profiles (strict, free-radius, and +1.0 A padded envelopes) with PCA/VdW steric-fit and lining-property analysis."@en ;
+    skos:definition "Geometrický výpočet ověřující souřadnicový rámec (BA1 vs. AU) a vyhodnocující 3D překryv těžkých atomů a těžiště HETATM ligandů s profily koulí ChannelsDB (přísná, volná a +1,0 A obálka) včetně PCA/VdW tvarové a fyzikálně-chemické analýzy."@cs .
+
 # --- 8.3 Origin Determination Strategies ---
 
 cdbo:CDBO_0000730 a owl:Class ;
@@ -1242,12 +1390,65 @@ cdbo:CDBO_0000751 a owl:Class ;
     skos:definition "An information artifact quantifying the number of molecular transitions and transit times from an entry pathway/mouth cluster to an exit pathway/mouth cluster (e.g., AQUA-DUCT transition matrix)."@en ;
     skos:definition "Informační záznam kvantifikující počet molekulárních přechodů a doby průchodu mezi vstupním a výstupním klastrem ústí (např. přechodová matice AQUA-DUCTu)."@cs .
 
+cdbo:CDBO_0000752 a owl:Class ;
+    oboInOwl:id "CDBO:0000752" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "observed in-tunnel ligand occupancy record"@en , "záznam experimentálně pozorovaného ligandu v tunelu"@cs ;
+    skos:definition "An information artifact recording a geometrically verified 3D co-localization between an experimentally resolved crystallographic ligand instance and a ChannelsDB tunnel or pore pathway (Ligands-in-Tunnels Atlas match record)."@en ;
+    skos:definition "Informační záznam dokumentující geometricky ověřené 3D překrytí mezi experimentálně vyřešenou krystalografickou instancí ligandu a kanálem či tunelem v ChannelsDB (záznam Atlasu ligandů v tunelech)."@cs .
+
+cdbo:CDBO_0000753 a owl:Class ;
+    oboInOwl:id "CDBO:0000753" ;
+    rdfs:subClassOf cdbo:CDBO_0000752 ;
+    rdfs:label "primary in-tunnel ligand occupancy record"@en , "primární záznam ligandu v tunelu"@cs ;
+    skos:definition "The single highest-priority observed in-tunnel ligand occupancy record selected per unique crystallographic ligand instance by channel kind (tunnel > pore), curation source priority, padded/strict overlap fraction, MOLE tool preference, and proximity to centerline."@en ;
+    skos:definition "Primární záznam obsazení tunelu vybraný jako nejvhodnější přiřazení pro unikátní instanci ligandu podle typu cesty (tunel > pór), priority zdroje, podílu překrytých atomů, nástroje MOLE a vzdálenosti od osy."@cs .
+
+cdbo:CDBO_0000754 a owl:Class ;
+    oboInOwl:id "CDBO:0000754" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "structural coordinate frame alignment status"@en , "stav souřadnicového rámce struktury"@cs ;
+    skos:definition "Quality-control classification stating whether ChannelsDB pathway centerline coordinates align with Biological Assembly 1 (BA1), the Asymmetric Unit (AU), or exhibit a coordinate mismatch."@en ;
+    skos:definition "Klasifikace kontroly kvality udávající, zda souřadnice středové osy kanálu z ChannelsDB odpovídají biologické sestavě 1 (BA1), asymetrické jednotce (AU), nebo vykazují nesoulad souřadnicového rámce."@cs .
+
+cdbo:CDBO_0000755 a owl:Class ;
+    oboInOwl:id "CDBO:0000755" ;
+    rdfs:subClassOf cdbo:CDBO_0000754 ;
+    rdfs:label "biological assembly 1 (BA1) coordinate frame"@en , "souřadnicový rámec biologické sestavy 1 (BA1)"@cs ;
+    skos:definition "Coordinate frame status confirming that ChannelsDB pathway profiles align with PDB Biological Assembly 1 polymer atoms within radius tolerance."@en ;
+    skos:definition "Stav souřadnicového rámce potvrzující soulad profilů ChannelsDB s atomy biologické sestavy 1 (BA1) v rámci povolené tolerance poloměru."@cs .
+
+cdbo:CDBO_0000756 a owl:Class ;
+    oboInOwl:id "CDBO:0000756" ;
+    rdfs:subClassOf cdbo:CDBO_0000754 ;
+    rdfs:label "asymmetric unit (AU) coordinate frame"@en , "souřadnicový rámec asymetrické jednotky (AU)"@cs ;
+    skos:definition "Coordinate frame status indicating that ChannelsDB pathway profiles align with the deposited PDB Asymmetric Unit rather than Biological Assembly 1."@en ;
+    skos:definition "Stav souřadnicového rámce označující, že profily ChannelsDB odpovídají asymetrické jednotce PDB (AU) namísto biologické sestavy 1."@cs .
+
+cdbo:CDBO_0000757 a owl:Class ;
+    oboInOwl:id "CDBO:0000757" ;
+    rdfs:subClassOf cdbo:CDBO_0000754 ;
+    rdfs:label "coordinate frame mismatch status"@en , "neshoda souřadnicového rámce"@cs ;
+    skos:definition "Coordinate frame quality flag indicating that ChannelsDB pathway points fail to align with either Biological Assembly 1 or the Asymmetric Unit within radius tolerance, preventing reliable ligand overlap assignment."@en ;
+    skos:definition "Příznak nesouladu udávající, že body kanálů ChannelsDB neodpovídají ani biologické sestavě 1 ani asymetrické jednotce, takže překryv s ligandy nelze spolehlivě přiřadit."@cs .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( cdbo:CDBO_0000755 cdbo:CDBO_0000756 cdbo:CDBO_0000757 )
+] .
+
 cdbo:CDBO_0000760 a owl:Class ;
     oboInOwl:id "CDBO:0000760" ;
     rdfs:subClassOf obo:CHEBI_24431 ;
     rdfs:label "transported ligand or probe chemical entity"@en , "transportovaný ligand či sonda"@cs ;
     skos:definition "A chemical entity (substrate, product, drug, inhibitor, cofactor, water, ion, gas, lipid, or probe) identified by canonical InChIKey/SMILES and evaluated for channel transport."@en ;
     skos:definition "Chemická entita (substrát, produkt, léčivo, inhibitor, kofaktor, voda, iont, plyn, lipid nebo sonda) identifikovaná kanonickým InChIKey/SMILES a hodnocená z hlediska transportu kanálem."@cs .
+
+cdbo:CDBO_0000768 a owl:Class ;
+    oboInOwl:id "CDBO:0000768" ;
+    rdfs:subClassOf cdbo:CDBO_0000760 ;
+    rdfs:label "crystallographic ligand instance"@en , "krystalografická instance ligandu ve struktuře"@cs ;
+    skos:definition "A specific bound HETATM molecular occurrence within a macromolecular structure (identified by PDB ID, chain, sequence number, insertion code, and CCD ID) carrying resolved 3D PCA/VdW geometry, occupancy, B-factor, and covalent/symmetry-copy status."@en ;
+    skos:definition "Konkrétní vázaný výskyt HETATM molekuly v makromolekulární struktuře (určený PDB ID, řetězcem, pořadovým číslem a CCD kódem) nesoucí 3D PCA/VdW rozměry, obsazenost, B-faktor a příznaky kovalentní vazby či kopie symetrie."@cs .
 
 cdbo:CDBO_0000761 a owl:Class ; oboInOwl:id "CDBO:0000761" ; rdfs:subClassOf cdbo:CDBO_0000200 ;
     rdfs:label "experimental macromolecular structure"@en , "experimentální makromolekulární struktura (PDB)"@cs ;
@@ -1285,8 +1486,15 @@ cdbo:CDBO_0000770 a owl:Class ;
     skos:definition "An RO-Crate / Parquet container packaging structure metadata, computed pathways, profiles, UniProt-normalized residues, MD time-series, AQUA-DUCT densities, and ligand transport events for ChannelsDB 3.0 ingestion."@en ;
     skos:definition "Otevřený kontejnerový balíček (RO-Crate / Parquet) sdružující metadata struktury, spočtené cesty, profily, UniProt-normalizovaná rezidua, MD časové řady, AQUA-DUCT hustoty a transportní události ligandů pro ingest do ChannelsDB 3.0."@cs .
 
+cdbo:CDBO_0000771 a owl:Class ;
+    oboInOwl:id "CDBO:0000771" ;
+    rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:label "Ligands-in-Tunnels Atlas dataset"@en , "datová sada Atlasu ligandů v tunelech"@cs ;
+    skos:definition "Curated SQLite/Parquet dataset cataloging experimentally observed PDB ligands geometrically mapped onto ChannelsDB tunnels and pores, enriched with RDKit descriptors, DrugBank/ChEMBL pharmacology, steric-fit ratios, and local lining environments."@en ;
+    skos:definition "Kurátorovaná datová sada (SQLite/Parquet) katalogizující experimentálně pozorované PDB ligandy geometricky mapované na tunely a póry v ChannelsDB, obohacená o RDKit deskriptory, anotace DrugBank/ChEMBL, poměry sterického zapadnutí a lokální vlastnosti stěn."@cs .
+
 # ============================================================================
-# OBJECT PROPERTIES (CDBO_1000001 - CDBO_1000040)
+# OBJECT PROPERTIES (CDBO_1000001 - CDBO_1000043)
 # ============================================================================
 
 cdbo:CDBO_1000001 a owl:ObjectProperty ;
@@ -1509,8 +1717,73 @@ cdbo:CDBO_1000035 a owl:ObjectProperty ;
     rdfs:range cdbo:CDBO_0000710 ;
     rdfs:label "to exit pathway"@en , "do výstupní cesty"@cs .
 
+cdbo:CDBO_1000036 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000036" ;
+    rdfs:domain cdbo:CDBO_0000010 ;
+    rdfs:range cdbo:CDBO_0000752 ;
+    rdfs:label "has observed ligand occupancy record"@en , "má záznam pozorovaného ligandu v kanálu"@cs ;
+    skos:definition "Links a biomacromolecular channel to an observed in-tunnel crystallographic ligand occupancy record in the Ligands-in-Tunnels Atlas."@en ;
+    skos:definition "Propojuje biomakromolekulární kanál se záznamem experimentálně pozorovaného obsazení ligandem v Atlasu ligandů v tunelech."@cs .
+
+cdbo:CDBO_1000037 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000037" ;
+    rdfs:domain cdbo:CDBO_0000752 ;
+    rdfs:range cdbo:CDBO_0000768 ;
+    rdfs:label "observes ligand instance"@en , "pozoruje instanci ligandu"@cs ;
+    skos:definition "Links an observed in-tunnel occupancy record to the concrete 3D crystallographic HETATM ligand instance inside the macromolecular structure."@en ;
+    skos:definition "Propojuje záznam pozorovaného obsazení tunelu s konkrétní 3D krystalografickou instancí HETATM ligandu v makromolekulární struktuře."@cs .
+
+cdbo:CDBO_1000038 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000038" ;
+    rdfs:domain cdbo:CDBO_0000768 ;
+    rdfs:range cdbo:CDBO_0000760 ;
+    rdfs:label "instance of chemical component"@en , "je instancí chemické komponenty"@cs ;
+    skos:definition "Links a crystallographic HETATM ligand occurrence in a PDB coordinate model to its canonical PDB Chemical Component Dictionary (CCD) chemical entity."@en ;
+    skos:definition "Propojuje konkrétní krystalografický výskyt ligandu ve struktuře s jeho kanonickou chemickou komponentou z PDB CCD slovníku."@cs .
+
+cdbo:CDBO_1000039 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000039" ;
+    rdfs:subPropertyOf obo:RO_0000087 ;
+    rdfs:domain cdbo:CDBO_0000760 ;
+    rdfs:range cdbo:CDBO_0000610 ;
+    rdfs:label "has cargo role"@en , "má roli transportované látky"@cs ;
+    skos:definition "Links a chemical entity (ligand, cofactor, ion, gas, or additive) to its functional or analytical cargo classification role within channels."@en ;
+    skos:definition "Přiřazuje chemické entitě (ligandu, kofaktoru, iontu, plynu či artefaktu) její funkční nebo analytickou klasifikační roli v kanálech."@cs .
+
+cdbo:CDBO_1000040 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000040" ;
+    rdfs:domain cdbo:CDBO_0000752 ;
+    rdfs:range cdbo:CDBO_0000113 ;
+    rdfs:label "occupies channel zone"@en , "obsazuje prostorovou zónu kanálu"@cs ;
+    skos:definition "Links an observed in-tunnel ligand occupancy record to the normalized axial zone (origin, spanning, bottleneck, mid-tunnel, or mouth) where the ligand resides."@en ;
+    skos:definition "Přiřazuje záznamu pozorovaného ligandu v tunelu normalizovanou axiální zónu (počátek, překlenující zóna, bottleneck, střední úsek či ústí), ve které se ligand nachází."@cs .
+
+cdbo:CDBO_1000041 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000041" ;
+    rdfs:domain cdbo:CDBO_0000752 ;
+    rdfs:range cdbo:CDBO_0000710 ;
+    rdfs:label "references pathway record"@en , "odkazuje na záznam spočtené cesty"@cs ;
+    skos:definition "Links an observed in-tunnel ligand occupancy record to the specific computed ChannelsDB pathway record (e.g., ReviewedChannels_MOLE) against which geometric overlap was computed."@en ;
+    skos:definition "Propojuje záznam pozorovaného ligandu v tunelu s konkrétním spočteným záznamem cesty ChannelsDB (např. ReviewedChannels_MOLE), vůči němuž byl určen 3D překryv."@cs .
+
+cdbo:CDBO_1000042 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000042" ;
+    rdfs:domain cdbo:CDBO_0000752 ;
+    rdfs:range cdbo:CDBO_0000202 ;
+    rdfs:label "has ligand contact residue"@en , "má kontakt s polymerním reziduem"@cs ;
+    skos:definition "Links an observed in-tunnel ligand occupancy record to a macromolecular polymer residue contact within 4.0 A of the bound ligand."@en ;
+    skos:definition "Propojuje záznam pozorovaného ligandu v tunelu s kontaktním polymerním reziduem vzdáleným do 4,0 A od vázaného ligandu."@cs .
+
+cdbo:CDBO_1000043 a owl:ObjectProperty ;
+    oboInOwl:id "CDBO:1000043" ;
+    rdfs:domain cdbo:CDBO_0000200 ;
+    rdfs:range cdbo:CDBO_0000754 ;
+    rdfs:label "has coordinate frame alignment"@en , "má stav souřadnicového rámce"@cs ;
+    skos:definition "Links a macromolecular structure to its verified coordinate-frame alignment status (BA1, AU, or MISMATCH) relative to ChannelsDB pathway profiles."@en ;
+    skos:definition "Přiřazuje makromolekulární struktuře ověřený stav souladu souřadnicového rámce (BA1, AU nebo neshoda) vůči profilům ChannelsDB."@cs .
+
 # ============================================================================
-# DATATYPE PROPERTIES (CDBO_2000001 - CDBO_2000089)
+# DATATYPE PROPERTIES (CDBO_2000001 - CDBO_2000137)
 # ============================================================================
 
 # --- Geometric Metrics (Angstrom = UO:0000019) ---
@@ -1661,3 +1934,193 @@ cdbo:CDBO_2000086 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000086" ; rdfs:ran
     rdfs:label "literature reference DOI"@en , "literární reference DOI"@cs .
 cdbo:CDBO_2000087 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000087" ; rdfs:range xsd:string ;
     rdfs:label "family nomenclature notation"@en , "zkratka v rodinové nomenklatuře"@cs .
+
+# --- Ligands-in-Tunnels Atlas: Chemical Component Descriptors & Pharmacology ---
+cdbo:CDBO_2000090 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000090" ; rdfs:range xsd:string ;
+    rdfs:label "molecular formula"@en , "sumární chemický vzorec"@cs ;
+    skos:definition "Empirical molecular formula of a PDB Chemical Component Dictionary (CCD) ligand."@en ;
+    skos:definition "Sumární chemický vzorec ligandu ze slovníku PDB CCD."@cs .
+cdbo:CDBO_2000091 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000091" ; rdfs:range xsd:float ;
+    rdfs:label "molecular weight (Da)"@en , "molekulová hmotnost (Da)"@cs ;
+    skos:definition "Average molecular weight of a ligand in Daltons (g/mol)."@en ;
+    skos:definition "Průměrná molekulová hmotnost ligandu v daltonech (g/mol)."@cs .
+cdbo:CDBO_2000092 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000092" ; rdfs:range xsd:integer ;
+    rdfs:label "heavy atom count"@en , "počet těžkých atomů"@cs ;
+    skos:definition "Number of non-hydrogen atoms in the ligand chemical graph."@en ;
+    skos:definition "Počet nevodíkových (těžkých) atomů v molekule ligandu."@cs .
+cdbo:CDBO_2000093 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000093" ; rdfs:range xsd:float ;
+    rdfs:label "calculated LogP (cLogP)"@en , "vypočtené LogP (cLogP)"@cs ;
+    skos:definition "Wildman-Crippen octanol-water partition coefficient computed by RDKit."@en ;
+    skos:definition "Wildman-Crippenův rozdělovací koeficient oktanol/voda vypočtený nástrojem RDKit."@cs .
+cdbo:CDBO_2000094 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000094" ; rdfs:range xsd:float ;
+    rdfs:label "topological polar surface area TPSA (Angstrom^2)"@en , "topologická polární plocha TPSA (A^2)"@cs ;
+    skos:definition "Topological polar surface area (TPSA) of a chemical entity in squared Angstroms."@en ;
+    skos:definition "Topologická polární plocha povrchu (TPSA) chemické entity v čtverečních angstromech."@cs .
+cdbo:CDBO_2000095 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000095" ; rdfs:range xsd:integer ;
+    rdfs:label "hydrogen bond donor count (HBD)"@en , "počet donorů vodíkových vazeb (HBD)"@cs ;
+    skos:definition "Number of hydrogen bond donors computed from the canonical ligand structure."@en ;
+    skos:definition "Počet donorů vodíkových vazeb vypočtený ze struktury ligandu."@cs .
+cdbo:CDBO_2000096 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000096" ; rdfs:range xsd:integer ;
+    rdfs:label "hydrogen bond acceptor count (HBA)"@en , "počet akceptorů vodíkových vazeb (HBA)"@cs ;
+    skos:definition "Number of hydrogen bond acceptors computed from the canonical ligand structure."@en ;
+    skos:definition "Počet akceptorů vodíkových vazeb vypočtený ze struktury ligandu."@cs .
+cdbo:CDBO_2000097 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000097" ; rdfs:range xsd:integer ;
+    rdfs:label "rotatable bond count"@en , "počet rotovatelných vazeb"@cs ;
+    skos:definition "Number of rotatable single bonds in the ligand structure."@en ;
+    skos:definition "Počet rotovatelných jednoduchých vazeb v molekule ligandu."@cs .
+cdbo:CDBO_2000098 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000098" ; rdfs:range xsd:integer ;
+    rdfs:label "ring count"@en , "počet kruhů"@cs ;
+    skos:definition "Total number of SSSR rings in the ligand molecule."@en ;
+    skos:definition "Celkový počet kruhů v molekule ligandu."@cs .
+cdbo:CDBO_2000099 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000099" ; rdfs:range xsd:integer ;
+    rdfs:label "aromatic ring count"@en , "počet aromatických kruhů"@cs ;
+    skos:definition "Number of aromatic rings in the ligand molecule."@en ;
+    skos:definition "Počet aromatických kruhů v molekule ligandu."@cs .
+cdbo:CDBO_2000100 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000100" ; rdfs:range xsd:float ;
+    rdfs:label "fraction of sp3 carbons (Fsp3)"@en , "podíl sp3 uhlíků (Fsp3)"@cs ;
+    skos:definition "Fraction of sp3-hybridized carbon atoms relative to total carbons, quantifying 3D saturation."@en ;
+    skos:definition "Podíl uhlíkových atomů v hybridizaci sp3 ze všech uhlíků jako míra 3D nasycenosti molekuly."@cs .
+cdbo:CDBO_2000101 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000101" ; rdfs:range xsd:float ;
+    rdfs:label "quantitative estimate of drug-likeness (QED)"@en , "kvantitativní odhad léčivosti (QED)"@cs ;
+    skos:definition "Bickerton QED drug-likeness score in [0, 1] for molecules with >= 3 heavy atoms."@en ;
+    skos:definition "Skóre léčivosti QED v intervalu [0, 1] pro molekuly s alespoň 3 těžkými atomy."@cs .
+cdbo:CDBO_2000102 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000102" ; rdfs:range xsd:string ;
+    rdfs:label "DrugBank identifier"@en , "identifikátor DrugBank"@cs ;
+    skos:definition "Cross-reference accession identifier in the DrugBank database (e.g., DB00199)."@en ;
+    skos:definition "Odkazový přístupový kód v databázi DrugBank (např. DB00199)."@cs .
+cdbo:CDBO_2000103 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000103" ; rdfs:range xsd:string ;
+    rdfs:label "ChEMBL molecule identifier"@en , "identifikátor molekuly v ChEMBL"@cs ;
+    skos:definition "Cross-reference molecule accession identifier in the EMBL-EBI ChEMBL database (e.g., CHEMBL532)."@en ;
+    skos:definition "Odkazový identifikátor molekuly v databázi EMBL-EBI ChEMBL (např. CHEMBL532)."@cs .
+cdbo:CDBO_2000104 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000104" ; rdfs:range xsd:float ;
+    rdfs:label "ChEMBL maximum clinical phase"@en , "maximální klinická fáze v ChEMBL"@cs ;
+    skos:definition "Highest clinical development phase reached in ChEMBL (up to 4.0 for approved drugs)."@en ;
+    skos:definition "Nejvyšší dosažená fáze klinického hodnocení podle ChEMBL (4,0 pro schválená léčiva)."@cs .
+cdbo:CDBO_2000105 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000105" ; rdfs:range xsd:boolean ;
+    rdfs:label "is approved drug"@en , "je schválené léčivo"@cs ;
+    skos:definition "Boolean flag indicating approved therapeutic drug status in DrugBank or ChEMBL (max_phase >= 4)."@en ;
+    skos:definition "Logický příznak udávající, zda jde o schválené léčivo podle DrugBank nebo ChEMBL (max_phase >= 4)."@cs .
+cdbo:CDBO_2000106 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000106" ; rdfs:range xsd:boolean ;
+    rdfs:label "is biologically relevant ligand"@en , "je biologicky relevantní ligand"@cs ;
+    skos:definition "Boolean flag distinguishing clean biological organic ligands (drug_like or cognate_or_organic) from cofactors, ions, gases, covalent glycans, and crystallization artifacts."@en ;
+    skos:definition "Logický příznak odlišující čisté biologicky relevantní organické ligandy (drug_like či cognate_or_organic) od kofaktorů, iontů, plynů, kovalentních glykanů a krystalizačních artefaktů."@cs .
+cdbo:CDBO_2000107 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000107" ; rdfs:range xsd:string ;
+    rdfs:label "ligand Atlas class label"@en , "třída ligandu v Atlasu"@cs ;
+    skos:definition "Categorical Atlas ligand classification string (drug_like, cognate_or_organic, cofactor, metal_ion, gas_or_probe, glycan_covalent, or crystallization_artifact)."@en ;
+    skos:definition "Kategorický název třídy ligandu v Atlasu ligandů v tunelech (drug_like, cognate_or_organic, cofactor, metal_ion, gas_or_probe, glycan_covalent nebo crystallization_artifact)."@cs .
+
+# --- Ligands-in-Tunnels Atlas: Crystallographic Instance & 3D Shape ---
+cdbo:CDBO_2000110 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000110" ; rdfs:range xsd:string ;
+    rdfs:label "ligand instance UID"@en , "unikátní identifikátor instance ligandu"@cs ;
+    skos:definition "Deterministic composite identifier pdb|chain|seqid|ccd_id for a single crystallographic HETATM ligand instance."@en ;
+    skos:definition "Deterministický složený identifikátor pdb|řetězec|seqid|ccd_id pro konkrétní instanci krystalografického ligandu."@cs .
+cdbo:CDBO_2000111 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000111" ; rdfs:range xsd:boolean ;
+    rdfs:label "is covalently bound ligand"@en , "je kovalentně vázaný ligand"@cs ;
+    skos:definition "Boolean flag indicating a covalent link between the ligand and a polymer chain recorded in the mmCIF struct_conn table."@en ;
+    skos:definition "Logický příznak udávající přítomnost kovalentní vazby mezi ligandem a polymerem podle záznamu struct_conn v mmCIF."@cs .
+cdbo:CDBO_2000112 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000112" ; rdfs:range xsd:boolean ;
+    rdfs:label "is biological assembly symmetry copy"@en , "je kopie symetrie biologické sestavy"@cs ;
+    skos:definition "Boolean flag indicating that the ligand instance originates from a symmetry-expanded Biological Assembly chain copy."@en ;
+    skos:definition "Logický příznak označující instanci ligandu pocházející ze symetrií generované kopie řetězce v biologické sestavě."@cs .
+cdbo:CDBO_2000113 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000113" ; rdfs:range xsd:float ;
+    rdfs:label "mean crystallographic occupancy"@en , "průměrná krystalografická obsazenost"@cs ;
+    skos:definition "Mean atomic occupancy across heavy atoms of the crystallographic ligand instance in [0, 1]."@en ;
+    skos:definition "Průměrná atomová obsazenost (occupancy) těžkých atomů krystalografické instance ligandu v intervalu [0, 1]."@cs .
+cdbo:CDBO_2000114 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000114" ; rdfs:range xsd:float ;
+    rdfs:label "mean isotropic B-factor (Angstrom^2)"@en , "průměrný izotropní B-faktor (A^2)"@cs ;
+    skos:definition "Mean isotropic atomic displacement parameter (B-factor) across heavy atoms of the bound ligand in A^2."@en ;
+    skos:definition "Průměrný izotropní teplotní faktor (B-faktor) těžkých atomů vázaného ligandu v A^2."@cs .
+cdbo:CDBO_2000115 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000115" ; rdfs:range xsd:float ;
+    rdfs:label "ligand radius of gyration (Angstrom)"@en , "poloměr gyrace ligandu (A)"@cs ;
+    skos:definition "Unweighted root-mean-square distance of ligand heavy atoms from the ligand geometric centroid in Angstroms."@en ;
+    skos:definition "Kvadratický průměr vzdáleností těžkých atomů ligandu od jeho geometrického těžiště v angstromech."@cs .
+cdbo:CDBO_2000116 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000116" ; rdfs:range xsd:float ;
+    rdfs:label "ligand maximum 3D diameter (Angstrom)"@en , "maximální 3D průměr ligandu (A)"@cs ;
+    skos:definition "Maximum pairwise heavy-atom distance plus 2 * 1.7 A VdW padding for the bound ligand conformer."@en ;
+    skos:definition "Maximální párová vzdálenost těžkých atomů vázané konformace ligandu zvětšená o 2 * 1,7 A van der Waalsova přídavku."@cs .
+cdbo:CDBO_2000117 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000117" ; rdfs:range xsd:float ;
+    rdfs:label "ligand Van der Waals major axis L1 (Angstrom)"@en , "hlavní VdW osa ligandu L1 (A)"@cs ;
+    skos:definition "Largest principal-axis extent of ligand heavy atoms padded by 2 * 1.7 A VdW radii along PCA eigenvector 1."@en ;
+    skos:definition "Největší rozměr ligandu podél první hlavní osy PCA včetně oboustranného van der Waalsova přídavku 2 * 1,7 A."@cs .
+cdbo:CDBO_2000118 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000118" ; rdfs:range xsd:float ;
+    rdfs:label "ligand Van der Waals intermediate axis L2 (Angstrom)"@en , "střední VdW osa ligandu L2 (A)"@cs ;
+    skos:definition "Intermediate principal-axis extent of ligand heavy atoms padded by 2 * 1.7 A VdW radii along PCA eigenvector 2."@en ;
+    skos:definition "Střední rozměr ligandu podél druhé hlavní osy PCA včetně van der Waalsova přídavku 2 * 1,7 A."@cs .
+cdbo:CDBO_2000119 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000119" ; rdfs:range xsd:float ;
+    rdfs:label "ligand Van der Waals minor axis L3 (Angstrom)"@en , "nejmenší VdW osa ligandu L3 (A)"@cs ;
+    skos:definition "Smallest principal-axis extent of ligand heavy atoms padded by 2 * 1.7 A VdW radii along PCA eigenvector 3."@en ;
+    skos:definition "Nejmenší rozměr ligandu podél třetí hlavní osy PCA včetně van der Waalsova přídavku 2 * 1,7 A."@cs .
+cdbo:CDBO_2000120 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000120" ; rdfs:range xsd:float ;
+    rdfs:label "ligand 3D cross-section radius (Angstrom)"@en , "efektivní poloměr 3D průřezu ligandu (A)"@cs ;
+    skos:definition "Geometric-mean effective cross-sectional radius 0.5 * sqrt(L2 * L3) orthogonal to the ligand major axis in Angstroms."@en ;
+    skos:definition "Efektivní poloměr příčného průřezu ligandu 0,5 * sqrt(L2 * L3) kolmý k hlavní ose molekuly v angstromech."@cs .
+cdbo:CDBO_2000121 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000121" ; rdfs:range xsd:float ;
+    rdfs:label "ligand minimum cross-section radius (Angstrom)"@en , "minimální poloměr průřezu ligandu (A)"@cs ;
+    skos:definition "Minimum half-width 0.5 * L3 along the flattest orthogonal profile of the bound ligand in Angstroms."@en ;
+    skos:definition "Minimální poloviční tloušťka 0,5 * L3 podél nejužšího profilu vázaného ligandu v angstromech."@cs .
+
+# --- Ligands-in-Tunnels Atlas: Overlap Fractions, Axial Position, Steric Fit & Frame Quality ---
+cdbo:CDBO_2000122 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000122" ; rdfs:range xsd:float ;
+    rdfs:label "strict in-tunnel atom fraction"@en , "přísný podíl atomů uvnitř tunelu"@cs ;
+    skos:definition "Fraction of ligand heavy atoms falling strictly within any channel profile sphere radius d <= R_i in [0, 1]."@en ;
+    skos:definition "Podíl těžkých atomů ligandu ležících přísně uvnitř poloměru některé profilové koule kanálu (d <= R_i) v intervalu [0, 1]."@cs .
+cdbo:CDBO_2000123 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000123" ; rdfs:range xsd:float ;
+    rdfs:label "free-radius in-tunnel atom fraction"@en , "podíl atomů uvnitř volného poloměru tunelu"@cs ;
+    skos:definition "Fraction of ligand heavy atoms falling within the backbone-only FreeRadius profile spheres of the channel in [0, 1]."@en ;
+    skos:definition "Podíl těžkých atomů ligandu ležících uvnitř volného poloměru (FreeRadius) bez postranních řetězců v intervalu [0, 1]."@cs .
+cdbo:CDBO_2000124 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000124" ; rdfs:range xsd:float ;
+    rdfs:label "padded in-tunnel atom fraction"@en , "rozšířený podíl atomů uvnitř tunelu (+1 A)"@cs ;
+    skos:definition "Fraction of ligand heavy atoms within channel profile spheres padded by +1.0 A radius tolerance in [0, 1]."@en ;
+    skos:definition "Podíl těžkých atomů ligandu uvnitř profilových koulí kanálu rozšířených o toleranci +1,0 A v intervalu [0, 1]."@cs .
+cdbo:CDBO_2000125 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000125" ; rdfs:range xsd:boolean ;
+    rdfs:label "centroid inside strict tunnel volume"@en , "těžiště ligandu uvnitř přísného objemu tunelu"@cs ;
+    skos:definition "Boolean flag indicating whether the ligand centroid lies strictly inside the nearest channel profile sphere radius."@en ;
+    skos:definition "Logický příznak udávající, zda těžiště ligandu leží přísně uvnitř poloměru nejbližší profilové koule kanálu."@cs .
+cdbo:CDBO_2000126 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000126" ; rdfs:range xsd:float ;
+    rdfs:label "centroid distance to centerline (Angstrom)"@en , "vzdálenost těžiště ligandu od osy kanálu (A)"@cs ;
+    skos:definition "Euclidean distance in Angstroms from the ligand geometric centroid to the nearest channel centerline sphere center."@en ;
+    skos:definition "Euklidovská vzdálenost v angstromech od geometrického těžiště ligandu k nejbližšímu bodu středové osy kanálu."@cs .
+cdbo:CDBO_2000127 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000127" ; rdfs:range xsd:float ;
+    rdfs:label "minimum normalized axial position"@en , "minimální normalizovaná axiální pozice"@cs ;
+    skos:definition "Minimum normalized distance rel_pos_min = dist_min / length along the channel axis in [0, 1] across matched ligand atoms."@en ;
+    skos:definition "Minimální normalizovaná poloha podél osy kanálu (rel_pos_min = dist_min / délka) v intervalu [0, 1] přes atomy ligandu."@cs .
+cdbo:CDBO_2000128 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000128" ; rdfs:range xsd:float ;
+    rdfs:label "mean normalized axial position"@en , "průměrná normalizovaná axiální pozice"@cs ;
+    skos:definition "Mean normalized distance rel_pos_mean = dist_mean / length along the channel axis in [0, 1] across matched ligand atoms."@en ;
+    skos:definition "Průměrná normalizovaná poloha podél osy kanálu (rel_pos_mean = dist_mean / délka) v intervalu [0, 1] přes atomy ligandu."@cs .
+cdbo:CDBO_2000129 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000129" ; rdfs:range xsd:float ;
+    rdfs:label "maximum normalized axial position"@en , "maximální normalizovaná axiální pozice"@cs ;
+    skos:definition "Maximum normalized distance rel_pos_max = dist_max / length along the channel axis in [0, 1] across matched ligand atoms."@en ;
+    skos:definition "Maximální normalizovaná poloha podél osy kanálu (rel_pos_max = dist_max / délka) v intervalu [0, 1] přes atomy ligandu."@cs .
+cdbo:CDBO_2000130 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000130" ; rdfs:range xsd:float ;
+    rdfs:label "local mean channel radius at ligand (Angstrom)"@en , "lokální průměrný poloměr kanálu u ligandu (A)"@cs ;
+    skos:definition "Mean inscribed channel sphere radius evaluated specifically over the axial segment occupied by the bound ligand."@en ;
+    skos:definition "Průměrný poloměr vepsaných koulí kanálu vyhodnocený lokálně v axiálním úseku obsazeném ligandem."@cs .
+cdbo:CDBO_2000131 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000131" ; rdfs:range xsd:boolean ;
+    rdfs:label "spans channel bottleneck"@en , "překrývá zúžení (bottleneck) kanálu"@cs ;
+    skos:definition "Boolean flag indicating that the channel bottleneck falls within the ligand axial interval [dist_min - 1.5 A, dist_max + 1.5 A]."@en ;
+    skos:definition "Logický příznak udávající, že nejužší zúžení kanálu (bottleneck) leží v axiálním rozsahu ligandu [dist_min - 1,5 A, dist_max + 1,5 A]."@cs .
+cdbo:CDBO_2000132 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000132" ; rdfs:range xsd:float ;
+    rdfs:label "distance to channel bottleneck (Angstrom)"@en , "axiální vzdálenost k zúžení kanálu (A)"@cs ;
+    skos:definition "Absolute distance in Angstroms along the tunnel axis between the ligand mean projection and the bottleneck position."@en ;
+    skos:definition "Absolutní vzdálenost v angstromech podél osy tunelu mezi průměrnou projekcí ligandu a polohou bottlenecku."@cs .
+cdbo:CDBO_2000133 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000133" ; rdfs:range xsd:float ;
+    rdfs:label "bottleneck steric fit ratio"@en , "sterický poměr vůči bottlenecku"@cs ;
+    skos:definition "Dimensionless steric ratio of ligand 3D cross-section radius to the static channel bottleneck radius (cross_section_radius / bottleneck_radius); values > 1 indicate induced-fit or conformational gating."@en ;
+    skos:definition "Bezrozměrný poměr 3D poloměru průřezu ligandu ku statickému poloměru bottlenecku kanálu; hodnoty > 1 ukazují na nutnost induced-fit či otevření brány."@cs .
+cdbo:CDBO_2000134 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000134" ; rdfs:range xsd:float ;
+    rdfs:label "local steric fit ratio"@en , "lokální sterický poměr u ligandu"@cs ;
+    skos:definition "Dimensionless steric ratio of ligand 3D cross-section radius to local_radius_mean at the occupied channel segment."@en ;
+    skos:definition "Bezrozměrný poměr 3D poloměru průřezu ligandu ku lokálnímu průměrnému poloměru kanálu v obsazeném úseku."@cs .
+cdbo:CDBO_2000135 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000135" ; rdfs:range xsd:boolean ;
+    rdfs:label "is primary tunnel assignment"@en , "je primární přiřazení k tunelu"@cs ;
+    skos:definition "Boolean flag indicating whether this occupancy record is the top-ranked primary channel assignment for its ligand instance."@en ;
+    skos:definition "Logický příznak označující, zda jde o nejlépe hodnocené primární přiřazení dané instance ligandu ke kanálu."@cs .
+cdbo:CDBO_2000136 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000136" ; rdfs:range xsd:integer ;
+    rdfs:label "contacting polymer residue count"@en , "počet kontaktních polymerních reziduí"@cs ;
+    skos:definition "Count of unique polymer residues having at least one heavy atom within 4.0 A of the bound in-tunnel ligand."@en ;
+    skos:definition "Počet unikátních polymerních reziduí majících alespoň jeden těžký atom do 4,0 A od vázaného ligandu v tunelu."@cs .
+cdbo:CDBO_2000137 a owl:DatatypeProperty ; oboInOwl:id "CDBO:2000137" ; rdfs:range xsd:float ;
+    rdfs:label "coordinate frame median distance (Angstrom)"@en , "mediánová vzdálenost souřadnicového rámce (A)"@cs ;
+    skos:definition "Median distance in Angstroms from interior channel centerline sample points to nearest polymer heavy atoms in the selected coordinate frame."@en ;
+    skos:definition "Medián vzdálenosti bodů středové osy kanálu od nejbližších těžkých atomů polymeru ve zvoleném souřadnicovém rámci v angstromech."@cs .

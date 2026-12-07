@@ -238,3 +238,83 @@ WHERE {
   )
 }
 ORDER BY ?schemeLabel ?notation ?instanceLabel
+
+
+# --- QUERY: CQ11 | Approved Drugs Observed Experimentally in Protein Tunnels (Ligands-in-Tunnels Atlas) ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?pdbId ?ccdId ?drugbankId ?chemblId ?zoneLabel ?fracStrict ?relPosMean ?xSecR ?stericBN ?mw ?clogp ?qed
+WHERE {
+  ?occ rdf:type cdbo:CDBO_0000753 ;
+       cdbo:CDBO_1000037 ?inst ;
+       cdbo:CDBO_1000040 ?zone ;
+       cdbo:CDBO_2000122 ?fracStrict ;
+       cdbo:CDBO_2000128 ?relPosMean ;
+       cdbo:CDBO_2000133 ?stericBN .
+  ?zone rdfs:label ?zoneLabel .
+  ?inst cdbo:CDBO_1000038 ?chem ;
+        cdbo:CDBO_2000120 ?xSecR .
+  ?chem cdbo:CDBO_2000076 ?ccdId ;
+        cdbo:CDBO_2000105 true ;
+        cdbo:CDBO_2000106 true ;
+        cdbo:CDBO_2000091 ?mw .
+  OPTIONAL { ?chem cdbo:CDBO_2000102 ?drugbankId . }
+  OPTIONAL { ?chem cdbo:CDBO_2000103 ?chemblId . }
+  OPTIONAL { ?chem cdbo:CDBO_2000093 ?clogp . }
+  OPTIONAL { ?chem cdbo:CDBO_2000101 ?qed . }
+  OPTIONAL {
+    ?occ cdbo:CDBO_1000041 ?rec .
+    ?rec cdbo:CDBO_1000023 ?struct .
+    ?struct cdbo:CDBO_2000062 ?pdbId .
+  }
+}
+ORDER BY DESC(?fracStrict) ?pdbId ?ccdId
+
+
+# --- QUERY: CQ12 | Spatial Occupancy Zones & Bottleneck Steric Fit Profile ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?occLabel ?zoneLabel ?spansBN ?relPosMean ?stericBN ?stericLocal ?localHyd ?localPol
+WHERE {
+  ?occ rdf:type ?occCls ;
+       rdfs:label ?occLabel ;
+       cdbo:CDBO_1000040 ?zone ;
+       cdbo:CDBO_2000131 ?spansBN ;
+       cdbo:CDBO_2000128 ?relPosMean ;
+       cdbo:CDBO_2000133 ?stericBN .
+  ?occCls rdfs:subClassOf* cdbo:CDBO_0000752 .
+  ?zone rdfs:label ?zoneLabel .
+  OPTIONAL { ?occ cdbo:CDBO_2000134 ?stericLocal . }
+  OPTIONAL { ?occ cdbo:CDBO_2000021 ?localHyd . }
+  OPTIONAL { ?occ cdbo:CDBO_2000022 ?localPol . }
+}
+ORDER BY ?relPosMean
+
+
+# --- QUERY: CQ13 | Biological Ligands vs. Cofactors & Crystallization Artifacts in Tunnels ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?occLabel ?ccdId ?roleLabel ?isBio ?isApproved ?zoneLabel
+WHERE {
+  ?occ rdf:type ?occCls ;
+       rdfs:label ?occLabel ;
+       cdbo:CDBO_1000037 ?inst ;
+       cdbo:CDBO_1000040 ?zone .
+  ?occCls rdfs:subClassOf* cdbo:CDBO_0000752 .
+  ?zone rdfs:label ?zoneLabel .
+  ?inst cdbo:CDBO_1000038 ?chem .
+  ?chem cdbo:CDBO_2000076 ?ccdId ;
+        cdbo:CDBO_2000106 ?isBio ;
+        cdbo:CDBO_2000105 ?isApproved ;
+        cdbo:CDBO_1000039 ?role .
+  ?role rdf:type ?roleCls .
+  ?roleCls rdfs:label ?roleLabel .
+  FILTER (lang(?roleLabel) = "en")
+}
+ORDER BY DESC(?isBio) ?ccdId ?occLabel

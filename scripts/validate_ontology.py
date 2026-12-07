@@ -387,6 +387,24 @@ bad:res a cdbo:CDBO_0000202 ;
     cdbo:CDBO_2000065 "PHE"^^xsd:string ;
     cdbo:CDBO_1000014 bad:role .
 """,
+        "invalid_in_tunnel_atom_fraction_above_one": prefix
+        + """
+bad:chem a cdbo:CDBO_0000760 ; cdbo:CDBO_2000076 "KLN"^^xsd:string .
+bad:inst a cdbo:CDBO_0000768 ; cdbo:CDBO_1000038 bad:chem .
+bad:zone a cdbo:CDBO_0000116 .
+bad:occ a cdbo:CDBO_0000752 ;
+    cdbo:CDBO_1000037 bad:inst ;
+    cdbo:CDBO_1000040 bad:zone ;
+    cdbo:CDBO_1000024 bad:meth ;
+    cdbo:CDBO_2000122 "1.4"^^xsd:float .
+""",
+        "invalid_ligand_occupancy_above_one": prefix
+        + """
+bad:chem a cdbo:CDBO_0000760 ; cdbo:CDBO_2000076 "ERY"^^xsd:string .
+bad:inst a cdbo:CDBO_0000768 ;
+    cdbo:CDBO_1000038 bad:chem ;
+    cdbo:CDBO_2000113 "1.25"^^xsd:float .
+""",
     }
 
     for name, ttl in cases.items():

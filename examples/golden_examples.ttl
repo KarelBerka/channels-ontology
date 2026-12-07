@@ -42,6 +42,29 @@ ex:method_caverdock_smooth a cdbo:CDBO_0000744 ;
     rdfs:label "CaverDockKB Smoothed Upper-Bound"@en ;
     cdbo:CDBO_2000077 "CaverDockKB 0.1.0"^^xsd:string .
 
+ex:method_caver3_static a cdbo:CDBO_0000722 ;
+    rdfs:label "CAVER 3.02 Static"@en ;
+    cdbo:CDBO_2000077 "CAVER 3.02"^^xsd:string .
+
+ex:method_lit_atlas a cdbo:CDBO_0000729 ;
+    rdfs:label "Ligands-in-Tunnels Atlas 3D Geometric Overlap"@en ;
+    cdbo:CDBO_2000077 "ligand_tunnel_db 1.0"^^xsd:string .
+
+ex:dataset_lit_atlas a cdbo:CDBO_0000771 ;
+    rdfs:label "Ligands-in-Tunnels Atlas (52,536 PDBs / 171,435 primary instances)"@en .
+
+ex:frame_ba1 a cdbo:CDBO_0000755 ; rdfs:label "Biological Assembly 1 (BA1) coordinate frame"@en .
+
+ex:lzone_origin     a cdbo:CDBO_0000114 ; rdfs:label "active_site_origin zone"@en .
+ex:lzone_spanning   a cdbo:CDBO_0000115 ; rdfs:label "spanning zone"@en .
+ex:lzone_bottleneck a cdbo:CDBO_0000116 ; rdfs:label "bottleneck zone"@en .
+ex:lzone_mid        a cdbo:CDBO_0000117 ; rdfs:label "mid_tunnel zone"@en .
+ex:lzone_mouth      a cdbo:CDBO_0000118 ; rdfs:label "tunnel_mouth zone"@en .
+
+ex:crole_drug_approved a cdbo:CDBO_0000612 ; rdfs:label "Approved drug cargo role"@en .
+ex:crole_cofactor      a cdbo:CDBO_0000614 ; rdfs:label "Enzymatic cofactor role"@en .
+ex:crole_artifact      a cdbo:CDBO_0000618 ; rdfs:label "Crystallization artifact or buffer role"@en .
+
 ex:orig_cofactor a cdbo:CDBO_0000732 ; rdfs:label "Cofactor origin (HEM)"@en .
 ex:orig_csa      a cdbo:CDBO_0000731 ; rdfs:label "M-CSA catalytic site origin"@en .
 ex:orig_tmdet    a cdbo:CDBO_0000735 ; rdfs:label "TMDET membrane axis origin"@en .
@@ -66,6 +89,7 @@ ex:role_bottleneck  a cdbo:CDBO_0000212 ; rdfs:label "Bottleneck residue role"@e
 ex:role_gating      a cdbo:CDBO_0000213 ; rdfs:label "Gating residue role"@en .
 ex:role_filter      a cdbo:CDBO_0000214 ; rdfs:label "Selectivity filter residue role"@en .
 ex:role_barrier     a cdbo:CDBO_0000217 ; rdfs:label "Transport barrier residue role"@en .
+ex:role_lig_contact a cdbo:CDBO_0000218 ; rdfs:label "In-tunnel ligand contact residue role"@en .
 
 ex:arch_1x          a cdbo:CDBO_0000221 ; rdfs:label "Intra-subunit (1x)"@en .
 ex:arch_4x_axial    a cdbo:CDBO_0000223 ; rdfs:label "Homo-oligomeric axial (4x)"@en .
@@ -547,3 +571,515 @@ ex:system_pgp_abc a cdbo:CDBO_0000040 ; # CompositeChannelSystem
     rdfs:label "ABCB1 coupled translocation pore and lateral membrane portal system"@en ;
     cdbo:CDBO_1000001 ex:struct_6qex ;
     obo:BFO_0000051 ex:pore_pgp_tmd , ex:tunnel_pgp_portal .
+
+# ============================================================================
+# SYSTEM 10: CYP3A4 + Ketoconazole Double Occupancy (2V0M) — Ligands in Tunnels
+# ============================================================================
+
+ex:struct_2v0m a cdbo:CDBO_0000761 ;
+    rdfs:label "Human Cytochrome P450 3A4 + Ketoconazole (PDB 2V0M)"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000062 "2v0m"^^xsd:string ;
+    cdbo:CDBO_2000083 "PF00067"^^xsd:string ;
+    cdbo:CDBO_1000043 ex:frame_ba1 ;
+    cdbo:CDBO_2000137 "4.815"^^xsd:float .
+
+ex:origin_2v0m_hem a cdbo:CDBO_0000101 ; rdfs:label "2V0M HEM distal Fe origin"@en .
+ex:origin_2v0m_m7  a cdbo:CDBO_0000102 ; rdfs:label "2V0M ReviewedChannels 7|36.34 mouth"@en .
+
+ex:chem_kln a cdbo:CDBO_0000760 ;
+    rdfs:label "Ketoconazole (CCD: KLN)"@en ;
+    cdbo:CDBO_2000076 "KLN"^^xsd:string ;
+    cdbo:CDBO_2000090 "C26 H28 Cl2 N4 O4"^^xsd:string ;
+    cdbo:CDBO_2000075 "CC(=O)N1CCN(CC1)c2ccc(cc2)OC[C@@H]3CO[C@@](O3)(Cn4ccnc4)c5ccc(cc5Cl)Cl"^^xsd:string ;
+    cdbo:CDBO_2000074 "XMAYWYJOQHXEEK-ZEQKJWHPSA-N"^^xsd:string ;
+    cdbo:CDBO_2000091 "531.44"^^xsd:float ;
+    cdbo:CDBO_2000092 36 ;
+    cdbo:CDBO_2000093 "4.2058"^^xsd:float ;
+    cdbo:CDBO_2000094 "69.06"^^xsd:float ;
+    cdbo:CDBO_2000095 0 ;
+    cdbo:CDBO_2000096 6 ;
+    cdbo:CDBO_2000097 7 ;
+    cdbo:CDBO_2000098 5 ;
+    cdbo:CDBO_2000099 3 ;
+    cdbo:CDBO_2000100 "0.3846"^^xsd:float ;
+    cdbo:CDBO_2000101 "0.4554"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB05667"^^xsd:string ;
+    cdbo:CDBO_2000103 "CHEMBL295698"^^xsd:string ;
+    cdbo:CDBO_2000104 "4.0"^^xsd:float ;
+    cdbo:CDBO_2000105 true ;
+    cdbo:CDBO_2000106 true ;
+    cdbo:CDBO_2000107 "drug_like"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_drug_approved .
+
+ex:chem_hem a cdbo:CDBO_0000760 ;
+    rdfs:label "Heme b / Protoporphyrin IX Fe (CCD: HEM)"@en ;
+    cdbo:CDBO_2000076 "HEM"^^xsd:string ;
+    cdbo:CDBO_2000090 "C34 H32 Fe N4 O4"^^xsd:string ;
+    cdbo:CDBO_2000074 "RNQMHXMGXVQRMV-RGGAHWMASA-L"^^xsd:string ;
+    cdbo:CDBO_2000091 "616.499"^^xsd:float ;
+    cdbo:CDBO_2000092 43 ;
+    cdbo:CDBO_2000093 "6.7597"^^xsd:float ;
+    cdbo:CDBO_2000094 "98.2"^^xsd:float ;
+    cdbo:CDBO_2000101 "0.2735"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB18267"^^xsd:string ;
+    cdbo:CDBO_2000105 false ;
+    cdbo:CDBO_2000106 false ;
+    cdbo:CDBO_2000107 "cofactor"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_cofactor .
+
+ex:tunnel_2v0m_main a cdbo:CDBO_0001103 ;
+    rdfs:label "CYP3A4 2V0M reviewed channel 7 (36.34 A)"@en ;
+    cdbo:CDBO_1000001 ex:struct_2v0m ;
+    cdbo:CDBO_1000004 ex:origin_2v0m_hem ;
+    cdbo:CDBO_1000005 ex:origin_2v0m_m7 ;
+    cdbo:CDBO_1000021 ex:rec_2v0m_ch7 ;
+    cdbo:CDBO_1000036 ex:occ_2v0m_kln1500 , ex:occ_2v0m_kln1501 ;
+    cdbo:CDBO_2000001 "36.476"^^xsd:float ;
+    cdbo:CDBO_2000002 "0.931"^^xsd:float .
+
+ex:rec_2v0m_ch7 a cdbo:CDBO_0000711 ;
+    rdfs:label "2V0M|ReviewedChannels_MOLE|7|36.34"@en ;
+    cdbo:CDBO_2000073 "2v0m|ReviewedChannels_MOLE|7|36.34"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_2v0m_main ;
+    cdbo:CDBO_1000023 ex:struct_2v0m ;
+    cdbo:CDBO_1000024 ex:method_mole2 .
+
+ex:res_2v0m_f108 a cdbo:CDBO_0000202 ;
+    rdfs:label "PHE 108 A (2V0M KLN contact)"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 108 ;
+    cdbo:CDBO_2000065 "PHE"^^xsd:string ;
+    cdbo:CDBO_1000014 ex:role_lig_contact .
+
+ex:liginst_2v0m_kln1500 a cdbo:CDBO_0000768 ;
+    rdfs:label "2V0M|A|1500|KLN (active-site-anchored Ketoconazole)"@en ;
+    cdbo:CDBO_1000038 ex:chem_kln ;
+    cdbo:CDBO_2000110 "2v0m|A|1500|KLN"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 1500 ;
+    cdbo:CDBO_2000111 false ;
+    cdbo:CDBO_2000112 false ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "34.347"^^xsd:float ;
+    cdbo:CDBO_2000115 "5.0755"^^xsd:float ;
+    cdbo:CDBO_2000116 "18.0024"^^xsd:float ;
+    cdbo:CDBO_2000117 "17.871"^^xsd:float ;
+    cdbo:CDBO_2000118 "13.135"^^xsd:float ;
+    cdbo:CDBO_2000119 "8.611"^^xsd:float ;
+    cdbo:CDBO_2000120 "5.3176"^^xsd:float ;
+    cdbo:CDBO_2000121 "4.3055"^^xsd:float .
+
+ex:occ_2v0m_kln1500 a cdbo:CDBO_0000753 ;
+    rdfs:label "2V0M KLN A:1500 spanning tunnel occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_2v0m_kln1500 ;
+    cdbo:CDBO_1000040 ex:lzone_spanning ;
+    cdbo:CDBO_1000041 ex:rec_2v0m_ch7 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.7778"^^xsd:float ;
+    cdbo:CDBO_2000123 "0.8333"^^xsd:float ;
+    cdbo:CDBO_2000124 "0.9722"^^xsd:float ;
+    cdbo:CDBO_2000125 true ;
+    cdbo:CDBO_2000126 "2.3872"^^xsd:float ;
+    cdbo:CDBO_2000127 "0.1009"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.2932"^^xsd:float ;
+    cdbo:CDBO_2000129 "0.5582"^^xsd:float ;
+    cdbo:CDBO_2000130 "3.9144"^^xsd:float ;
+    cdbo:CDBO_2000131 false ;
+    cdbo:CDBO_2000132 "25.1281"^^xsd:float ;
+    cdbo:CDBO_2000133 "5.7117"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.3585"^^xsd:float ;
+    cdbo:CDBO_2000021 "0.4088"^^xsd:float ;
+    cdbo:CDBO_2000022 "6.4653"^^xsd:float ;
+    cdbo:CDBO_2000136 14 .
+
+ex:liginst_2v0m_kln1501 a cdbo:CDBO_0000768 ;
+    rdfs:label "2V0M|A|1501|KLN (second in-tunnel Ketoconazole)"@en ;
+    cdbo:CDBO_1000038 ex:chem_kln ;
+    cdbo:CDBO_2000110 "2v0m|A|1501|KLN"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 1501 ;
+    cdbo:CDBO_2000111 false ;
+    cdbo:CDBO_2000112 false ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "71.843"^^xsd:float ;
+    cdbo:CDBO_2000115 "5.6278"^^xsd:float ;
+    cdbo:CDBO_2000116 "22.2799"^^xsd:float ;
+    cdbo:CDBO_2000120 "4.4838"^^xsd:float .
+
+ex:occ_2v0m_kln1501 a cdbo:CDBO_0000753 ;
+    rdfs:label "2V0M KLN A:1501 mid_tunnel occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_2v0m_kln1501 ;
+    cdbo:CDBO_1000040 ex:lzone_mid ;
+    cdbo:CDBO_1000041 ex:rec_2v0m_ch7 ;
+    cdbo:CDBO_1000042 ex:res_2v0m_f108 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.9722"^^xsd:float ;
+    cdbo:CDBO_2000123 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000124 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000125 true ;
+    cdbo:CDBO_2000126 "1.5246"^^xsd:float ;
+    cdbo:CDBO_2000127 "0.2925"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.5565"^^xsd:float ;
+    cdbo:CDBO_2000129 "0.8315"^^xsd:float ;
+    cdbo:CDBO_2000130 "3.6175"^^xsd:float ;
+    cdbo:CDBO_2000131 false ;
+    cdbo:CDBO_2000132 "15.5214"^^xsd:float ;
+    cdbo:CDBO_2000133 "4.8161"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.2395"^^xsd:float ;
+    cdbo:CDBO_2000021 "0.5089"^^xsd:float ;
+    cdbo:CDBO_2000022 "6.2579"^^xsd:float ;
+    cdbo:CDBO_2000136 13 .
+
+ex:tunnel_2v0m_ch5 a cdbo:CDBO_0001103 ;
+    rdfs:label "CYP3A4 2V0M reviewed channel 5 (35.21 A)"@en ;
+    cdbo:CDBO_1000001 ex:struct_2v0m ;
+    cdbo:CDBO_1000004 ex:origin_2v0m_hem ;
+    cdbo:CDBO_1000036 ex:occ_2v0m_hem1499 ;
+    cdbo:CDBO_2000001 "35.398"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.169"^^xsd:float .
+
+ex:rec_2v0m_ch5 a cdbo:CDBO_0000711 ;
+    rdfs:label "2V0M|ReviewedChannels_MOLE|5|35.21"@en ;
+    cdbo:CDBO_2000073 "2v0m|ReviewedChannels_MOLE|5|35.21"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_2v0m_ch5 ;
+    cdbo:CDBO_1000023 ex:struct_2v0m ;
+    cdbo:CDBO_1000024 ex:method_mole2 .
+
+ex:liginst_2v0m_hem1499 a cdbo:CDBO_0000768 ;
+    rdfs:label "2V0M|A|1499|HEM (origin cofactor)"@en ;
+    cdbo:CDBO_1000038 ex:chem_hem ;
+    cdbo:CDBO_2000110 "2v0m|A|1499|HEM"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 1499 ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "15.876"^^xsd:float ;
+    cdbo:CDBO_2000120 "4.5998"^^xsd:float .
+
+ex:occ_2v0m_hem1499 a cdbo:CDBO_0000753 ;
+    rdfs:label "2V0M HEM A:1499 active_site_origin occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_2v0m_hem1499 ;
+    cdbo:CDBO_1000040 ex:lzone_origin ;
+    cdbo:CDBO_1000041 ex:rec_2v0m_ch5 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.2558"^^xsd:float ;
+    cdbo:CDBO_2000124 "0.4651"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.0248"^^xsd:float ;
+    cdbo:CDBO_2000131 false ;
+    cdbo:CDBO_2000133 "3.9348"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.5554"^^xsd:float ;
+    cdbo:CDBO_2000136 26 .
+
+# ============================================================================
+# SYSTEM 11: CYP3A4 + Erythromycin A (2J0D) — Macrocyclic Drug in Tunnel
+# ============================================================================
+
+ex:struct_2j0d a cdbo:CDBO_0000761 ;
+    rdfs:label "Human Cytochrome P450 3A4 + Erythromycin A (PDB 2J0D)"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000062 "2j0d"^^xsd:string ;
+    cdbo:CDBO_2000083 "PF00067"^^xsd:string ;
+    cdbo:CDBO_1000043 ex:frame_ba1 ;
+    cdbo:CDBO_2000137 "4.472"^^xsd:float .
+
+ex:origin_2j0d_hem a cdbo:CDBO_0000101 ; rdfs:label "2J0D HEM active-site origin"@en .
+
+ex:chem_ery a cdbo:CDBO_0000760 ;
+    rdfs:label "Erythromycin A (CCD: ERY)"@en ;
+    cdbo:CDBO_2000076 "ERY"^^xsd:string ;
+    cdbo:CDBO_2000090 "C37 H67 N O13"^^xsd:string ;
+    cdbo:CDBO_2000074 "ULGZDMOVFRHVEP-RWJQBGPGSA-N"^^xsd:string ;
+    cdbo:CDBO_2000091 "733.937"^^xsd:float ;
+    cdbo:CDBO_2000092 51 ;
+    cdbo:CDBO_2000093 "1.7856"^^xsd:float ;
+    cdbo:CDBO_2000094 "193.91"^^xsd:float ;
+    cdbo:CDBO_2000095 5 ;
+    cdbo:CDBO_2000096 14 ;
+    cdbo:CDBO_2000097 7 ;
+    cdbo:CDBO_2000100 "0.9459"^^xsd:float ;
+    cdbo:CDBO_2000101 "0.2379"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB00199"^^xsd:string ;
+    cdbo:CDBO_2000103 "CHEMBL532"^^xsd:string ;
+    cdbo:CDBO_2000104 "4.0"^^xsd:float ;
+    cdbo:CDBO_2000105 true ;
+    cdbo:CDBO_2000106 true ;
+    cdbo:CDBO_2000107 "drug_like"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_drug_approved .
+
+ex:tunnel_2j0d_main a cdbo:CDBO_0001103 ;
+    rdfs:label "CYP3A4 2J0D reviewed channel 4 (23.55 A)"@en ;
+    cdbo:CDBO_1000001 ex:struct_2j0d ;
+    cdbo:CDBO_1000004 ex:origin_2j0d_hem ;
+    cdbo:CDBO_1000021 ex:rec_2j0d_ch4 ;
+    cdbo:CDBO_1000036 ex:occ_2j0d_ery1498 ;
+    cdbo:CDBO_2000001 "23.597"^^xsd:float ;
+    cdbo:CDBO_2000002 "3.573"^^xsd:float .
+
+ex:rec_2j0d_ch4 a cdbo:CDBO_0000711 ;
+    rdfs:label "2J0D|ReviewedChannels_MOLE|4|23.55"@en ;
+    cdbo:CDBO_2000073 "2j0d|ReviewedChannels_MOLE|4|23.55"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_2j0d_main ;
+    cdbo:CDBO_1000023 ex:struct_2j0d ;
+    cdbo:CDBO_1000024 ex:method_mole2 .
+
+ex:liginst_2j0d_ery1498 a cdbo:CDBO_0000768 ;
+    rdfs:label "2J0D|A|1498|ERY"@en ;
+    cdbo:CDBO_1000038 ex:chem_ery ;
+    cdbo:CDBO_2000110 "2j0d|A|1498|ERY"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 1498 ;
+    cdbo:CDBO_2000111 false ;
+    cdbo:CDBO_2000112 false ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "93.742"^^xsd:float ;
+    cdbo:CDBO_2000115 "4.9223"^^xsd:float ;
+    cdbo:CDBO_2000116 "17.2658"^^xsd:float ;
+    cdbo:CDBO_2000120 "6.0346"^^xsd:float .
+
+ex:occ_2j0d_ery1498 a cdbo:CDBO_0000753 ;
+    rdfs:label "2J0D ERY A:1498 spanning + bottleneck occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_2j0d_ery1498 ;
+    cdbo:CDBO_1000040 ex:lzone_spanning ;
+    cdbo:CDBO_1000041 ex:rec_2j0d_ch4 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.9608"^^xsd:float ;
+    cdbo:CDBO_2000123 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000124 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000125 true ;
+    cdbo:CDBO_2000126 "1.3612"^^xsd:float ;
+    cdbo:CDBO_2000127 "0.1298"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.5316"^^xsd:float ;
+    cdbo:CDBO_2000129 "0.9532"^^xsd:float ;
+    cdbo:CDBO_2000130 "4.5773"^^xsd:float ;
+    cdbo:CDBO_2000131 true ;
+    cdbo:CDBO_2000132 "9.8984"^^xsd:float ;
+    cdbo:CDBO_2000133 "1.689"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.3184"^^xsd:float ;
+    cdbo:CDBO_2000021 "0.4047"^^xsd:float ;
+    cdbo:CDBO_2000022 "12.5142"^^xsd:float ;
+    cdbo:CDBO_2000136 14 .
+
+# ============================================================================
+# SYSTEM 12: CYP3A4 + Ritonavir & DMSO Mouth Artifact (3NXU)
+# ============================================================================
+
+ex:struct_3nxu a cdbo:CDBO_0000761 ;
+    rdfs:label "Human Cytochrome P450 3A4 + Ritonavir (PDB 3NXU)"@en ;
+    cdbo:CDBO_2000060 "P08684"^^xsd:string ;
+    cdbo:CDBO_2000062 "3nxu"^^xsd:string ;
+    cdbo:CDBO_2000083 "PF00067"^^xsd:string ;
+    cdbo:CDBO_1000043 ex:frame_ba1 ;
+    cdbo:CDBO_2000137 "3.884"^^xsd:float .
+
+ex:origin_3nxu_hem a cdbo:CDBO_0000101 ; rdfs:label "3NXU HEM active-site origin"@en .
+
+ex:chem_rit a cdbo:CDBO_0000760 ;
+    rdfs:label "Ritonavir (CCD: RIT)"@en ;
+    cdbo:CDBO_2000076 "RIT"^^xsd:string ;
+    cdbo:CDBO_2000090 "C37 H48 N6 O5 S2"^^xsd:string ;
+    cdbo:CDBO_2000074 "NCDNCNXCDXHOMX-XGKFQTDJSA-N"^^xsd:string ;
+    cdbo:CDBO_2000091 "720.962"^^xsd:float ;
+    cdbo:CDBO_2000092 50 ;
+    cdbo:CDBO_2000093 "5.9052"^^xsd:float ;
+    cdbo:CDBO_2000094 "145.78"^^xsd:float ;
+    cdbo:CDBO_2000097 17 ;
+    cdbo:CDBO_2000101 "0.1062"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB00503"^^xsd:string ;
+    cdbo:CDBO_2000103 "CHEMBL163"^^xsd:string ;
+    cdbo:CDBO_2000104 "4.0"^^xsd:float ;
+    cdbo:CDBO_2000105 true ;
+    cdbo:CDBO_2000106 true ;
+    cdbo:CDBO_2000107 "drug_like"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_drug_approved .
+
+ex:chem_dms a cdbo:CDBO_0000760 ;
+    rdfs:label "Dimethyl Sulfoxide (CCD: DMS)"@en ;
+    cdbo:CDBO_2000076 "DMS"^^xsd:string ;
+    cdbo:CDBO_2000090 "C2 H6 O S"^^xsd:string ;
+    cdbo:CDBO_2000075 "CS(=O)C"^^xsd:string ;
+    cdbo:CDBO_2000074 "IAZDPXIOMUYVGZ-UHFFFAOYSA-N"^^xsd:string ;
+    cdbo:CDBO_2000091 "78.136"^^xsd:float ;
+    cdbo:CDBO_2000092 4 ;
+    cdbo:CDBO_2000093 "-0.0053"^^xsd:float ;
+    cdbo:CDBO_2000094 "17.07"^^xsd:float ;
+    cdbo:CDBO_2000101 "0.3982"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB01093"^^xsd:string ;
+    cdbo:CDBO_2000103 "CHEMBL504"^^xsd:string ;
+    cdbo:CDBO_2000104 "4.0"^^xsd:float ;
+    cdbo:CDBO_2000105 true ;
+    cdbo:CDBO_2000106 false ;
+    cdbo:CDBO_2000107 "crystallization_artifact"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_artifact .
+
+ex:tunnel_3nxu_main a cdbo:CDBO_0001103 ;
+    rdfs:label "CYP3A4 3NXU reviewed channel 7 (34.34 A)"@en ;
+    cdbo:CDBO_1000001 ex:struct_3nxu ;
+    cdbo:CDBO_1000004 ex:origin_3nxu_hem ;
+    cdbo:CDBO_1000021 ex:rec_3nxu_ch7 ;
+    cdbo:CDBO_1000036 ex:occ_3nxu_rit600 ;
+    cdbo:CDBO_2000001 "34.455"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.274"^^xsd:float .
+
+ex:rec_3nxu_ch7 a cdbo:CDBO_0000711 ;
+    rdfs:label "3NXU|ReviewedChannels_MOLE|7|34.34"@en ;
+    cdbo:CDBO_2000073 "3nxu|ReviewedChannels_MOLE|7|34.34"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_3nxu_main ;
+    cdbo:CDBO_1000023 ex:struct_3nxu ;
+    cdbo:CDBO_1000024 ex:method_mole2 .
+
+ex:liginst_3nxu_rit600 a cdbo:CDBO_0000768 ;
+    rdfs:label "3NXU|A|600|RIT"@en ;
+    cdbo:CDBO_1000038 ex:chem_rit ;
+    cdbo:CDBO_2000110 "3nxu|A|600|RIT"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 600 ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "40.456"^^xsd:float ;
+    cdbo:CDBO_2000120 "5.6555"^^xsd:float .
+
+ex:occ_3nxu_rit600 a cdbo:CDBO_0000753 ;
+    rdfs:label "3NXU RIT A:600 spanning occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_3nxu_rit600 ;
+    cdbo:CDBO_1000040 ex:lzone_spanning ;
+    cdbo:CDBO_1000041 ex:rec_3nxu_ch7 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.82"^^xsd:float ;
+    cdbo:CDBO_2000124 "0.9"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.2925"^^xsd:float ;
+    cdbo:CDBO_2000131 false ;
+    cdbo:CDBO_2000133 "4.4392"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.441"^^xsd:float ;
+    cdbo:CDBO_2000021 "0.2797"^^xsd:float ;
+    cdbo:CDBO_2000022 "12.227"^^xsd:float ;
+    cdbo:CDBO_2000136 20 .
+
+ex:tunnel_3nxu_cof15 a cdbo:CDBO_0000012 ;
+    rdfs:label "CYP3A4 3NXU CAVER cofactor tunnel 15|6"@en ;
+    cdbo:CDBO_1000001 ex:struct_3nxu ;
+    cdbo:CDBO_1000004 ex:origin_3nxu_hem ;
+    cdbo:CDBO_1000021 ex:rec_3nxu_cof15 ;
+    cdbo:CDBO_1000036 ex:occ_3nxu_dms700 ;
+    cdbo:CDBO_2000001 "22.2803"^^xsd:float ;
+    cdbo:CDBO_2000002 "1.21"^^xsd:float .
+
+ex:rec_3nxu_cof15 a cdbo:CDBO_0000711 ;
+    rdfs:label "3NXU|CofactorTunnels_Caver|15|6"@en ;
+    cdbo:CDBO_2000073 "3nxu|CofactorTunnels_Caver|15|6"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_3nxu_cof15 ;
+    cdbo:CDBO_1000023 ex:struct_3nxu ;
+    cdbo:CDBO_1000024 ex:method_caver3_static .
+
+ex:liginst_3nxu_dms700 a cdbo:CDBO_0000768 ;
+    rdfs:label "3NXU|A|700|DMS (mouth solvent artifact)"@en ;
+    cdbo:CDBO_1000038 ex:chem_dms ;
+    cdbo:CDBO_2000110 "3nxu|A|700|DMS"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 700 ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "40.405"^^xsd:float ;
+    cdbo:CDBO_2000120 "2.4029"^^xsd:float .
+
+ex:occ_3nxu_dms700 a cdbo:CDBO_0000753 ;
+    rdfs:label "3NXU DMS A:700 tunnel_mouth artifact occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_3nxu_dms700 ;
+    cdbo:CDBO_1000040 ex:lzone_mouth ;
+    cdbo:CDBO_1000041 ex:rec_3nxu_cof15 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000124 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.9892"^^xsd:float ;
+    cdbo:CDBO_2000131 false ;
+    cdbo:CDBO_2000133 "1.9859"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.1048"^^xsd:float ;
+    cdbo:CDBO_2000136 8 .
+
+# ============================================================================
+# SYSTEM 13: Penicillin Acylase + Penicillin V in Bottleneck (2Z71)
+# ============================================================================
+
+ex:struct_2z71 a cdbo:CDBO_0000761 ;
+    rdfs:label "Penicillin Acylase + Penicillin V (PDB 2Z71)"@en ;
+    cdbo:CDBO_2000060 "P12256"^^xsd:string ;
+    cdbo:CDBO_2000062 "2z71"^^xsd:string ;
+    cdbo:CDBO_2000083 "PF02275"^^xsd:string ;
+    cdbo:CDBO_1000043 ex:frame_ba1 ;
+    cdbo:CDBO_2000137 "3.391"^^xsd:float .
+
+ex:origin_2z71_csa a cdbo:CDBO_0000101 ; rdfs:label "2Z71 M-CSA catalytic site origin"@en .
+
+ex:chem_pnv a cdbo:CDBO_0000760 ;
+    rdfs:label "Penicillin V (CCD: PNV)"@en ;
+    cdbo:CDBO_2000076 "PNV"^^xsd:string ;
+    cdbo:CDBO_2000090 "C16 H18 N2 O5 S"^^xsd:string ;
+    cdbo:CDBO_2000074 "BPLBGHOLXOTWMN-MBNYWOFBSA-N"^^xsd:string ;
+    cdbo:CDBO_2000091 "350.396"^^xsd:float ;
+    cdbo:CDBO_2000092 24 ;
+    cdbo:CDBO_2000093 "0.6971"^^xsd:float ;
+    cdbo:CDBO_2000094 "95.94"^^xsd:float ;
+    cdbo:CDBO_2000095 2 ;
+    cdbo:CDBO_2000096 5 ;
+    cdbo:CDBO_2000097 5 ;
+    cdbo:CDBO_2000100 "0.4375"^^xsd:float ;
+    cdbo:CDBO_2000101 "0.7591"^^xsd:float ;
+    cdbo:CDBO_2000102 "DB00417"^^xsd:string ;
+    cdbo:CDBO_2000103 "CHEMBL615"^^xsd:string ;
+    cdbo:CDBO_2000104 "4.0"^^xsd:float ;
+    cdbo:CDBO_2000105 true ;
+    cdbo:CDBO_2000106 true ;
+    cdbo:CDBO_2000107 "drug_like"^^xsd:string ;
+    cdbo:CDBO_1000039 ex:crole_drug_approved .
+
+ex:tunnel_2z71_csa a cdbo:CDBO_0000012 ;
+    rdfs:label "Penicillin acylase 2Z71 CSA access tunnel (19.12 A)"@en ;
+    cdbo:CDBO_1000001 ex:struct_2z71 ;
+    cdbo:CDBO_1000004 ex:origin_2z71_csa ;
+    cdbo:CDBO_1000021 ex:rec_2z71_csa0 ;
+    cdbo:CDBO_1000036 ex:occ_2z71_pnv903 ;
+    cdbo:CDBO_2000001 "19.144"^^xsd:float ;
+    cdbo:CDBO_2000002 "2.002"^^xsd:float .
+
+ex:rec_2z71_csa0 a cdbo:CDBO_0000711 ;
+    rdfs:label "2Z71|CSATunnels_MOLE|0|19.12"@en ;
+    cdbo:CDBO_2000073 "2z71|CSATunnels_MOLE|0|19.12"^^xsd:string ;
+    cdbo:CDBO_1000022 ex:tunnel_2z71_csa ;
+    cdbo:CDBO_1000023 ex:struct_2z71 ;
+    cdbo:CDBO_1000024 ex:method_mole2 .
+
+ex:liginst_2z71_pnv903 a cdbo:CDBO_0000768 ;
+    rdfs:label "2Z71|A|903|PNV"@en ;
+    cdbo:CDBO_1000038 ex:chem_pnv ;
+    cdbo:CDBO_2000110 "2z71|A|903|PNV"^^xsd:string ;
+    cdbo:CDBO_2000063 "A"^^xsd:string ;
+    cdbo:CDBO_2000064 903 ;
+    cdbo:CDBO_2000113 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000114 "66.532"^^xsd:float ;
+    cdbo:CDBO_2000115 "4.0698"^^xsd:float ;
+    cdbo:CDBO_2000120 "3.4883"^^xsd:float .
+
+ex:occ_2z71_pnv903 a cdbo:CDBO_0000753 ;
+    rdfs:label "2Z71 PNV A:903 bottleneck zone occupancy"@en ;
+    cdbo:CDBO_1000037 ex:liginst_2z71_pnv903 ;
+    cdbo:CDBO_1000040 ex:lzone_bottleneck ;
+    cdbo:CDBO_1000041 ex:rec_2z71_csa0 ;
+    cdbo:CDBO_1000024 ex:method_lit_atlas ;
+    cdbo:CDBO_2000135 true ;
+    cdbo:CDBO_2000122 "0.9167"^^xsd:float ;
+    cdbo:CDBO_2000124 "1.0"^^xsd:float ;
+    cdbo:CDBO_2000127 "0.2085"^^xsd:float ;
+    cdbo:CDBO_2000128 "0.4929"^^xsd:float ;
+    cdbo:CDBO_2000129 "0.7671"^^xsd:float ;
+    cdbo:CDBO_2000130 "2.9796"^^xsd:float ;
+    cdbo:CDBO_2000131 true ;
+    cdbo:CDBO_2000132 "6.7575"^^xsd:float ;
+    cdbo:CDBO_2000133 "1.7424"^^xsd:float ;
+    cdbo:CDBO_2000134 "1.1707"^^xsd:float ;
+    cdbo:CDBO_2000021 "-0.3184"^^xsd:float ;
+    cdbo:CDBO_2000022 "10.5097"^^xsd:float ;
+    cdbo:CDBO_2000136 11 .

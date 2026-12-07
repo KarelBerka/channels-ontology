@@ -258,3 +258,109 @@ tcdb_family_pathways:
   "2.A.49": "cdbo:CDBO_0001307"                    # ClCChloridePore
   "3.A.1": "cdbo:CDBO_0001404"                     # ABCTranslocationPathway
   "3.A.1.202": "cdbo:CDBO_0001406"                 # CFTRPore
+
+# ----------------------------------------------------------------------------
+# 6. Ligands-in-Tunnels Atlas (ligand_tunnel_db / E:\ligand_tunnel_db) Mapping
+# ----------------------------------------------------------------------------
+ligands_in_tunnels_atlas:
+  dataset_class: "cdbo:CDBO_0000771"               # LigandsInTunnelsAtlasDataset
+  detection_method: "cdbo:CDBO_0000729"            # GeometricLigandInTunnelMethod
+
+  tables:
+    structures: "cdbo:CDBO_0000761"                # ExperimentalStructure (PDB)
+    channels: "cdbo:CDBO_0000710"                  # ComputedPathwayRecord
+    ligands_ccd: "cdbo:CDBO_0000760"               # LigandEntity (PDB CCD)
+    ligand_tunnel_matches: "cdbo:CDBO_0000752"     # ObservedLigandOccupancyRecord
+    primary_tunnel_ligands: "cdbo:CDBO_0000753"    # PrimaryLigandOccupancyRecord
+
+  ligand_classes:
+    drug_like: "cdbo:CDBO_0000611"                 # DrugLikeOrganicLigandRole
+    approved_drug: "cdbo:CDBO_0000612"             # ApprovedDrugCargoRole (when is_approved_drug = 1 and drug_like)
+    cognate_or_organic: "cdbo:CDBO_0000613"        # CognateOrganicLigandRole
+    cofactor: "cdbo:CDBO_0000614"                  # EnzymaticCofactorRole
+    metal_ion: "cdbo:CDBO_0000615"                 # MetalIonCargoRole
+    gas_or_probe: "cdbo:CDBO_0000616"              # GasOrMolecularProbeRole
+    glycan_covalent: "cdbo:CDBO_0000617"           # CovalentGlycanLigandRole
+    crystallization_artifact: "cdbo:CDBO_0000618"  # CrystallizationArtifactRole
+
+  spatial_zones:
+    active_site_origin: "cdbo:CDBO_0000114"        # ActiveSiteOriginZone
+    spanning: "cdbo:CDBO_0000115"                  # OriginToTunnelSpanningZone
+    bottleneck: "cdbo:CDBO_0000116"                # BottleneckOccupancyZone
+    mid_tunnel: "cdbo:CDBO_0000117"                # MidTunnelOccupancyZone
+    tunnel_mouth: "cdbo:CDBO_0000118"              # TunnelMouthOccupancyZone
+
+  coordinate_frames:
+    BA1: "cdbo:CDBO_0000755"                       # BA1CoordinateFrame
+    AU: "cdbo:CDBO_0000756"                        # AUCoordinateFrame
+    MISMATCH: "cdbo:CDBO_0000757"                  # CoordinateFrameMismatch
+
+  column_mappings:
+    structures:
+      pdb_id: "cdbo:CDBO_2000062"
+      primary_uniprot: "cdbo:CDBO_2000060"
+      primary_pfam: "cdbo:CDBO_2000083"
+      coord_frame: "cdbo:CDBO_1000043"
+      frame_med_dist_a: "cdbo:CDBO_2000137"
+
+    ligands_ccd:
+      ccd_id: "cdbo:CDBO_2000076"
+      formula: "cdbo:CDBO_2000090"
+      smiles: "cdbo:CDBO_2000075"
+      inchikey: "cdbo:CDBO_2000074"
+      ligand_class: "cdbo:CDBO_2000107"
+      is_biological: "cdbo:CDBO_2000106"
+      mw: "cdbo:CDBO_2000091"
+      heavy_atoms: "cdbo:CDBO_2000092"
+      logp: "cdbo:CDBO_2000093"
+      tpsa: "cdbo:CDBO_2000094"
+      hbd: "cdbo:CDBO_2000095"
+      hba: "cdbo:CDBO_2000096"
+      rotatable_bonds: "cdbo:CDBO_2000097"
+      num_rings: "cdbo:CDBO_2000098"
+      num_aromatic_rings: "cdbo:CDBO_2000099"
+      fsp3: "cdbo:CDBO_2000100"
+      formal_charge: "cdbo:CDBO_2000023"
+      qed: "cdbo:CDBO_2000101"
+      drugbank_id: "cdbo:CDBO_2000102"
+      chembl_id: "cdbo:CDBO_2000103"
+      chembl_max_phase: "cdbo:CDBO_2000104"
+      is_approved_drug: "cdbo:CDBO_2000105"
+
+    ligand_tunnel_matches:
+      ligand_uid: "cdbo:CDBO_2000110"
+      channel_uid: "cdbo:CDBO_1000041"
+      chain_name: "cdbo:CDBO_2000063"
+      auth_seq_id: "cdbo:CDBO_2000064"
+      is_covalent: "cdbo:CDBO_2000111"
+      is_symmetry_copy: "cdbo:CDBO_2000112"
+      mean_occupancy: "cdbo:CDBO_2000113"
+      mean_bfactor: "cdbo:CDBO_2000114"
+      radius_of_gyration: "cdbo:CDBO_2000115"
+      max_diameter_a: "cdbo:CDBO_2000116"
+      vdw_l1: "cdbo:CDBO_2000117"
+      vdw_l2: "cdbo:CDBO_2000118"
+      vdw_l3: "cdbo:CDBO_2000119"
+      cross_section_radius: "cdbo:CDBO_2000120"
+      min_cross_section_radius: "cdbo:CDBO_2000121"
+      frac_atoms_strict: "cdbo:CDBO_2000122"
+      frac_atoms_free: "cdbo:CDBO_2000123"
+      frac_atoms_padded: "cdbo:CDBO_2000124"
+      centroid_in_strict: "cdbo:CDBO_2000125"
+      centroid_dist_to_axis: "cdbo:CDBO_2000126"
+      rel_pos_min: "cdbo:CDBO_2000127"
+      rel_pos_mean: "cdbo:CDBO_2000128"
+      rel_pos_max: "cdbo:CDBO_2000129"
+      local_radius_mean: "cdbo:CDBO_2000130"
+      spans_bottleneck: "cdbo:CDBO_2000131"
+      dist_to_bottleneck: "cdbo:CDBO_2000132"
+      steric_ratio_bottleneck: "cdbo:CDBO_2000133"
+      steric_ratio_local: "cdbo:CDBO_2000134"
+      zone: "cdbo:CDBO_1000040"
+      local_hydrophobicity: "cdbo:CDBO_2000021"
+      local_hydropathy: "cdbo:CDBO_2000020"
+      local_polarity: "cdbo:CDBO_2000022"
+      local_charge: "cdbo:CDBO_2000023"
+      local_mutability: "cdbo:CDBO_2000026"
+      n_contact_residues: "cdbo:CDBO_2000136"
+      is_primary: "cdbo:CDBO_2000135"

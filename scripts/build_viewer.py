@@ -557,7 +557,11 @@ def extract_golden_examples(
     )
 
     # Identify shared vocabulary/reference nodes (methods, origins, zones, states, verdicts, roles, arch, folds)
-    shared_prefixes = ("ex:method_", "ex:orig_", "ex:zone_", "ex:state_", "ex:verdict_", "ex:role_", "ex:arch_", "ex:fold_")
+    shared_prefixes = (
+        "ex:method_", "ex:orig_", "ex:zone_", "ex:state_", "ex:verdict_",
+        "ex:role_", "ex:arch_", "ex:fold_", "ex:lzone_", "ex:crole_",
+        "ex:frame_", "ex:dataset_",
+    )
 
     system_meta = {
         "ex:struct_1tqn": ("CYP3A4 (1TQN)", "P450 + CaverDockKB + Sítě"),
@@ -570,6 +574,10 @@ def extract_golden_examples(
         "ex:struct_groel": ("GroEL (1SS8)", "Rozpustný nemembránový pór"),
         "ex:struct_4pyp": ("GLUT1 (4PYP)", "MFS rocker-switch transportér"),
         "ex:struct_6qex": ("ABCB1 / P-gp (6QEX)", "ABC pór + laterální portál"),
+        "ex:struct_2v0m": ("CYP3A4 + Ketoconazole (2V0M)", "Ligands in Tunnels (2× KLN + HEM)"),
+        "ex:struct_2j0d": ("CYP3A4 + Erythromycin (2J0D)", "Macrocyclic Drug Spanning Bottleneck"),
+        "ex:struct_3nxu": ("CYP3A4 + Ritonavir & DMSO (3NXU)", "Drug vs. Crystallization Artifact"),
+        "ex:struct_2z71": ("Penicillin Acylase + PenV (2Z71)", "Approved Drug in Bottleneck Zone"),
     }
 
     examples: list[dict[str, Any]] = []
@@ -1066,6 +1074,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       "CDBO_0000010", "CDBO_0000200", "CDBO_0000202", "CDBO_0000600", "CDBO_0000601", "CDBO_0000602", "CDBO_0000604", "CDBO_0000605",
       "CDBO_0000700", "CDBO_0000710", "CDBO_0000711", "CDBO_0000712", "CDBO_0000713", "CDBO_0000714", "CDBO_0000715", "CDBO_0000716",
       "CDBO_0000730", "CDBO_0000750", "CDBO_0000751", "CDBO_0000760", "CDBO_0000765"
+    ]},
+    { id: "ligands", labelEn: "Ligands in Tunnels", labelCs: "Ligandy v tunelech", nodes: [
+      "CDBO_0000010", "CDBO_0000011", "CDBO_0000113", "CDBO_0000114", "CDBO_0000115", "CDBO_0000116", "CDBO_0000117", "CDBO_0000118",
+      "CDBO_0000202", "CDBO_0000218", "CDBO_0000505", "CDBO_0000506", "CDBO_0000610", "CDBO_0000611", "CDBO_0000612", "CDBO_0000613",
+      "CDBO_0000614", "CDBO_0000615", "CDBO_0000616", "CDBO_0000617", "CDBO_0000618", "CDBO_0000710", "CDBO_0000729", "CDBO_0000750",
+      "CDBO_0000752", "CDBO_0000753", "CDBO_0000754", "CDBO_0000755", "CDBO_0000756", "CDBO_0000757", "CDBO_0000760", "CDBO_0000768", "CDBO_0000771"
     ]},
     { id: "cyp", labelEn: "CYP Cojocaru", labelCs: "CYP Cojocaru", schemeId: "scheme_cyp_cojocaru" },
     { id: "hld", labelEn: "HLD Tunnels", labelCs: "HLD tunely", schemeId: "scheme_hld_loschmidt" },

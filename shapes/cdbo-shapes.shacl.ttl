@@ -337,3 +337,98 @@ cdbo:TransportEventRecordShape
         sh:class cdbo:CDBO_0000740 ; # LigandTransportMethod
         sh:minCount 1 ;
     ] .
+
+cdbo:ObservedInTunnelLigandOccupancyShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000752 ;
+    rdfs:label "Observed In-Tunnel Ligand Occupancy Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000037 ; # observesLigandInstance
+        sh:class cdbo:CDBO_0000768 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000040 ; # occupiesChannelZone
+        sh:class cdbo:CDBO_0000113 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000024 ; # computedByMethod
+        sh:class cdbo:CDBO_0000720 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000122 ; # fracAtomsStrict
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000124 ; # fracAtomsPadded
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000127 ; # relPosMin
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000128 ; # relPosMean
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000129 ; # relPosMax
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000133 ; # stericRatioBottleneck
+        sh:datatype xsd:float ;
+        sh:minExclusive 0.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000134 ; # stericRatioLocal
+        sh:datatype xsd:float ;
+        sh:minExclusive 0.0 ;
+    ] .
+
+cdbo:CrystallographicLigandInstanceShape
+    a sh:NodeShape ;
+    sh:targetClass cdbo:CDBO_0000768 ;
+    rdfs:label "Crystallographic Ligand Instance Validation Shape"@en ;
+
+    sh:property [
+        sh:path cdbo:CDBO_1000038 ; # instanceOfChemicalComponent
+        sh:class cdbo:CDBO_0000760 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000113 ; # meanLigandOccupancy
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+
+    sh:property [
+        sh:path cdbo:CDBO_2000120 ; # ligandCrossSectionRadiusAngstrom
+        sh:datatype xsd:float ;
+        sh:minExclusive 0.0 ;
+    ] .
