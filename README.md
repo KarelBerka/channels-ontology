@@ -2,7 +2,7 @@
 
 Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdných prostorů** — zejména **kanálů (`channel`)**, **tunelů (`tunnel`)**, **pórů (`pore`)**, **dutin (`cavity`)** a **kapes (`pocket`)** — navržená pro **ChannelsDB 2.0 / 3.0**, **MOLE**, **CAVER**, **TmAlphaFold-MOLE**, **AQUA-DUCT**, **TransportTools**, **CaverDockKB** a interoperabilitu v rámci ELIXIR / PDBe-KB / FAIR Linked Data.
 
-## Struktura adresáře `ontology/`
+## Struktura repozitáře
 
 | Soubor | Účel |
 | :--- | :--- |
@@ -21,18 +21,18 @@ Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdnýc
 ## Interaktivní prohlížeč & Rychlé ověření
 
 ```bash
-# Otevření interaktivního RDF/OWL prohlížeče přímo v prohlížeči (file:///.../ontology/viewer/index.html)
+# Otevření interaktivního RDF/OWL prohlížeče přímo v prohlížeči (file:///.../viewer/index.html)
 # nebo přes lokální HTTP server (ideální i pro GitHub Pages):
-python -m http.server 8080 -d ontology/viewer
+python -m http.server 8080 -d viewer
 
 # Přegenerování prohlížeče po úpravě ontologie či příkladů:
-python ontology/scripts/build_viewer.py
+python scripts/build_viewer.py
 
 # Spuštění kompletní validace (OWL audit, IRI integrita, SHACL +/-, SPARQL CQ1-CQ13, JSON-LD)
-python ontology/scripts/validate_ontology.py
+python scripts/validate_ontology.py
 
 # Validace + export RDF/XML pro Protégé / ROBOT / OLS
-python ontology/scripts/validate_ontology.py --export-owl
+python scripts/validate_ontology.py --export-owl
 ```
 
 ## Základní pojmové rozlišení
