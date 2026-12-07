@@ -494,6 +494,102 @@ def run_jsonld_roundtrip(ont_dir: Path, shapes: Graph, ont: Graph) -> list[str]:
     return []
 
 
+def check_bio_mapping_conflation(ont_merged: Graph, ont_dir: Path) -> list[str]:
+    """Enforce strict BFO anti-conflation rules between immaterial void spaces and proteins/activities."""
+    errors: list[str] = []
+
+    # Collect all descendants of BiomacromolecularVoidSpace (CDBO_0000001)
+    parents_map: dict[URIRef, set[URIRef]] = defaultdict(set)
+    for s, o in ont_merged.subject_objects(RDFS.subClassOf):
+        if isinstance(s, URIRef) and isinstance(o, URIRef):
+            parents_map[s].add(o)
+
+    void_root = CDBO.CDBO_0000001
+    void_classes: set[URIRef] = {void_root}
+    changed = True
+    while changed:
+        changed = False
+        for c, ps in parents_map.items():
+            if c not in void_classes and any(p in void_classes for p in ps):
+                void_classes.add(c)
+                changed = True
+
+    forbidden_preds = [
+        ("skos:exactMatch", SKOS.exactMatch),
+        ("skos:closeMatch", SKOS.closeMatch),
+        ("owl:equivalentClass", OWL.equivalentClass),
+    ]
+    bio_prefixes = (
+        "http://purl.obolibrary.org/obo/GO_",
+        "http://purl.obolibrary.org/obo/CHEBI_",
+        "http://purl.obolibrary.org/obo/SO_",
+        "http://purl.obolibrary.org/obo/PR_",
+    )
+
+    void_related_count = 0
+    for vc in sorted(void_classes, key=str):
+        for pred_label, pred in forbidden_preds:
+            for o in ont_merged.objects(vc, pred):
+                if isinstance(o, URIRef) and str(o).startswith(bio_prefixes):
+                    errors.append(
+                        f"Anti-conflation violation: void-space {vc} uses forbidden {pred_label} to protein/activity/chemical term {o} (use skos:relatedMatch only)."
+                    )
+        for o in ont_merged.objects(vc, SKOS.relatedMatch):
+            if isinstance(o, URIRef) and not str(o).startswith(CDBO_NS):
+                void_related_count += 1
+
+    # Validate SSSOM biological ontology crosswalk file
+    sssom_path = ont_dir / "mappings" / "cdbo_bio_crosswalk.sssom.tsv"
+    if not sssom_path.exists():
+        errors.append(f"Missing biological ontology crosswalk file: {sssom_path}")
+        return errors
+
+    declared_cdbo = {
+        str(s)
+        for t in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
+        for s in ont_merged.subjects(RDF.type, t)
+        if str(s).startswith(CDBO_NS)
+    }
+
+    sssom_lines = [
+        line
+        for line in sssom_path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    if len(sssom_lines) < 2:
+        errors.append("cdbo_bio_crosswalk.sssom.tsv contains no mapping rows.")
+        return errors
+
+    header_cols = sssom_lines[0].split("\t")
+    col_idx = {name: i for i, name in enumerate(header_cols)}
+    sssom_rows = 0
+    for row_num, line in enumerate(sssom_lines[1:], start=2):
+        parts = line.split("\t")
+        if len(parts) != len(header_cols):
+            errors.append(f"SSSOM row {row_num}: expected {len(header_cols)} columns, found {len(parts)}")
+            continue
+        sssom_rows += 1
+        sid = parts[col_idx["subject_id"]]
+        pred = parts[col_idx["predicate_id"]]
+        oid = parts[col_idx["object_id"]]
+        if sid.startswith("CDBO:"):
+            suri = URIRef(CDBO_NS + "CDBO_" + sid.split(":", 1)[1])
+            if str(suri) not in declared_cdbo:
+                errors.append(f"SSSOM row {row_num}: undeclared CDBO subject {sid}")
+            if suri in void_classes and pred in ("skos:exactMatch", "skos:closeMatch", "owl:equivalentClass"):
+                if oid.startswith(("GO:", "CHEBI:", "SO:", "PR:")):
+                    errors.append(
+                        f"SSSOM row {row_num}: void space {sid} mapped to {oid} with forbidden predicate {pred}"
+                    )
+
+    if not errors:
+        print(
+            f"[OK] Anti-conflation guardrail & SSSOM crosswalk verified: {len(void_classes)} void-space classes "
+            f"(0 exact/close conflations, {void_related_count} safe skos:relatedMatch links), {sssom_rows} SSSOM rows."
+        )
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate ChannelsDB Ontology (CDBO).")
     parser.add_argument(
@@ -513,6 +609,7 @@ def main() -> int:
     all_errors: list[str] = []
     all_errors.extend(audit_ontology(ont_merged, ont_families))
     all_errors.extend(check_cross_file_iris(ont_merged, ont_dir))
+    all_errors.extend(check_bio_mapping_conflation(ont_merged, ont_dir))
     all_errors.extend(run_shacl_positive(examples, shapes, ont_merged))
     all_errors.extend(run_shacl_negative(shapes, ont_merged))
     all_errors.extend(run_owlrl_consistency(ont_merged, examples))

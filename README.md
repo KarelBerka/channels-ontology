@@ -12,9 +12,10 @@ Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdnýc
 | [`SPEC.md`](SPEC.md) | Podrobná specifikace modelu, topologických definic, ortogonálních modulů, mapování na externí OBO ontologie a integrace Atlasu ligandů v tunelech |
 | [`shapes/cdbo-shapes.shacl.ttl`](shapes/cdbo-shapes.shacl.ttl) | Spustitelná SHACL validační pravidla (fyzikální rozsahy, topologická disjunktnost tunel vs. pór, ≥ 2 ústí u póru, validace UniProt ID, obsazenost a zóny ligandů v tunelech) |
 | [`mappings/channelsdb_mapping.yaml`](mappings/channelsdb_mapping.yaml) | Strojově čitelný crosswalk z ChannelsDB 2.0, ChannelsDB 3.0, `tmalphafold_mole`, TCDB, `tunnel_nomenclature` a Atlasu ligandů v tunelech (`ligand_tunnel_db`) na CDBO IRI |
+| [`mappings/cdbo_bio_crosswalk.sssom.tsv`](mappings/cdbo_bio_crosswalk.sssom.tsv) | Standardizovaný SSSOM crosswalk na biologické ontologie (GO, ChEBI, PATO, SO, CHEMINF, EDAM, UO, BFO/RO/IAO) s kontrolou proti záměně prázdných prostorů za celé proteinové komplexy |
 | [`examples/golden_examples.ttl`](examples/golden_examples.ttl) | Referenční RDF znalostní graf pokrývající 14 archetypálních a databázových systémů (CYP3A4, LinB MD + AQUA-DUCT + TransportTools, KcsA, AQP1, OR7A10, TrpS, ribozom, GroEL, GLUT1, ABCB1/P-gp a 4 experimentální systémy z Atlasu ligandů v tunelech: `2V0M` Ketokonazol, `2J0D` Erythromycin A, `3NXU` Ritonavir/DMSO, `2Z71` Penicilin V) |
-| [`queries/competency_questions.sparql`](queries/competency_questions.sparql) | 13 spustitelných SPARQL kompetenčních dotazů (`CQ1`–`CQ13`) ověřujících biologické, rodinové a ligand-in-tunnel scénáře |
-| [`scripts/validate_ontology.py`](scripts/validate_ontology.py) | Automatizovaná validační sada (syntaxe, audit OBO ID a EN/CS labelů, křížová kontrola IRI, pozitivní i negativní SHACL testy, SPARQL dotazy, JSON-LD round-trip, volitelný export `cdbo.owl`, `cdbo-families.owl`, `cdbo-full.owl`) |
+| [`queries/competency_questions.sparql`](queries/competency_questions.sparql) | 14 spustitelných SPARQL kompetenčních dotazů (`CQ1`–`CQ14`) ověřujících biologické, rodinové, ligand-in-tunnel a anti-conflation scénáře |
+| [`scripts/validate_ontology.py`](scripts/validate_ontology.py) | Automatizovaná validační sada (syntaxe, audit OBO ID a EN/CS labelů, křížová kontrola IRI, anti-conflation audit & SSSOM kontrola, pozitivní i negativní SHACL testy, SPARQL dotazy, JSON-LD round-trip, volitelný export `cdbo.owl`, `cdbo-families.owl`, `cdbo-full.owl`) |
 | [`scripts/build_viewer.py`](scripts/build_viewer.py) | Generátor samostatného offline interaktivního HTML/SVG prohlížeče ontologie (vzor IDSM / MolMeDB) |
 | [`viewer/index.html`](viewer/index.html) | Interaktivní RDF/OWL prohlížeč (`Schema Graph`, `Instance RDF Graph`, `SPARQL Explorer`, strom tříd, rodinové slovníky, CS/EN) |
 
@@ -28,7 +29,7 @@ python -m http.server 8080 -d viewer
 # Přegenerování prohlížeče po úpravě ontologie či příkladů:
 python scripts/build_viewer.py
 
-# Spuštění kompletní validace (OWL audit, IRI integrita, SHACL +/-, SPARQL CQ1-CQ13, JSON-LD)
+# Spuštění kompletní validace (OWL audit, IRI integrita, anti-conflation & SSSOM, SHACL +/-, SPARQL CQ1-CQ14, JSON-LD)
 python scripts/validate_ontology.py
 
 # Validace + export RDF/XML pro Protégé / ROBOT / OLS

@@ -21,6 +21,7 @@ from rdflib.namespace import DC, DCTERMS, SKOS
 CDBO_NS = "https://w3id.org/channelsdb/ontology/"
 EX_NS = "https://w3id.org/channelsdb/examples/"
 OBO_NS = "http://purl.obolibrary.org/obo/"
+EDAM_NS = "http://edamontology.org/"
 OBO_IN_OWL = Namespace("http://www.geneontology.org/formats/oboInOwl#")
 CDBO = Namespace(CDBO_NS)
 
@@ -63,6 +64,8 @@ def to_curie(uri: URIRef | str) -> str:
         if "_" in tail:
             return tail.replace("_", ":", 1)
         return "obo:" + tail
+    if s.startswith(EDAM_NS):
+        return "EDAM:" + s[len(EDAM_NS):]
     if s.startswith(str(XSD)):
         return "xsd:" + s[len(str(XSD)):]
     if s.startswith(str(RDF)):
@@ -284,6 +287,7 @@ def extract_ontology_data(ont_dir: Path) -> dict[str, Any]:
         ext_matches: list[dict[str, str]] = []
         for rel_name, pred in (
             ("skos:relatedMatch", SKOS.relatedMatch),
+            ("skos:broadMatch", SKOS.broadMatch),
             ("skos:closeMatch", SKOS.closeMatch),
             ("skos:exactMatch", SKOS.exactMatch),
         ):
@@ -377,6 +381,25 @@ def extract_ontology_data(ont_dir: Path) -> dict[str, Any]:
         obo_id = next((str(x) for x in g_ont.objects(prop_uri, OBO_IN_OWL.id)), to_curie(prop_uri))
         dom = next((short_id(x) for x in g_ont.objects(prop_uri, RDFS.domain) if isinstance(x, URIRef)), "")
         rng = next((to_curie(x) for x in g_ont.objects(prop_uri, RDFS.range) if isinstance(x, URIRef)), "")
+        ext_matches_p: list[dict[str, str]] = []
+        for rel_name, pred in (
+            ("skos:relatedMatch", SKOS.relatedMatch),
+            ("skos:broadMatch", SKOS.broadMatch),
+            ("skos:closeMatch", SKOS.closeMatch),
+            ("skos:exactMatch", SKOS.exactMatch),
+        ):
+            for tgt in g_ont.objects(prop_uri, pred):
+                if isinstance(tgt, URIRef):
+                    curie = to_curie(tgt)
+                    ext_matches_p.append(
+                        {
+                            "relation": rel_name,
+                            "curie": curie,
+                            "iri": str(tgt),
+                            "label": term_display_name(g_ont, tgt),
+                            "olsUrl": f"https://www.ebi.ac.uk/ols4/search?q={curie}",
+                        }
+                    )
         datatype_properties[pid] = {
             "id": pid,
             "oboId": obo_id,
@@ -387,6 +410,7 @@ def extract_ontology_data(ont_dir: Path) -> dict[str, Any]:
             "defCs": def_cs or def_en,
             "domain": dom,
             "range": rng,
+            "externalMatches": ext_matches_p,
             "turtle": cbd_turtle(g_ont, prop_uri),
         }
 
@@ -1896,6 +1920,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             ${p.isSymmetric ? `<div><span class="badge-mini">owl:SymmetricProperty</span></div>` : ""}
           </div>
         </div>
+        ${p.externalMatches?.length ? `<div class="insp-section">
+          <div class="insp-sec-title">${t("External Biological Ontology Mappings", "Mapování na externí biologické ontologie")}</div>
+          <div class="chip-list">
+            ${p.externalMatches.map(m => `<a class="chip" target="_blank" rel="noopener" href="${escHtml(m.olsUrl)}">${escHtml(m.relation)}: ${escHtml(m.curie)} (${escHtml(m.label)}) ↗</a>`).join("")}
+          </div>
+        </div>` : ""}
         <div class="insp-section">
           <details open>
             <summary>${t("Turtle (.ttl) Source", "Zdrojový kód Turtle (.ttl)")}</summary>

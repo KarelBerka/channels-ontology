@@ -318,3 +318,21 @@ WHERE {
   FILTER (lang(?roleLabel) = "en")
 }
 ORDER BY DESC(?isBio) ?ccdId ?occLabel
+
+
+# --- QUERY: CQ14 | Biological Ontology Crosswalk & Void-vs-Protein Anti-Conflation Audit ---
+PREFIX cdbo: <https://w3id.org/channelsdb/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?cdboTerm ?label ?matchPred ?extTerm ?isVoidSpace
+WHERE {
+  VALUES ?matchPred { skos:exactMatch skos:closeMatch skos:broadMatch skos:relatedMatch }
+  ?cdboTerm ?matchPred ?extTerm ;
+            rdfs:label ?label .
+  FILTER (STRSTARTS(STR(?cdboTerm), "https://w3id.org/channelsdb/ontology/"))
+  FILTER (!STRSTARTS(STR(?extTerm), "https://w3id.org/channelsdb/ontology/"))
+  FILTER (lang(?label) = "en")
+  BIND (EXISTS { ?cdboTerm rdfs:subClassOf* cdbo:CDBO_0000001 } AS ?isVoidSpace)
+}
+ORDER BY DESC(?isVoidSpace) ?matchPred ?cdboTerm ?extTerm

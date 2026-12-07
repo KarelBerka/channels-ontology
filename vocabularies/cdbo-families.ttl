@@ -94,7 +94,8 @@ cdbo:CDBO_0001100 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000086 "10.1016/j.bbagen.2006.08.015"^^xsd:string ;
     rdfs:label "cytochrome P450 heme-access channel"@en , "přístupový kanál k hemu cytochromu P450"@cs ;
     skos:definition "An enzyme access tunnel connecting the buried heme active site of a cytochrome P450 monooxygenase to the exterior aqueous or membrane environment."@en ;
-    skos:definition "Enzymový přístupový tunel propojující zanořené aktivní místo s hemovým kofaktorem v cytochromu P450 s vnějším vodným nebo membránovým prostředím."@cs .
+    skos:definition "Enzymový přístupový tunel propojující zanořené aktivní místo s hemovým kofaktorem v cytochromu P450 s vnějším vodným nebo membránovým prostředím."@cs ;
+    skos:relatedMatch obo:GO_0004497 , obo:GO_0020037 .
 
 cdbo:CDBO_0001101 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001101" ;
@@ -322,7 +323,8 @@ cdbo:CDBO_0001200 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000086 "10.1016/j.jmb.2008.11.003"^^xsd:string ;
     rdfs:label "haloalkane dehalogenase access tunnel"@en , "přístupový tunel haloalkandehalogenáz"@cs ;
     skos:definition "An enzyme access tunnel connecting the buried nucleophilic catalytic triad cavity of an alpha/beta-hydrolase haloalkane dehalogenase to bulk solvent."@en ;
-    skos:definition "Enzymový přístupový tunel propojující zanořenou katalytickou triádu haloalkandehalogenáz na rozhraní alfa/beta-jádra a čepičkové domény s okolním rozpouštědlem."@cs .
+    skos:definition "Enzymový přístupový tunel propojující zanořenou katalytickou triádu haloalkandehalogenáz na rozhraní alfa/beta-jádra a čepičkové domény s okolním rozpouštědlem."@cs ;
+    skos:relatedMatch obo:GO_0018786 .
 
 cdbo:CDBO_0001201 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001201" ;
@@ -452,7 +454,8 @@ cdbo:CDBO_0001300 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "P-loop TVGYG selectivity filter; M1/M2 or S5/S6 bundle crossing"^^xsd:string ;
     rdfs:label "potassium channel central axial pore"@en , "centrální axiální pór draselného kanálu"@cs ;
     skos:definition "Homotetrameric or pseudo-tetrameric K+-selective transmembrane pore formed along the four-fold symmetry axis by P-loop selectivity filters (TVGYG) and inner-helix bundle gates (e.g., KcsA, Kv, Kir, BK)."@en ;
-    skos:definition "Tetramerní draslíkově selektivní transmembránový pór podél osy symetrie tvořený P-smyčkou (TVGYG) a křížením vnitřních šroubovic (např. KcsA, Kv)."@cs .
+    skos:definition "Tetramerní draslíkově selektivní transmembránový pór podél osy symetrie tvořený P-smyčkou (TVGYG) a křížením vnitřních šroubovic (např. KcsA, Kv)."@cs ;
+    skos:relatedMatch obo:GO_0008076 , obo:GO_0005267 .
 
 cdbo:CDBO_0001301 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001301" ;
@@ -466,7 +469,8 @@ cdbo:CDBO_0001301 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "4-domain S5-P-S6; DEKA or EEEE selectivity filter"^^xsd:string ;
     rdfs:label "voltage-gated Na+/Ca2+ channel central pore"@en , "centrální pór napěťově řízených Na+/Ca2+ kanálů"@cs ;
     skos:definition "Central ion-conducting pore of voltage-gated sodium or calcium channels assembled from four homologous repeats (or tetrameric NavAb/Bac) with DEKA/EEEE selectivity filters and central drug-binding vestibule."@en ;
-    skos:definition "Centrální vodivý pór napěťově řízených sodíkových či vápenatých kanálů se selektivitním filtrem DEKA/EEEE a centrálním vazebným vestibulem."@cs .
+    skos:definition "Centrální vodivý pór napěťově řízených sodíkových či vápenatých kanálů se selektivitním filtrem DEKA/EEEE a centrálním vazebným vestibulem."@cs ;
+    skos:relatedMatch obo:GO_0001518 , obo:GO_0005891 , obo:GO_0005248 , obo:GO_0005245 .
 
 cdbo:CDBO_0001302 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001302" ;
@@ -505,7 +509,8 @@ cdbo:CDBO_0001304 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "S5-P-S6; upper selectivity filter + lower S6 gate"^^xsd:string ;
     rdfs:label "TRP channel central axial pore"@en , "centrální axiální pór TRP kanálu"@cs ;
     skos:definition "Dual-gated tetrameric cation-conducting pore of Transient Receptor Potential (TRP) channels featuring an upper P-loop selectivity filter and a lower hydrophobic S6 gate."@en ;
-    skos:definition "Dvoubránový tetramerní kationtový pór TRP kanálů s horním selektivitním filtrem a dolní hydrofobní S6 branou."@cs .
+    skos:definition "Dvoubránový tetramerní kationtový pór TRP kanálů s horním selektivitním filtrem a dolní hydrofobní S6 branou."@cs ;
+    skos:relatedMatch obo:GO_0005262 .
 
 cdbo:CDBO_0001305 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001305" ;
@@ -519,7 +524,8 @@ cdbo:CDBO_0001305 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "5x M2 transmembrane helix ring"^^xsd:string ;
     rdfs:label "pentameric ligand-gated ion channel (Cys-loop) pore"@en , "pór pentamerního ligandem řízeného kanálu (Cys-loop)"@cs ;
     skos:definition "Five-fold axial pore of pentameric ligand-gated ion channels (nAChR, GABA_A, GlyR, 5-HT3) lined by five M2 helices across the transmembrane domain."@en ;
-    skos:definition "Pětičetný axiální pór pentamerních ligandem řízených iontových kanálů (nAChR, GABA_A, GlyR) ohraničený pěti transmembránovými šroubovicemi M2."@cs .
+    skos:definition "Pětičetný axiální pór pentamerních ligandem řízených iontových kanálů (nAChR, GABA_A, GlyR) ohraničený pěti transmembránovými šroubovicemi M2."@cs ;
+    skos:relatedMatch obo:GO_0015276 .
 
 cdbo:CDBO_0001306 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001306" ;
@@ -546,7 +552,8 @@ cdbo:CDBO_0001307 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "alpha-helices D/F/N; gating Glu"^^xsd:string ;
     rdfs:label "ClC double-barreled chloride channel pore"@en , "pór chloridového kanálu rodiny ClC"@cs ;
     skos:definition "Intra-subunit protopore of dimeric ClC chloride channels and Cl-/H+ antiporters, gated by a conserved glutamate sidechain within the antiparallel inverted-repeat fold."@en ;
-    skos:definition "Vnitropodjednotkový protopór dimerních chloridových kanálů a Cl-/H+ antiporterů rodiny ClC vrátkovaný konzervovaným glutamátem."@cs .
+    skos:definition "Vnitropodjednotkový protopór dimerních chloridových kanálů a Cl-/H+ antiporterů rodiny ClC vrátkovaný konzervovaným glutamátem."@cs ;
+    skos:relatedMatch obo:GO_0005254 .
 
 cdbo:CDBO_0001308 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001308" ;
@@ -559,7 +566,8 @@ cdbo:CDBO_0001308 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "3x TM2 helix bundle"^^xsd:string ;
     rdfs:label "P2X trimeric cation pore"@en , "trimerní kationtový pór P2X receptorů"@cs ;
     skos:definition "Three-fold axial transmembrane cation pore of ATP-gated trimeric P2X receptors lined by three TM2 helices."@en ;
-    skos:definition "Trojčetný transmembránový kationtový pór ATP-řízených receptorů P2X lemovaný třemi šroubovicemi TM2."@cs .
+    skos:definition "Trojčetný transmembránový kationtový pór ATP-řízených receptorů P2X lemovaný třemi šroubovicemi TM2."@cs ;
+    skos:relatedMatch obo:GO_0004931 .
 
 cdbo:CDBO_0001309 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001309" ;
@@ -573,7 +581,8 @@ cdbo:CDBO_0001309 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "TM1-TM6; dual re-entrant NPA half-helices; ar/R filter"^^xsd:string ;
     rdfs:label "aquaporin monomeric water/solute pore"@en , "monomerní vodní/solutový pór akvaporinů"@cs ;
     skos:definition "Intra-subunit transmembrane hourglass pore of aquaporins and aquaglyceroporins bounded by six TM helices and two re-entrant NPA half-helices with an aromatic/arginine (ar/R) selectivity filter."@en ;
-    skos:definition "Vnitropodjednotkový pór ve tvaru přesýpacích hodin u akvaporinů a akvaglyceroporinů ohraničený šesti TM šroubovicemi, re-entrantními NPA motivy a ar/R selektivitním filtrem."@cs .
+    skos:definition "Vnitropodjednotkový pór ve tvaru přesýpacích hodin u akvaporinů a akvaglyceroporinů ohraničený šesti TM šroubovicemi, re-entrantními NPA motivy a ar/R selektivitním filtrem."@cs ;
+    skos:relatedMatch obo:GO_0015250 , obo:GO_0006833 .
 
 cdbo:CDBO_0001310 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001310" ;
@@ -660,7 +669,8 @@ cdbo:CDBO_0001404 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "TMD1/TMD2 transmembrane dimer interface"^^xsd:string ;
     rdfs:label "ABC transporter transmembrane translocation pathway"@en , "transmembránová translokační dráha ABC transportérů"@cs ;
     skos:definition "Central transmembrane substrate-translocation cavity and pathway at the TMD1/TMD2 interface of ATP-Binding Cassette (ABC, TCDB 3.A.1) importers and exporters (e.g., ABCB1/P-gp, ABCG2, ABCC)."@en ;
-    skos:definition "Centrální transmembránová translokační dráha na rozhraní domén TMD1/TMD2 u ABC transportérů (TCDB 3.A.1, např. ABCB1/P-gp, ABCG2)."@cs .
+    skos:definition "Centrální transmembránová translokační dráha na rozhraní domén TMD1/TMD2 u ABC transportérů (TCDB 3.A.1, např. ABCB1/P-gp, ABCG2)."@cs ;
+    skos:relatedMatch obo:GO_0043190 , obo:GO_0140359 , obo:GO_0015562 .
 
 cdbo:CDBO_0001405 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001405" ;
@@ -705,7 +715,8 @@ cdbo:CDBO_0001500 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "E-helix His64(E7); B/E-helix gate"^^xsd:string ;
     rdfs:label "globin distal histidine-gate ligand tunnel"@en , "globinový tunel přes distální histidinovou bránu"@cs ;
     skos:definition "Short direct gas-access tunnel in myoglobin and hemoglobin connecting the distal heme pocket to bulk solvent via rotation of the distal histidine His(E7) gate."@en ;
-    skos:definition "Krátký přímý tunel v myoglobinu a hemoglobinu propojující distální hemovou kapsu s rozpouštědlem přes rotaci distálního histidinu His(E7)."@cs .
+    skos:definition "Krátký přímý tunel v myoglobinu a hemoglobinu propojující distální hemovou kapsu s rozpouštědlem přes rotaci distálního histidinu His(E7)."@cs ;
+    skos:relatedMatch obo:GO_0005344 , obo:GO_0020037 .
 
 cdbo:CDBO_0001501 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001501" ;
@@ -731,7 +742,8 @@ cdbo:CDBO_0001502 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "Asp132 to Glu286 polar water-wire corridor"^^xsd:string ;
     rdfs:label "cytochrome c oxidase D-pathway"@en , "protonová D-dráha cytochrom c oxidázy"@cs ;
     skos:definition "Canonical proton-uptake pathway in heme-copper cytochrome c oxidases extending from the conserved Asp(D132) entrance on the N-side through ordered water molecules to Glu(E286) near the binuclear center."@en ;
-    skos:definition "Kanonická protonová dráha cytochrom c oxidázy vedoucí od konzervovaného Asp132 přes řetězec molekul vody ke Glu286 u binukleárního centra."@cs .
+    skos:definition "Kanonická protonová dráha cytochrom c oxidázy vedoucí od konzervovaného Asp132 přes řetězec molekul vody ke Glu286 u binukleárního centra."@cs ;
+    skos:relatedMatch obo:GO_0004129 , obo:GO_1902600 .
 
 cdbo:CDBO_0001503 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001503" ;
@@ -744,7 +756,8 @@ cdbo:CDBO_0001503 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "Glu101(II)-Lys362-Tyr288 corridor"^^xsd:string ;
     rdfs:label "cytochrome c oxidase K-pathway"@en , "protonová K-dráha cytochrom c oxidázy"@cs ;
     skos:definition "Canonical proton-uptake pathway in cytochrome c oxidases named after conserved Lys362, delivering chemical protons from the N-side toward the heme a3/CuB binuclear center."@en ;
-    skos:definition "Kanonická protonová dráha cytochrom c oxidázy pojmenovaná podle konzervovaného Lys362, dodávající protony k binukleárnímu centru."@cs .
+    skos:definition "Kanonická protonová dráha cytochrom c oxidázy pojmenovaná podle konzervovaného Lys362, dodávající protony k binukleárnímu centru."@cs ;
+    skos:relatedMatch obo:GO_0004129 , obo:GO_1902600 .
 
 cdbo:CDBO_0001504 a owl:Class , skos:Concept ;
     oboInOwl:id "CDBO:0001504" ;
@@ -757,4 +770,5 @@ cdbo:CDBO_0001504 a owl:Class , skos:Concept ;
     cdbo:CDBO_2000085 "TM-core hydrophobic O2 channel to heme a3/CuB"^^xsd:string ;
     rdfs:label "cytochrome c oxidase hydrophobic O2 tunnel"@en , "hydrofobní O2 tunel cytochrom c oxidázy"@cs ;
     skos:definition "Membrane-core hydrophobic gas tunnel guiding molecular oxygen (O2) from the lipid bilayer interior directly to the heme a3/CuB catalytic reduction site."@en ;
-    skos:definition "Hydrofobní plynový tunel vedoucí molekulární kyslík (O2) z nitra lipidové membrány přímo k hemu a3 a měděnému centru CuB."@cs .
+    skos:definition "Hydrofobní plynový tunel vedoucí molekulární kyslík (O2) z nitra lipidové membrány přímo k hemu a3 a měděnému centru CuB."@cs ;
+    skos:relatedMatch obo:GO_0004129 , obo:GO_1902600 , obo:GO_0015669 .

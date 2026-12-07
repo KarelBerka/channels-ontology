@@ -108,8 +108,27 @@ Všechna externí IRI byla ověřena proti **EMBL-EBI OLS v4**:
 | **IAO** | `IAO:0000030` (information content entity), `IAO:0000109` (measurement datum), `IAO:0000136` (is about) | Oddělení výpočetních záznamů a kanonických identit od fyzikálních kanálů |
 | **GO** | `GO:0005576` (extracellular region), `GO:0005622` (intracellular anatomical structure), `GO:0016020` (membrane), `GO:0006810` (transport), `GO:0015267` (channel activity), `GO:0022857` (transmembrane transporter activity), `GO:0032991` (protein-containing complex), `GO:0034702` (monoatomic ion channel complex) | Biologický a buněčně-kompartmentový kontext |
 | **ChEBI** | `CHEBI:24431` (chemical entity), `CHEBI:33694` (biomacromolecule), `CHEBI:36080` (protein), `CHEBI:15377` (water) | Chemická identita biomakromolekul, vody a transportovaných ligandů |
-| **PATO** | `PATO:0000122` (length), `PATO:0002390` (radius), `PATO:0001591` (curvature), `PATO:0001884` (hydrophobicity), `PATO:0002193` (electric charge), `PATO:0000610` (open), `PATO:0000608` (closed) | Fyzikální a konformační kvality |
-| **UO** | `UO:0000019` (angstrom), `UO:0000150` (nanosecond) | Jednotky geometrických a dynamických měření |
+| **PATO** | `PATO:0000122` (length), `PATO:0002390` (radius), `PATO:0001591` (curvature), `PATO:0001884` (hydrophobicity), `PATO:0002186` (polarity), `PATO:0002193` (electric charge), `PATO:0000610` (open), `PATO:0001847` (constricted), `PATO:0000608` (closed), `PATO:0000970` (permeability), `PATO:0001334` (diameter) | Fyzikální a konformační kvality |
+| **SO** | `SO:0001104` (catalytic_residue), `SO:0001077` (transmembrane_polypeptide_region), `SO:0001117` (alpha_helix), `SO:0001111` (beta_strand) | Sekvenčně-strukturní anotace stěn a katalytických reziduí |
+| **CHEMINF** | `CHEMINF:000007` (canonical SMILES), `CHEMINF:000042` (molecular formula), `CHEMINF:000059` (InChIKey), `CHEMINF:000152` (TPSA), `CHEMINF:000244`/`245` (HBD/HBA), `CHEMINF:000251` (LogP), `CHEMINF:000254` (rotatable bonds), `CHEMINF:000268` (formal charge), `CHEMINF:000300` (heavy atom count) | Cheminformatické deskriptory a identifikátory ligandů |
+| **EDAM** | `EDAM:data_3021` (UniProt), `EDAM:data_1127` (PDB ID), `EDAM:data_1008` (chain ID), `EDAM:data_1138` (Pfam), `EDAM:data_2614` (TCDB), `EDAM:data_2326` (DrugBank), `EDAM:data_2646` (ChEMBL), `EDAM:data_2956` (SSE), `EDAM:data_2991` (protein geometry), `EDAM:operation_2476` (MD), `EDAM:operation_0478` (docking), `EDAM:topic_3534` (binding sites) | Bioinformatické identifikátory, data a výpočetní operace |
+| **UO** | `UO:0000019` (angstrom), `UO:0000150` (nanosecond), `UO:0000221` (dalton) | Jednotky geometrických, dynamických a hmotnostních měření |
+
+### 5.1 Bezpečné mapování na biologické ontologie & past záměny kanálu s proteinem (*SSSOM Anti-Conflation Rules*)
+
+Kompletní strojově čitelný crosswalk je uložen ve formátu OBO/ELIXIR **SSSOM** v [`mappings/cdbo_bio_crosswalk.sssom.tsv`](mappings/cdbo_bio_crosswalk.sssom.tsv) a jeho neporušenost automaticky hlídá validační funkce `check_bio_mapping_conflation()` v `validate_ontology.py`.
+
+V biologických ontologiích dochází u slov *channel* / *pore* / *tunnel* ke systematickým **falešným shodám (false friends)** mezi **hmotnými proteiny (`BFO:0000040`)** či **molekulárními funkcemi (`GO:MF`)** a samotným **prázdným prostorem (`BFO:0000029`)**. Proto v CDBO platí přísné pravidlo: **žádný potomek `CDBO:0000001` (*Biomacromolecular Void Space*) nesmí mít `skos:exactMatch`, `skos:closeMatch` ani `owl:equivalentClass` na proteinové či funkční termíny GO/ChEBI/SO/PR — povolen je výhradně `skos:relatedMatch`**:
+
+| Past / externí termín | Ontologie & skutečná BFO kategorie | Chybné mapování (ZAKÁZÁNO) | Správné bezpečné mapování v CDBO |
+| :--- | :--- | :--- | :--- |
+| `GO:0170013` (*channel complex*) | GO CC (`BFO:0000040` proteinový komplex) | `exactMatch`/`closeMatch` s `CDBO:0000010` | `CDBO:0000010 skos:relatedMatch GO:0170013` |
+| `GO:0034702` (*monoatomic ion channel complex*) | GO CC (`BFO:0000040` proteinový komplex) | `exactMatch`/`closeMatch` s `CDBO:0000032` | `CDBO:0000032 skos:relatedMatch GO:0034702` |
+| `GO:0046930` (*pore complex*) | GO CC (`BFO:0000040` proteinový komplex) | `exactMatch`/`closeMatch` s `CDBO:0000030` | `CDBO:0000030 skos:relatedMatch GO:0046930` |
+| `GO:0015267` (*channel activity*), `GO:0015250`, `GO:0015288` | GO MF (`BFO:0000015` molekulární funkce) | `exactMatch`/`closeMatch` s kanálem/pórem | Výhradně `skos:relatedMatch` |
+| `GO:0022625`, `GO:0071256`, `GO:0043190`, `GO:0005832`, `GO:0000502` | GO CC (`BFO:0000040` ribozom / translokon / ABC / chaperonin / proteazom) | `exactMatch`/`closeMatch` s tunelem či pórem | Výhradně `skos:relatedMatch` |
+| `CHEBI:52214` (*ligand*) | ChEBI role v koordinační chemii kovů | Záměna za organický proteinový ligand | Nepoužito pro proteinové ligandy (`CHEBI:24431` / `drug` / `cofactor` / `metabolite`) |
+| `VariO:0116` (*protein cavity formation*) | VariO proces vzniku mutací | Záměna za statickou dutinu `CDBO:0000005` | Nepoužito (jde o mutační variaci, nikoli o prostor) |
 
 ---
 

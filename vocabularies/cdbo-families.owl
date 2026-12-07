@@ -8,73 +8,38 @@
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001402">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001111">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001402</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <skos:notation>Transp-Elevator</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transp-Elevator</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.23</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mobile transport domain vs trimerization/scaffold domain</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">elevator-mechanism translocation pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">translokační dráha výtahového mechanismu (elevator)</rdfs:label>
-    <skos:definition xml:lang="en">Transmembrane substrate translocation pathway formed along the sliding interface between a vertically translating transport domain and a rigid scaffold/trimerization domain (e.g., EAAT/GltPh, Na+/H+ antiporters).</skos:definition>
-    <skos:definition xml:lang="cs">Translokační dráha na rozhraní vertikálně se posouvající transportní domény a pevné nosné domény (např. glutamátové transportéry EAAT/GltPh).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001105">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001105</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <oboInOwl:id>CDBO:0001111</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2c</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2c</cdbo:CDBO_2000087>
+    <skos:notation>3</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; G-helix; I-helix</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-helix; G-helix; F-G hinge</cdbo:CDBO_2000085>
     <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2c</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2c</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch located between the B-C loop, G-helix, and I-helix, frequently acting as a major cytosolic access/egress route in mammalian CYPs.</skos:definition>
-    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 mezi B-C smyčkou, G-šroubovicí a I-šroubovicí, častá u savčích izoforem směřujících k cytosolu.</skos:definition>
+    <rdfs:label xml:lang="en">CYP channel 3</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 3</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 tunnel passing between the F-helix and G-helix hinge motif.</skos:definition>
+    <skos:definition xml:lang="cs">Tunel cytochromů P450 procházející mezi šroubovicemi F a G.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001108">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001302">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001108</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000022"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2f</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2f</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; F'-G' helices; beta5-sheet</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2f</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2f</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch exiting between the F-G loop (F'-G' helices) and the beta5-sheet, adjacent to channel 2a and often facing the membrane interface.</skos:definition>
-    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 vystupující mezi F-G smyčkou a beta5-listem v sousedství kanálu 2a, často orientovaná k membránovému rozhraní.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001310">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001310</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000031"/>
+    <oboInOwl:id>CDBO:0001302</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000023"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>AQP-CentralPore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AQP-CentralPore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00230</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.8</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x TM2/TM5 inter-protomer axis</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">aquaporin tetrameric central pore</rdfs:label>
-    <rdfs:label xml:lang="cs">tetramerní centrální pór akvaporinů</rdfs:label>
-    <skos:definition xml:lang="en">Hydrophobic central axial pore located along the four-fold symmetry axis between the four protomers of an aquaporin homotetramer, implicated in gas (CO2/O2) or regulated ion permeation.</skos:definition>
-    <skos:definition xml:lang="cs">Hydrofobní centrální pór podél čtyřčetné osy symetrie mezi čtyřmi protomery tetrameru akvaporinů.</skos:definition>
+    <skos:notation>IC-Fenestration</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IC-Fenestration</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S5-S6 inter-domain membrane interface</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">ion channel lateral membrane fenestration</rdfs:label>
+    <rdfs:label xml:lang="cs">laterální membránová fenestrace iontového kanálu</rdfs:label>
+    <skos:definition xml:lang="en">Lateral lipid-facing tunnel connecting the central pore vestibule of Nav, Cav, or K2P channels to the membrane hydrocarbon core, providing a lipophilic access route for local anesthetics and antiarrhythmic blockers.</skos:definition>
+    <skos:definition xml:lang="cs">Laterální tunel spojující centrální vestibul Nav, Cav nebo K2P kanálů s hydrofobním jádrem membrány, kudy pronikají lipofilní blokátory a lokální anestetika.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001406">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -93,39 +58,23 @@
     <skos:definition xml:lang="en">Evolutionarily repurposed ATP-gated anion-conducting transmembrane pore of CFTR (ABCC7), derived from an ABC exporter fold but acting as a continuous chloride channel.</skos:definition>
     <skos:definition xml:lang="cs">ATP-řízený aniontový transmembránový pór proteinu CFTR (ABCC7), evolučně odvozený ze struktury ABC exportéru, fungující jako chloridový kanál.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001207">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001502">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001207</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p2c</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2c</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; minor slot branch</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD slot tunnel branch p2c</rdfs:label>
-    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2c)</rdfs:label>
-    <skos:definition xml:lang="en">Minor restricted branch of the HLD p2 slot tunnel group.</skos:definition>
-    <skos:definition xml:lang="cs">Méně častá úzká větev štěrbinového tunelu p2 haloalkandehalogenáz.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001205">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001205</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p2a</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2a</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; primary slot branch</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD slot tunnel branch p2a</rdfs:label>
-    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2a)</rdfs:label>
-    <skos:definition xml:lang="en">First distinct branch of the HLD p2 slot tunnel.</skos:definition>
-    <skos:definition xml:lang="cs">První větev štěrbinového tunelu p2 haloalkandehalogenáz.</skos:definition>
+    <oboInOwl:id>CDBO:0001502</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000017"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <skos:notation>COX-D-Path</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-D-Path</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Asp132 to Glu286 polar water-wire corridor</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">cytochrome c oxidase D-pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">protonová D-dráha cytochrom c oxidázy</rdfs:label>
+    <skos:definition xml:lang="en">Canonical proton-uptake pathway in heme-copper cytochrome c oxidases extending from the conserved Asp(D132) entrance on the N-side through ordered water molecules to Glu(E286) near the binuclear center.</skos:definition>
+    <skos:definition xml:lang="cs">Kanonická protonová dráha cytochrom c oxidázy vedoucí od konzervovaného Asp132 přes řetězec molekul vody ke Glu286 u binukleárního centra.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0004129"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_1902600"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru">
     <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
@@ -139,153 +88,23 @@
     <skos:definition xml:lang="cs">Standardizovaná nomenklatura přístupových, výstupních a rozpouštědlových kanálů cytochromů P450 (1, 2a-2g, 2ac, 3, 4, 5, S, W) definovaná podle prvků sekundární struktury (Cojocaru et al. 2007).</skos:definition>
     <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001302">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001200">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001302</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000023"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>IC-Fenestration</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IC-Fenestration</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S5-S6 inter-domain membrane interface</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">ion channel lateral membrane fenestration</rdfs:label>
-    <rdfs:label xml:lang="cs">laterální membránová fenestrace iontového kanálu</rdfs:label>
-    <skos:definition xml:lang="en">Lateral lipid-facing tunnel connecting the central pore vestibule of Nav, Cav, or K2P channels to the membrane hydrocarbon core, providing a lipophilic access route for local anesthetics and antiarrhythmic blockers.</skos:definition>
-    <skos:definition xml:lang="cs">Laterální tunel spojující centrální vestibul Nav, Cav nebo K2P kanálů s hydrofobním jádrem membrány, kudy pronikají lipofilní blokátory a lokální anestetika.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001106">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001106</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2d</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2d</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">N-terminus; A-helix</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2d</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2d</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 peripheral channel 2 branch exiting between the N-terminal segment and A-helix.</skos:definition>
-    <skos:definition xml:lang="cs">Periferní větev kanálu 2 cytochromů P450 vystupující mezi N-koncem a A-šroubovicí.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001110">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001110</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2g</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2g</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; peripheral helices</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2g</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2g</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel 2 sub-branch split from the B-C loop peripheral region.</skos:definition>
-    <skos:definition xml:lang="cs">Vedlejší větev kanálu 2 cytochromů P450 v periferní oblasti B-C smyčky.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001107">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001107</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2e</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2e</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2e</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2e</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch passing directly through an opening within the B-C loop.</skos:definition>
-    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 procházející přímo otvorem v B-C smyčce.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001115">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001115</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000015"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000024"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>W</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">W</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lower B-C loop; C-helix; heme propionate</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP water channel (W)</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP vodní kanál (W)</rdfs:label>
-    <skos:definition xml:lang="en">Canonical cytochrome P450 water channel located near the lower B-C loop, C-helix, and heme propionate moieties, mediating rapid water exchange with the active site.</skos:definition>
-    <skos:definition xml:lang="cs">Kanonický vodní kanál cytochromů P450 u spodní části B-C smyčky, C-šroubovice a propionátů hemu.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001206">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001206</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
+    <oboInOwl:id>CDBO:0001200</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000012"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p2b</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2b</cdbo:CDBO_2000087>
+    <skos:notation>HLD</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HLD</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; secondary slot branch</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alpha/beta-hydrolase core domain; helical cap domain</cdbo:CDBO_2000085>
     <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD slot tunnel branch p2b</rdfs:label>
-    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2b)</rdfs:label>
-    <skos:definition xml:lang="en">Second distinct branch sharing the initial slot region with p2a before diverging to a separate surface exit.</skos:definition>
-    <skos:definition xml:lang="cs">Druhá větev štěrbinového tunelu p2 sdílející počáteční úsek s p2a.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001103">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001103</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000022"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2a</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2a</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; B-C loop; beta1-sheet</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2a</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2a</rdfs:label>
-    <skos:definition xml:lang="en">Prominent cytochrome P450 substrate access tunnel exiting between the F-G loop (or F'-G' helices), B-C loop, and beta1-sheet, typically opening toward the membrane-water interface in microsomal CYPs.</skos:definition>
-    <skos:definition xml:lang="cs">Hlavní přístupový tunel cytochromů P450 vystupující mezi F-G smyčkou, B-C smyčkou a beta1-listem, u mikrozomálních CYP směřující na rozhraní membrány.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001306">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001306</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000026"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>IC-SidePortal</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IC-SidePortal</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.9</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cytoplasmic MA/M3-M4 lateral window</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">intracellular ion-channel side portal</rdfs:label>
-    <rdfs:label xml:lang="cs">intracelulární boční portál iontového kanálu</rdfs:label>
-    <skos:definition xml:lang="en">Lateral cytoplasmic portal (e.g., MA-helix side portals in 5-HT3/nAChR or intracellular windows in P2X/Kir) connecting the axial pore vestibule to the cytoplasm and gating ion conductance.</skos:definition>
-    <skos:definition xml:lang="cs">Laterální cytoplazmatický portál (např. okna mezi MA šroubovicemi u Cys-loop či P2X kanálů) propojující axiální pór s cytoplazmou.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_other_enzymes">
-    <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdfs:label xml:lang="en">Benchmark Enzyme Gas &amp; Proton Channel Nomenclature</rdfs:label>
-    <rdfs:label xml:lang="cs">Nomenklatura plynových a protonových kanálů vybraných enzymů</rdfs:label>
-    <skos:prefLabel xml:lang="en">Globin &amp; COX Channel Nomenclature</skos:prefLabel>
-    <skos:definition xml:lang="en">Curated nomenclature for canonical gas and proton-delivery tunnels in benchmark respiratory and bioenergetic enzymes (globins and cytochrome c oxidase).</skos:definition>
-    <skos:definition xml:lang="cs">Kurátorovaná nomenklatura kanonických plynových a protonových tunelů v modelových respiračních a bioenergetických enzymech (globiny a cytochrom c oxidáza).</skos:definition>
-    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001500"/>
-    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001502"/>
+    <rdfs:label xml:lang="en">haloalkane dehalogenase access tunnel</rdfs:label>
+    <rdfs:label xml:lang="cs">přístupový tunel haloalkandehalogenáz</rdfs:label>
+    <skos:definition xml:lang="en">An enzyme access tunnel connecting the buried nucleophilic catalytic triad cavity of an alpha/beta-hydrolase haloalkane dehalogenase to bulk solvent.</skos:definition>
+    <skos:definition xml:lang="cs">Enzymový přístupový tunel propojující zanořenou katalytickou triádu haloalkandehalogenáz na rozhraní alfa/beta-jádra a čepičkové domény s okolním rozpouštědlem.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0018786"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001400">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -304,174 +123,6 @@
     <skos:definition xml:lang="en">Central transmembrane translocation pathway between the pseudo-symmetrical 6-TM N- and C-terminal helix bundles of Major Facilitator Superfamily (MFS, TCDB 2.A.1) transporters alternating via a rocker-switch mechanism (e.g., GLUT1, LacY).</skos:definition>
     <skos:definition xml:lang="cs">Centrální translokační dráha na rozhraní N- a C-koncového 6-TM svazku transportérů nadrodiny MFS (TCDB 2.A.1) pracujících rocker-switch mechanismem (např. GLUT1, LacY).</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001501">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001501</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <skos:notation>Globin-XePath</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Globin-XePath</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00042</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Xe1-Xe4 internal cavities; G/H-helix core</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">globin xenon-cavity gas migration pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">globinová migrační cesta přes xenonové dutiny</rdfs:label>
-    <skos:definition xml:lang="en">Internal hydrophobic gas-migration tunnel network traversing the Xe1-Xe4 packing cavities inside globins for O2/CO/NO storage and secondary escape.</skos:definition>
-    <skos:definition xml:lang="cs">Vnitřní hydrofobní síť tunelů procházející xenonovými dutinami Xe1-Xe4 v globinech pro migraci a uchování plynů.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001305">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001305</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>pLGIC-Pore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pLGIC-Pore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF02932</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.9</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x M2 transmembrane helix ring</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">pentameric ligand-gated ion channel (Cys-loop) pore</rdfs:label>
-    <rdfs:label xml:lang="cs">pór pentamerního ligandem řízeného kanálu (Cys-loop)</rdfs:label>
-    <skos:definition xml:lang="en">Five-fold axial pore of pentameric ligand-gated ion channels (nAChR, GABA_A, GlyR, 5-HT3) lined by five M2 helices across the transmembrane domain.</skos:definition>
-    <skos:definition xml:lang="cs">Pětičetný axiální pór pentamerních ligandem řízených iontových kanálů (nAChR, GABA_A, GlyR) ohraničený pěti transmembránovými šroubovicemi M2.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001401">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001401</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <skos:notation>LeuT-RockingBundle</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LeuT-RockingBundle</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00209</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.22</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM1/TM2/TM6/TM7 core bundle vs TM3/TM4/TM8/TM9 scaffold</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">LeuT-fold rocking-bundle translocation pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">translokační dráha typu LeuT (rocking-bundle)</rdfs:label>
-    <skos:definition xml:lang="en">Translocation pathway of LeuT-fold neurotransmitter/amino-acid symporters (NSS/SLC6, TCDB 2.A.22) gated by rocking movements of the unwound TM1/TM6 core bundle against the scaffold domain.</skos:definition>
-    <skos:definition xml:lang="cs">Translokační dráha transportérů se sbalením typu LeuT (např. SLC6/NSS, TCDB 2.A.22) řízená pohybem jádrového svazku TM1/TM2/TM6/TM7 vůči nosné doméně.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001500">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001500</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <skos:notation>Globin-HisGate</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Globin-HisGate</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00042</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E-helix His64(E7); B/E-helix gate</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">globin distal histidine-gate ligand tunnel</rdfs:label>
-    <rdfs:label xml:lang="cs">globinový tunel přes distální histidinovou bránu</rdfs:label>
-    <skos:definition xml:lang="en">Short direct gas-access tunnel in myoglobin and hemoglobin connecting the distal heme pocket to bulk solvent via rotation of the distal histidine His(E7) gate.</skos:definition>
-    <skos:definition xml:lang="cs">Krátký přímý tunel v myoglobinu a hemoglobinu propojující distální hemovou kapsu s rozpouštědlem přes rotaci distálního histidinu His(E7).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001202">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001202</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001201"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p1a</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p1a</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap domain upper loop; alpha4-helix</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD main tunnel branch p1a</rdfs:label>
-    <rdfs:label xml:lang="cs">větev hlavního tunelu HLD (p1a)</rdfs:label>
-    <skos:definition xml:lang="en">Sub-branch of the HLD p1 main tunnel exiting near the upper cap-domain loop and alpha4-helix.</skos:definition>
-    <skos:definition xml:lang="cs">Podvětev hlavního tunelu p1 haloalkandehalogenáz vystupující při horní smyčce čepičkové domény.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001104">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001104</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2b</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2b</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; beta1-sheet; beta3-sheet</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2b</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2b</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch exiting between the B-C loop and the beta1/beta3-sheet region.</skos:definition>
-    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 vystupující mezi B-C smyčkou a beta1/beta3-listy.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001201">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001201</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001200"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p1</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p1</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alpha/beta-core; cap domain alpha4-alpha5</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD main tunnel (p1)</rdfs:label>
-    <rdfs:label xml:lang="cs">hlavní tunel HLD (p1)</rdfs:label>
-    <skos:definition xml:lang="en">Primary, widest access and egress tunnel of haloalkane dehalogenases (e.g., LinB, DhaA, DhlA) connecting the buried catalytic triad to bulk solvent across the cap-core interface.</skos:definition>
-    <skos:definition xml:lang="cs">Primární a nejširší přístupový a výstupní tunel haloalkandehalogenáz (např. LinB, DhaA, DhlA) propojující aktivní místo s rozpouštědlem.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001208">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001208</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001200"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>p3</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p3</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core lateral interface; de novo engineered site</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">HLD auxiliary tunnel (p3)</rdfs:label>
-    <rdfs:label xml:lang="cs">pomocný tunel HLD (p3)</rdfs:label>
-    <skos:definition xml:lang="en">Restricted or transient auxiliary tunnel in haloalkane dehalogenases, classically closed in wild-type LinB/DhaA and targeted by de novo tunnel-opening mutagenesis when p1 is blocked.</skos:definition>
-    <skos:definition xml:lang="cs">Úzký či tranzientní pomocný tunel haloalkandehalogenáz, u divokého typu zpravidla uzavřený a cíleně otevíraný při proteinovém inženýrství (např. při blokaci p1).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001403">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001403</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <skos:notation>DMT-Pathway</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DMT-Pathway</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00892</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.7</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10-TM inverted-repeat bundle</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">DMT / SLC35 antiporter translocation pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">translokační dráha transportérů DMT / SLC35</rdfs:label>
-    <skos:definition xml:lang="en">Alternating-access translocation pathway within Drug/Metabolite Transporter (DMT, TCDB 2.A.7, SLC35 nucleotide-sugar transporters) 10-TM inverted-repeat folds.</skos:definition>
-    <skos:definition xml:lang="cs">Translokační dráha v 10-TM struktuře transportérů rodiny DMT / SLC35 (TCDB 2.A.7).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001109">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001109</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2ac</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2ac</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; F-G loop; G-helix</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2ac</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 2ac</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 intermediate channel located between channels 2a and 2c, bounded by the B-C loop and the F-G loop / G-helix.</skos:definition>
-    <skos:definition xml:lang="cs">Přechodný kanál cytochromů P450 mezi kanály 2a a 2c ohraničený B-C smyčkou a F-G oblastí.</skos:definition>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/families">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <owl:imports rdf:resource="https://w3id.org/channelsdb/ontology"/>
@@ -485,22 +136,56 @@
     <dcterms:creator>ChannelsDB / MOLE Development Team</dcterms:creator>
     <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001112">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001405">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001112</oboInOwl:id>
+    <oboInOwl:id>CDBO:0001405</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000021"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <skos:notation>ABC-LateralPortal</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ABC-LateralPortal</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00664</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM4/TM6 and TM10/TM12 inner-leaflet gate</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">ABC exporter lateral membrane entry portal</rdfs:label>
+    <rdfs:label xml:lang="cs">laterální membránový vstupní portál ABC transportérů</rdfs:label>
+    <skos:definition xml:lang="en">Lateral membrane-core tunnel opening from the central drug-binding cavity of an ABC exporter (e.g., P-glycoprotein/ABCB1) into the inner leaflet of the lipid bilayer for hydrophobic drug recruitment.</skos:definition>
+    <skos:definition xml:lang="cs">Laterální tunel otevírající se z centrální vazebné dutiny ABC exportéru (např. P-glykoproteinu) do vnitřní vrstvy lipidové dvojvrstvy pro příjem hydrofobních léčiv.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001101</oboInOwl:id>
     <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>4</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</cdbo:CDBO_2000087>
+    <skos:notation>1</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; F'-G' helices</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-helix; H-helix; B-C loop; beta-domain</cdbo:CDBO_2000085>
     <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 4</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 4</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 tunnel passing directly through the F-G loop / F'-G' helical cap region.</skos:definition>
-    <skos:definition xml:lang="cs">Tunel cytochromů P450 procházející oblastí F-G smyčky a šroubovic F'-G'.</skos:definition>
+    <rdfs:label xml:lang="en">CYP channel 1</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 1</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel exiting between the beta-sheet domain and the C/H-helix / B-C loop region on the side opposite the F-G loop.</skos:definition>
+    <skos:definition xml:lang="cs">Kanál cytochromu P450 vystupující mezi beta-doménou a oblastí šroubovic C/H a B-C smyčky.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001308">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001308</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>P2X-Pore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P2X-Pore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.7</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x TM2 helix bundle</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">P2X trimeric cation pore</rdfs:label>
+    <rdfs:label xml:lang="cs">trimerní kationtový pór P2X receptorů</rdfs:label>
+    <skos:definition xml:lang="en">Three-fold axial transmembrane cation pore of ATP-gated trimeric P2X receptors lined by three TM2 helices.</skos:definition>
+    <skos:definition xml:lang="cs">Trojčetný transmembránový kationtový pór ATP-řízených receptorů P2X lemovaný třemi šroubovicemi TM2.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0004931"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001307">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -518,53 +203,26 @@
     <rdfs:label xml:lang="cs">pór chloridového kanálu rodiny ClC</rdfs:label>
     <skos:definition xml:lang="en">Intra-subunit protopore of dimeric ClC chloride channels and Cl-/H+ antiporters, gated by a conserved glutamate sidechain within the antiparallel inverted-repeat fold.</skos:definition>
     <skos:definition xml:lang="cs">Vnitropodjednotkový protopór dimerních chloridových kanálů a Cl-/H+ antiporterů rodiny ClC vrátkovaný konzervovaným glutamátem.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005254"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001301">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001309">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001301</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <oboInOwl:id>CDBO:0001309</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000033"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>Nav/Cav-Pore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nav/Cav-Pore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00520</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4-domain S5-P-S6; DEKA or EEEE selectivity filter</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">voltage-gated Na+/Ca2+ channel central pore</rdfs:label>
-    <rdfs:label xml:lang="cs">centrální pór napěťově řízených Na+/Ca2+ kanálů</rdfs:label>
-    <skos:definition xml:lang="en">Central ion-conducting pore of voltage-gated sodium or calcium channels assembled from four homologous repeats (or tetrameric NavAb/Bac) with DEKA/EEEE selectivity filters and central drug-binding vestibule.</skos:definition>
-    <skos:definition xml:lang="cs">Centrální vodivý pór napěťově řízených sodíkových či vápenatých kanálů se selektivitním filtrem DEKA/EEEE a centrálním vazebným vestibulem.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels">
-    <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdfs:label xml:lang="en">Ion Channel &amp; Aquaporin Pore Nomenclature</rdfs:label>
-    <rdfs:label xml:lang="cs">Nomenklatura pórů iontových kanálů a akvaporinů</rdfs:label>
-    <skos:prefLabel xml:lang="en">Ion &amp; Water Channel Nomenclature</skos:prefLabel>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1; 1.A.4; 1.A.7; 1.A.8; 1.A.9; 2.A.49</cdbo:CDBO_2000084>
-    <skos:definition xml:lang="en">Structural classification of axial conducting pores, selectivity filters, lateral membrane fenestrations, voltage-sensing omega pores, intracellular side portals, and monomeric/tetrameric aquaporin pores.</skos:definition>
-    <skos:definition xml:lang="cs">Strukturní klasifikace centrálních vodivých pórů, laterálních fenestrací, omega pórů napěťových senzorů, intracelulárních bočních portálů a pórů akvaporinů.</skos:definition>
-    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001300"/>
-    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001301"/>
-    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001309"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001300">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001300</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>K-Pore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">K-Pore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF07885</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P-loop TVGYG selectivity filter; M1/M2 or S5/S6 bundle crossing</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">potassium channel central axial pore</rdfs:label>
-    <rdfs:label xml:lang="cs">centrální axiální pór draselného kanálu</rdfs:label>
-    <skos:definition xml:lang="en">Homotetrameric or pseudo-tetrameric K+-selective transmembrane pore formed along the four-fold symmetry axis by P-loop selectivity filters (TVGYG) and inner-helix bundle gates (e.g., KcsA, Kv, Kir, BK).</skos:definition>
-    <skos:definition xml:lang="cs">Tetramerní draslíkově selektivní transmembránový pór podél osy symetrie tvořený P-smyčkou (TVGYG) a křížením vnitřních šroubovic (např. KcsA, Kv).</skos:definition>
+    <skos:notation>AQP-MonoPore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AQP-MonoPore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00230</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.8</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM1-TM6; dual re-entrant NPA half-helices; ar/R filter</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">aquaporin monomeric water/solute pore</rdfs:label>
+    <rdfs:label xml:lang="cs">monomerní vodní/solutový pór akvaporinů</rdfs:label>
+    <skos:definition xml:lang="en">Intra-subunit transmembrane hourglass pore of aquaporins and aquaglyceroporins bounded by six TM helices and two re-entrant NPA half-helices with an aromatic/arginine (ar/R) selectivity filter.</skos:definition>
+    <skos:definition xml:lang="cs">Vnitropodjednotkový pór ve tvaru přesýpacích hodin u akvaporinů a akvaglyceroporinů ohraničený šesti TM šroubovicemi, re-entrantními NPA motivy a ar/R selektivitním filtrem.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0015250"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0006833"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001114">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -585,154 +243,40 @@
     <skos:definition xml:lang="en">Canonical distal solvent tunnel of cytochrome P450 enzymes bounded by the E-helix, F-helix, I-helix, and beta4-sheet, regulating active-site hydration and proton/water delivery.</skos:definition>
     <skos:definition xml:lang="cs">Kanonický distální rozpouštědlový tunel cytochromů P450 mezi šroubovicemi E, F, I a beta4-listem regulující hydrataci aktivního místa.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001304">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001500">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001304</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>TRP-Pore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TRP-Pore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.4</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S5-P-S6; upper selectivity filter + lower S6 gate</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">TRP channel central axial pore</rdfs:label>
-    <rdfs:label xml:lang="cs">centrální axiální pór TRP kanálu</rdfs:label>
-    <skos:definition xml:lang="en">Dual-gated tetrameric cation-conducting pore of Transient Receptor Potential (TRP) channels featuring an upper P-loop selectivity filter and a lower hydrophobic S6 gate.</skos:definition>
-    <skos:definition xml:lang="cs">Dvoubránový tetramerní kationtový pór TRP kanálů s horním selektivitním filtrem a dolní hydrofobní S6 branou.</skos:definition>
+    <oboInOwl:id>CDBO:0001500</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <skos:notation>Globin-HisGate</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Globin-HisGate</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00042</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E-helix His64(E7); B/E-helix gate</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">globin distal histidine-gate ligand tunnel</rdfs:label>
+    <rdfs:label xml:lang="cs">globinový tunel přes distální histidinovou bránu</rdfs:label>
+    <skos:definition xml:lang="en">Short direct gas-access tunnel in myoglobin and hemoglobin connecting the distal heme pocket to bulk solvent via rotation of the distal histidine His(E7) gate.</skos:definition>
+    <skos:definition xml:lang="cs">Krátký přímý tunel v myoglobinu a hemoglobinu propojující distální hemovou kapsu s rozpouštědlem přes rotaci distálního histidinu His(E7).</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005344"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0020037"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001404">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001401">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001404</oboInOwl:id>
+    <oboInOwl:id>CDBO:0001401</oboInOwl:id>
     <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <skos:notation>ABC-TMD-Pathway</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ABC-TMD-Pathway</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00664</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TMD1/TMD2 transmembrane dimer interface</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">ABC transporter transmembrane translocation pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">transmembránová translokační dráha ABC transportérů</rdfs:label>
-    <skos:definition xml:lang="en">Central transmembrane substrate-translocation cavity and pathway at the TMD1/TMD2 interface of ATP-Binding Cassette (ABC, TCDB 3.A.1) importers and exporters (e.g., ABCB1/P-gp, ABCG2, ABCC).</skos:definition>
-    <skos:definition xml:lang="cs">Centrální transmembránová translokační dráha na rozhraní domén TMD1/TMD2 u ABC transportérů (TCDB 3.A.1, např. ABCB1/P-gp, ABCG2).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001308">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001308</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>P2X-Pore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P2X-Pore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.7</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x TM2 helix bundle</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">P2X trimeric cation pore</rdfs:label>
-    <rdfs:label xml:lang="cs">trimerní kationtový pór P2X receptorů</rdfs:label>
-    <skos:definition xml:lang="en">Three-fold axial transmembrane cation pore of ATP-gated trimeric P2X receptors lined by three TM2 helices.</skos:definition>
-    <skos:definition xml:lang="cs">Trojčetný transmembránový kationtový pór ATP-řízených receptorů P2X lemovaný třemi šroubovicemi TM2.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001100">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001100</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000012"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>CYP</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">distal heme pocket; B-C loop; F-G block; I-helix; beta-domain</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">cytochrome P450 heme-access channel</rdfs:label>
-    <rdfs:label xml:lang="cs">přístupový kanál k hemu cytochromu P450</rdfs:label>
-    <skos:definition xml:lang="en">An enzyme access tunnel connecting the buried heme active site of a cytochrome P450 monooxygenase to the exterior aqueous or membrane environment.</skos:definition>
-    <skos:definition xml:lang="cs">Enzymový přístupový tunel propojující zanořené aktivní místo s hemovým kofaktorem v cytochromu P450 s vnějším vodným nebo membránovým prostředím.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001303">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001303</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>VSD-OmegaPore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VSD-OmegaPore</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1-S4 voltage-sensing bundle</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">voltage-sensing domain gating pore (omega pore)</rdfs:label>
-    <rdfs:label xml:lang="cs">vrátkovací pór napěťového senzoru (omega pór)</rdfs:label>
-    <skos:definition xml:lang="en">Non-canonical ion permeation pore formed through the S1-S4 four-helix bundle of a voltage-sensing domain (VSD), either physiological (Hv1 proton channel) or pathogenic due to gating-charge Arg mutations.</skos:definition>
-    <skos:definition xml:lang="cs">Nekaonický iontový pór procházející přímo svazkem S1-S4 domény napěťového senzoru (fyziologický u Hv1 nebo patogenní při mutacích argininů v S4).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001502">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001502</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000017"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <skos:notation>COX-D-Path</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-D-Path</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Asp132 to Glu286 polar water-wire corridor</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">cytochrome c oxidase D-pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">protonová D-dráha cytochrom c oxidázy</rdfs:label>
-    <skos:definition xml:lang="en">Canonical proton-uptake pathway in heme-copper cytochrome c oxidases extending from the conserved Asp(D132) entrance on the N-side through ordered water molecules to Glu(E286) near the binuclear center.</skos:definition>
-    <skos:definition xml:lang="cs">Kanonická protonová dráha cytochrom c oxidázy vedoucí od konzervovaného Asp132 přes řetězec molekul vody ke Glu286 u binukleárního centra.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001101">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001101</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>1</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-helix; H-helix; B-C loop; beta-domain</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 1</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 1</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 channel exiting between the beta-sheet domain and the C/H-helix / B-C loop region on the side opposite the F-G loop.</skos:definition>
-    <skos:definition xml:lang="cs">Kanál cytochromu P450 vystupující mezi beta-doménou a oblastí šroubovic C/H a B-C smyčky.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001405">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001405</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000021"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
-    <skos:notation>ABC-LateralPortal</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ABC-LateralPortal</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00664</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.A.1</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM4/TM6 and TM10/TM12 inner-leaflet gate</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">ABC exporter lateral membrane entry portal</rdfs:label>
-    <rdfs:label xml:lang="cs">laterální membránový vstupní portál ABC transportérů</rdfs:label>
-    <skos:definition xml:lang="en">Lateral membrane-core tunnel opening from the central drug-binding cavity of an ABC exporter (e.g., P-glycoprotein/ABCB1) into the inner leaflet of the lipid bilayer for hydrophobic drug recruitment.</skos:definition>
-    <skos:definition xml:lang="cs">Laterální tunel otevírající se z centrální vazebné dutiny ABC exportéru (např. P-glykoproteinu) do vnitřní vrstvy lipidové dvojvrstvy pro příjem hydrofobních léčiv.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001504">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001504</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000021"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <skos:notation>COX-O2-Path</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-O2-Path</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM-core hydrophobic O2 channel to heme a3/CuB</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">cytochrome c oxidase hydrophobic O2 tunnel</rdfs:label>
-    <rdfs:label xml:lang="cs">hydrofobní O2 tunel cytochrom c oxidázy</rdfs:label>
-    <skos:definition xml:lang="en">Membrane-core hydrophobic gas tunnel guiding molecular oxygen (O2) from the lipid bilayer interior directly to the heme a3/CuB catalytic reduction site.</skos:definition>
-    <skos:definition xml:lang="cs">Hydrofobní plynový tunel vedoucí molekulární kyslík (O2) z nitra lipidové membrány přímo k hemu a3 a měděnému centru CuB.</skos:definition>
+    <skos:notation>LeuT-RockingBundle</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LeuT-RockingBundle</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00209</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.22</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM1/TM2/TM6/TM7 core bundle vs TM3/TM4/TM8/TM9 scaffold</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">LeuT-fold rocking-bundle translocation pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">translokační dráha typu LeuT (rocking-bundle)</rdfs:label>
+    <skos:definition xml:lang="en">Translocation pathway of LeuT-fold neurotransmitter/amino-acid symporters (NSS/SLC6, TCDB 2.A.22) gated by rocking movements of the unwound TM1/TM6 core bundle against the scaffold domain.</skos:definition>
+    <skos:definition xml:lang="cs">Translokační dráha transportérů se sbalením typu LeuT (např. SLC6/NSS, TCDB 2.A.22) řízená pohybem jádrového svazku TM1/TM2/TM6/TM7 vůči nosné doméně.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001113">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -751,21 +295,90 @@
     <skos:definition xml:lang="en">Minor cytochrome P450 tunnel passing between the K/K'-helices and C-terminal loop region.</skos:definition>
     <skos:definition xml:lang="cs">Vedlejší tunel cytochromů P450 v oblasti šroubovic K/K' a C-koncových smyček.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001503">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001201">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001503</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000017"/>
+    <oboInOwl:id>CDBO:0001201</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001200"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p1</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p1</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alpha/beta-core; cap domain alpha4-alpha5</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD main tunnel (p1)</rdfs:label>
+    <rdfs:label xml:lang="cs">hlavní tunel HLD (p1)</rdfs:label>
+    <skos:definition xml:lang="en">Primary, widest access and egress tunnel of haloalkane dehalogenases (e.g., LinB, DhaA, DhlA) connecting the buried catalytic triad to bulk solvent across the cap-core interface.</skos:definition>
+    <skos:definition xml:lang="cs">Primární a nejširší přístupový a výstupní tunel haloalkandehalogenáz (např. LinB, DhaA, DhlA) propojující aktivní místo s rozpouštědlem.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001106">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001106</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2d</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2d</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">N-terminus; A-helix</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2d</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2d</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 peripheral channel 2 branch exiting between the N-terminal segment and A-helix.</skos:definition>
+    <skos:definition xml:lang="cs">Periferní větev kanálu 2 cytochromů P450 vystupující mezi N-koncem a A-šroubovicí.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001403">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001403</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <skos:notation>DMT-Pathway</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DMT-Pathway</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00892</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.7</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10-TM inverted-repeat bundle</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">DMT / SLC35 antiporter translocation pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">translokační dráha transportérů DMT / SLC35</rdfs:label>
+    <skos:definition xml:lang="en">Alternating-access translocation pathway within Drug/Metabolite Transporter (DMT, TCDB 2.A.7, SLC35 nucleotide-sugar transporters) 10-TM inverted-repeat folds.</skos:definition>
+    <skos:definition xml:lang="cs">Translokační dráha v 10-TM struktuře transportérů rodiny DMT / SLC35 (TCDB 2.A.7).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001305">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001305</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>pLGIC-Pore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pLGIC-Pore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF02932</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.9</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x M2 transmembrane helix ring</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">pentameric ligand-gated ion channel (Cys-loop) pore</rdfs:label>
+    <rdfs:label xml:lang="cs">pór pentamerního ligandem řízeného kanálu (Cys-loop)</rdfs:label>
+    <skos:definition xml:lang="en">Five-fold axial pore of pentameric ligand-gated ion channels (nAChR, GABA_A, GlyR, 5-HT3) lined by five M2 helices across the transmembrane domain.</skos:definition>
+    <skos:definition xml:lang="cs">Pětičetný axiální pór pentamerních ligandem řízených iontových kanálů (nAChR, GABA_A, GlyR) ohraničený pěti transmembránovými šroubovicemi M2.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0015276"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001501">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001501</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
-    <skos:notation>COX-K-Path</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-K-Path</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glu101(II)-Lys362-Tyr288 corridor</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">cytochrome c oxidase K-pathway</rdfs:label>
-    <rdfs:label xml:lang="cs">protonová K-dráha cytochrom c oxidázy</rdfs:label>
-    <skos:definition xml:lang="en">Canonical proton-uptake pathway in cytochrome c oxidases named after conserved Lys362, delivering chemical protons from the N-side toward the heme a3/CuB binuclear center.</skos:definition>
-    <skos:definition xml:lang="cs">Kanonická protonová dráha cytochrom c oxidázy pojmenovaná podle konzervovaného Lys362, dodávající protony k binukleárnímu centru.</skos:definition>
+    <skos:notation>Globin-XePath</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Globin-XePath</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00042</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Xe1-Xe4 internal cavities; G/H-helix core</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">globin xenon-cavity gas migration pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">globinová migrační cesta přes xenonové dutiny</rdfs:label>
+    <skos:definition xml:lang="en">Internal hydrophobic gas-migration tunnel network traversing the Xe1-Xe4 packing cavities inside globins for O2/CO/NO storage and secondary escape.</skos:definition>
+    <skos:definition xml:lang="cs">Vnitřní hydrofobní síť tunelů procházející xenonovými dutinami Xe1-Xe4 v globinech pro migraci a uchování plynů.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001204">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -784,22 +397,80 @@
     <skos:definition xml:lang="en">Auxiliary slot tunnel family in haloalkane dehalogenases running along the cap-core domain interface, frequently mediating catalytic water exchange.</skos:definition>
     <skos:definition xml:lang="cs">Skupina pomocných štěrbinových tunelů haloalkandehalogenáz probíhajících po rozhraní čepičkové a jádrové domény, často sloužících pro výměnu vody.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001200">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001300">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001200</oboInOwl:id>
+    <oboInOwl:id>CDBO:0001300</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>K-Pore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">K-Pore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF07885</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P-loop TVGYG selectivity filter; M1/M2 or S5/S6 bundle crossing</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">potassium channel central axial pore</rdfs:label>
+    <rdfs:label xml:lang="cs">centrální axiální pór draselného kanálu</rdfs:label>
+    <skos:definition xml:lang="en">Homotetrameric or pseudo-tetrameric K+-selective transmembrane pore formed along the four-fold symmetry axis by P-loop selectivity filters (TVGYG) and inner-helix bundle gates (e.g., KcsA, Kv, Kir, BK).</skos:definition>
+    <skos:definition xml:lang="cs">Tetramerní draslíkově selektivní transmembránový pór podél osy symetrie tvořený P-smyčkou (TVGYG) a křížením vnitřních šroubovic (např. KcsA, Kv).</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0008076"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005267"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001504">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001504</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000016"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000021"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <skos:notation>COX-O2-Path</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-O2-Path</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM-core hydrophobic O2 channel to heme a3/CuB</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">cytochrome c oxidase hydrophobic O2 tunnel</rdfs:label>
+    <rdfs:label xml:lang="cs">hydrofobní O2 tunel cytochrom c oxidázy</rdfs:label>
+    <skos:definition xml:lang="en">Membrane-core hydrophobic gas tunnel guiding molecular oxygen (O2) from the lipid bilayer interior directly to the heme a3/CuB catalytic reduction site.</skos:definition>
+    <skos:definition xml:lang="cs">Hydrofobní plynový tunel vedoucí molekulární kyslík (O2) z nitra lipidové membrány přímo k hemu a3 a měděnému centru CuB.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0004129"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_1902600"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0015669"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001107</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2e</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2e</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2e</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2e</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch passing directly through an opening within the B-C loop.</skos:definition>
+    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 procházející přímo otvorem v B-C smyčce.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001100</oboInOwl:id>
     <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000012"/>
-    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
-    <skos:notation>HLD</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HLD</cdbo:CDBO_2000087>
-    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alpha/beta-hydrolase core domain; helical cap domain</cdbo:CDBO_2000085>
-    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">haloalkane dehalogenase access tunnel</rdfs:label>
-    <rdfs:label xml:lang="cs">přístupový tunel haloalkandehalogenáz</rdfs:label>
-    <skos:definition xml:lang="en">An enzyme access tunnel connecting the buried nucleophilic catalytic triad cavity of an alpha/beta-hydrolase haloalkane dehalogenase to bulk solvent.</skos:definition>
-    <skos:definition xml:lang="cs">Enzymový přístupový tunel propojující zanořenou katalytickou triádu haloalkandehalogenáz na rozhraní alfa/beta-jádra a čepičkové domény s okolním rozpouštědlem.</skos:definition>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>CYP</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">distal heme pocket; B-C loop; F-G block; I-helix; beta-domain</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">cytochrome P450 heme-access channel</rdfs:label>
+    <rdfs:label xml:lang="cs">přístupový kanál k hemu cytochromu P450</rdfs:label>
+    <skos:definition xml:lang="en">An enzyme access tunnel connecting the buried heme active site of a cytochrome P450 monooxygenase to the exterior aqueous or membrane environment.</skos:definition>
+    <skos:definition xml:lang="cs">Enzymový přístupový tunel propojující zanořené aktivní místo s hemovým kofaktorem v cytochromu P450 s vnějším vodným nebo membránovým prostředím.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0004497"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0020037"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001203">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -818,40 +489,364 @@
     <skos:definition xml:lang="en">Sub-branch of the HLD p1 main tunnel diverging toward the lower cap-domain loop and alpha5'-helix.</skos:definition>
     <skos:definition xml:lang="cs">Podvětev hlavního tunelu p1 haloalkandehalogenáz odklánějící se k dolní smyčce čepičkové domény.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001102">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001108">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001102</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000013"/>
+    <oboInOwl:id>CDBO:0001108</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000022"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>2</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</cdbo:CDBO_2000087>
+    <skos:notation>2f</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2f</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; F-G loop; beta1-sheet</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; F'-G' helices; beta5-sheet</cdbo:CDBO_2000085>
     <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 2 family</rdfs:label>
-    <rdfs:label xml:lang="cs">rodina kanálů CYP 2</rdfs:label>
-    <skos:definition xml:lang="en">Super-group of primary cytochrome P450 substrate access and product egress tunnels (2a-2g, 2ac) modulated by conformational breathing of the B-C loop and F-G helix-loop-helix block.</skos:definition>
-    <skos:definition xml:lang="cs">Hlavní skupina substrátových a produktových tunelů cytochromů P450 (2a-2g, 2ac) řízená flexibilitou B-C smyčky a F-G bloku.</skos:definition>
+    <rdfs:label xml:lang="en">CYP channel 2f</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2f</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch exiting between the F-G loop (F'-G' helices) and the beta5-sheet, adjacent to channel 2a and often facing the membrane interface.</skos:definition>
+    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 vystupující mezi F-G smyčkou a beta5-listem v sousedství kanálu 2a, často orientovaná k membránovému rozhraní.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001309">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001207">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001309</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000033"/>
+    <oboInOwl:id>CDBO:0001207</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p2c</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2c</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; minor slot branch</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD slot tunnel branch p2c</rdfs:label>
+    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2c)</rdfs:label>
+    <skos:definition xml:lang="en">Minor restricted branch of the HLD p2 slot tunnel group.</skos:definition>
+    <skos:definition xml:lang="cs">Méně častá úzká větev štěrbinového tunelu p2 haloalkandehalogenáz.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001503">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001503</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000017"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_other_enzymes"/>
+    <skos:notation>COX-K-Path</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-K-Path</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00115</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glu101(II)-Lys362-Tyr288 corridor</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">cytochrome c oxidase K-pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">protonová K-dráha cytochrom c oxidázy</rdfs:label>
+    <skos:definition xml:lang="en">Canonical proton-uptake pathway in cytochrome c oxidases named after conserved Lys362, delivering chemical protons from the N-side toward the heme a3/CuB binuclear center.</skos:definition>
+    <skos:definition xml:lang="cs">Kanonická protonová dráha cytochrom c oxidázy pojmenovaná podle konzervovaného Lys362, dodávající protony k binukleárnímu centru.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0004129"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_1902600"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001404">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001404</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <skos:notation>ABC-TMD-Pathway</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ABC-TMD-Pathway</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00664</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TMD1/TMD2 transmembrane dimer interface</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">ABC transporter transmembrane translocation pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">transmembránová translokační dráha ABC transportérů</rdfs:label>
+    <skos:definition xml:lang="en">Central transmembrane substrate-translocation cavity and pathway at the TMD1/TMD2 interface of ATP-Binding Cassette (ABC, TCDB 3.A.1) importers and exporters (e.g., ABCB1/P-gp, ABCG2, ABCC).</skos:definition>
+    <skos:definition xml:lang="cs">Centrální transmembránová translokační dráha na rozhraní domén TMD1/TMD2 u ABC transportérů (TCDB 3.A.1, např. ABCB1/P-gp, ABCG2).</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0043190"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0140359"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0015562"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001206">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001206</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p2b</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2b</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; secondary slot branch</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD slot tunnel branch p2b</rdfs:label>
+    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2b)</rdfs:label>
+    <skos:definition xml:lang="en">Second distinct branch sharing the initial slot region with p2a before diverging to a separate surface exit.</skos:definition>
+    <skos:definition xml:lang="cs">Druhá větev štěrbinového tunelu p2 sdílející počáteční úsek s p2a.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001105">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001105</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2c</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2c</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; G-helix; I-helix</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2c</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2c</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch located between the B-C loop, G-helix, and I-helix, frequently acting as a major cytosolic access/egress route in mammalian CYPs.</skos:definition>
+    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 mezi B-C smyčkou, G-šroubovicí a I-šroubovicí, častá u savčích izoforem směřujících k cytosolu.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001303">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001303</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
-    <skos:notation>AQP-MonoPore</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AQP-MonoPore</cdbo:CDBO_2000087>
+    <skos:notation>VSD-OmegaPore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VSD-OmegaPore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1-S4 voltage-sensing bundle</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">voltage-sensing domain gating pore (omega pore)</rdfs:label>
+    <rdfs:label xml:lang="cs">vrátkovací pór napěťového senzoru (omega pór)</rdfs:label>
+    <skos:definition xml:lang="en">Non-canonical ion permeation pore formed through the S1-S4 four-helix bundle of a voltage-sensing domain (VSD), either physiological (Hv1 proton channel) or pathogenic due to gating-charge Arg mutations.</skos:definition>
+    <skos:definition xml:lang="cs">Nekaonický iontový pór procházející přímo svazkem S1-S4 domény napěťového senzoru (fyziologický u Hv1 nebo patogenní při mutacích argininů v S4).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001304">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001304</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>TRP-Pore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TRP-Pore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.4</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S5-P-S6; upper selectivity filter + lower S6 gate</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">TRP channel central axial pore</rdfs:label>
+    <rdfs:label xml:lang="cs">centrální axiální pór TRP kanálu</rdfs:label>
+    <skos:definition xml:lang="en">Dual-gated tetrameric cation-conducting pore of Transient Receptor Potential (TRP) channels featuring an upper P-loop selectivity filter and a lower hydrophobic S6 gate.</skos:definition>
+    <skos:definition xml:lang="cs">Dvoubránový tetramerní kationtový pór TRP kanálů s horním selektivitním filtrem a dolní hydrofobní S6 branou.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005262"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001104">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001104</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2b</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2b</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; beta1-sheet; beta3-sheet</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2b</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2b</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel 2 branch exiting between the B-C loop and the beta1/beta3-sheet region.</skos:definition>
+    <skos:definition xml:lang="cs">Větev kanálu 2 cytochromů P450 vystupující mezi B-C smyčkou a beta1/beta3-listy.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001115">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001115</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000015"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000024"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>W</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">W</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lower B-C loop; C-helix; heme propionate</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP water channel (W)</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP vodní kanál (W)</rdfs:label>
+    <skos:definition xml:lang="en">Canonical cytochrome P450 water channel located near the lower B-C loop, C-helix, and heme propionate moieties, mediating rapid water exchange with the active site.</skos:definition>
+    <skos:definition xml:lang="cs">Kanonický vodní kanál cytochromů P450 u spodní části B-C smyčky, C-šroubovice a propionátů hemu.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001110">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001110</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2g</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2g</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; peripheral helices</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2g</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2g</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 channel 2 sub-branch split from the B-C loop peripheral region.</skos:definition>
+    <skos:definition xml:lang="cs">Vedlejší větev kanálu 2 cytochromů P450 v periferní oblasti B-C smyčky.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_other_enzymes">
+    <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdfs:label xml:lang="en">Benchmark Enzyme Gas &amp; Proton Channel Nomenclature</rdfs:label>
+    <rdfs:label xml:lang="cs">Nomenklatura plynových a protonových kanálů vybraných enzymů</rdfs:label>
+    <skos:prefLabel xml:lang="en">Globin &amp; COX Channel Nomenclature</skos:prefLabel>
+    <skos:definition xml:lang="en">Curated nomenclature for canonical gas and proton-delivery tunnels in benchmark respiratory and bioenergetic enzymes (globins and cytochrome c oxidase).</skos:definition>
+    <skos:definition xml:lang="cs">Kurátorovaná nomenklatura kanonických plynových a protonových tunelů v modelových respiračních a bioenergetických enzymech (globiny a cytochrom c oxidáza).</skos:definition>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001500"/>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001502"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001109">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001109</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2ac</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2ac</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; F-G loop; G-helix</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2ac</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2ac</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 intermediate channel located between channels 2a and 2c, bounded by the B-C loop and the F-G loop / G-helix.</skos:definition>
+    <skos:definition xml:lang="cs">Přechodný kanál cytochromů P450 mezi kanály 2a a 2c ohraničený B-C smyčkou a F-G oblastí.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001208">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001208</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001200"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p3</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p3</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core lateral interface; de novo engineered site</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD auxiliary tunnel (p3)</rdfs:label>
+    <rdfs:label xml:lang="cs">pomocný tunel HLD (p3)</rdfs:label>
+    <skos:definition xml:lang="en">Restricted or transient auxiliary tunnel in haloalkane dehalogenases, classically closed in wild-type LinB/DhaA and targeted by de novo tunnel-opening mutagenesis when p1 is blocked.</skos:definition>
+    <skos:definition xml:lang="cs">Úzký či tranzientní pomocný tunel haloalkandehalogenáz, u divokého typu zpravidla uzavřený a cíleně otevíraný při proteinovém inženýrství (např. při blokaci p1).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001306">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001306</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000026"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>IC-SidePortal</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IC-SidePortal</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.9</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cytoplasmic MA/M3-M4 lateral window</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">intracellular ion-channel side portal</rdfs:label>
+    <rdfs:label xml:lang="cs">intracelulární boční portál iontového kanálu</rdfs:label>
+    <skos:definition xml:lang="en">Lateral cytoplasmic portal (e.g., MA-helix side portals in 5-HT3/nAChR or intracellular windows in P2X/Kir) connecting the axial pore vestibule to the cytoplasm and gating ion conductance.</skos:definition>
+    <skos:definition xml:lang="cs">Laterální cytoplazmatický portál (např. okna mezi MA šroubovicemi u Cys-loop či P2X kanálů) propojující axiální pór s cytoplazmou.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001205">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001205</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001204"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p2a</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p2a</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap-core interface; primary slot branch</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD slot tunnel branch p2a</rdfs:label>
+    <rdfs:label xml:lang="cs">štěrbinový tunel HLD (p2a)</rdfs:label>
+    <skos:definition xml:lang="en">First distinct branch of the HLD p2 slot tunnel.</skos:definition>
+    <skos:definition xml:lang="cs">První větev štěrbinového tunelu p2 haloalkandehalogenáz.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001112">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001112</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>4</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; F'-G' helices</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 4</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 4</rdfs:label>
+    <skos:definition xml:lang="en">Cytochrome P450 tunnel passing directly through the F-G loop / F'-G' helical cap region.</skos:definition>
+    <skos:definition xml:lang="cs">Tunel cytochromů P450 procházející oblastí F-G smyčky a šroubovic F'-G'.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001310">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001310</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000031"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>AQP-CentralPore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AQP-CentralPore</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00230</cdbo:CDBO_2000083>
     <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.8</cdbo:CDBO_2000084>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TM1-TM6; dual re-entrant NPA half-helices; ar/R filter</cdbo:CDBO_2000085>
-    <rdfs:label xml:lang="en">aquaporin monomeric water/solute pore</rdfs:label>
-    <rdfs:label xml:lang="cs">monomerní vodní/solutový pór akvaporinů</rdfs:label>
-    <skos:definition xml:lang="en">Intra-subunit transmembrane hourglass pore of aquaporins and aquaglyceroporins bounded by six TM helices and two re-entrant NPA half-helices with an aromatic/arginine (ar/R) selectivity filter.</skos:definition>
-    <skos:definition xml:lang="cs">Vnitropodjednotkový pór ve tvaru přesýpacích hodin u akvaporinů a akvaglyceroporinů ohraničený šesti TM šroubovicemi, re-entrantními NPA motivy a ar/R selektivitním filtrem.</skos:definition>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x TM2/TM5 inter-protomer axis</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">aquaporin tetrameric central pore</rdfs:label>
+    <rdfs:label xml:lang="cs">tetramerní centrální pór akvaporinů</rdfs:label>
+    <skos:definition xml:lang="en">Hydrophobic central axial pore located along the four-fold symmetry axis between the four protomers of an aquaporin homotetramer, implicated in gas (CO2/O2) or regulated ion permeation.</skos:definition>
+    <skos:definition xml:lang="cs">Hydrofobní centrální pór podél čtyřčetné osy symetrie mezi čtyřmi protomery tetrameru akvaporinů.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001202">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001202</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001201"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_hld_loschmidt"/>
+    <skos:notation>p1a</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">p1a</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00561</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cap domain upper loop; alpha4-helix</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.jmb.2008.11.003</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">HLD main tunnel branch p1a</rdfs:label>
+    <rdfs:label xml:lang="cs">větev hlavního tunelu HLD (p1a)</rdfs:label>
+    <skos:definition xml:lang="en">Sub-branch of the HLD p1 main tunnel exiting near the upper cap-domain loop and alpha4-helix.</skos:definition>
+    <skos:definition xml:lang="cs">Podvětev hlavního tunelu p1 haloalkandehalogenáz vystupující při horní smyčce čepičkové domény.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001301">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001301</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000032"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels"/>
+    <skos:notation>Nav/Cav-Pore</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nav/Cav-Pore</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00520</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4-domain S5-P-S6; DEKA or EEEE selectivity filter</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">voltage-gated Na+/Ca2+ channel central pore</rdfs:label>
+    <rdfs:label xml:lang="cs">centrální pór napěťově řízených Na+/Ca2+ kanálů</rdfs:label>
+    <skos:definition xml:lang="en">Central ion-conducting pore of voltage-gated sodium or calcium channels assembled from four homologous repeats (or tetrameric NavAb/Bac) with DEKA/EEEE selectivity filters and central drug-binding vestibule.</skos:definition>
+    <skos:definition xml:lang="cs">Centrální vodivý pór napěťově řízených sodíkových či vápenatých kanálů se selektivitním filtrem DEKA/EEEE a centrálním vazebným vestibulem.</skos:definition>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0001518"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005891"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005248"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0005245"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001402">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001402</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000035"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters"/>
+    <skos:notation>Transp-Elevator</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transp-Elevator</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.A.23</cdbo:CDBO_2000084>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mobile transport domain vs trimerization/scaffold domain</cdbo:CDBO_2000085>
+    <rdfs:label xml:lang="en">elevator-mechanism translocation pathway</rdfs:label>
+    <rdfs:label xml:lang="cs">translokační dráha výtahového mechanismu (elevator)</rdfs:label>
+    <skos:definition xml:lang="en">Transmembrane substrate translocation pathway formed along the sliding interface between a vertically translating transport domain and a rigid scaffold/trimerization domain (e.g., EAAT/GltPh, Na+/H+ antiporters).</skos:definition>
+    <skos:definition xml:lang="cs">Translokační dráha na rozhraní vertikálně se posouvající transportní domény a pevné nosné domény (např. glutamátové transportéry EAAT/GltPh).</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_mfs_abc_transporters">
     <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
@@ -877,21 +872,53 @@
     <skos:definition xml:lang="cs">Standardizovaná nomenklatura hlavního (p1, p1a, p1b), štěrbinových (p2, p2a, p2b, p2c) a pomocných (p3) tunelů v haloalkandehalogenázách (LinB, DhaA, DhlA).</skos:definition>
     <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001200"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001111">
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001103">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <oboInOwl:id>CDBO:0001111</oboInOwl:id>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
+    <oboInOwl:id>CDBO:0001103</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001102"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000022"/>
     <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
     <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
-    <skos:notation>3</skos:notation>
-    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</cdbo:CDBO_2000087>
+    <skos:notation>2a</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2a</cdbo:CDBO_2000087>
     <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
-    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-helix; G-helix; F-G hinge</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F-G loop; B-C loop; beta1-sheet</cdbo:CDBO_2000085>
     <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
-    <rdfs:label xml:lang="en">CYP channel 3</rdfs:label>
-    <rdfs:label xml:lang="cs">CYP kanál 3</rdfs:label>
-    <skos:definition xml:lang="en">Cytochrome P450 tunnel passing between the F-helix and G-helix hinge motif.</skos:definition>
-    <skos:definition xml:lang="cs">Tunel cytochromů P450 procházející mezi šroubovicemi F a G.</skos:definition>
+    <rdfs:label xml:lang="en">CYP channel 2a</rdfs:label>
+    <rdfs:label xml:lang="cs">CYP kanál 2a</rdfs:label>
+    <skos:definition xml:lang="en">Prominent cytochrome P450 substrate access tunnel exiting between the F-G loop (or F'-G' helices), B-C loop, and beta1-sheet, typically opening toward the membrane-water interface in microsomal CYPs.</skos:definition>
+    <skos:definition xml:lang="cs">Hlavní přístupový tunel cytochromů P450 vystupující mezi F-G smyčkou, B-C smyčkou a beta1-listem, u mikrozomálních CYP směřující na rozhraní membrány.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/CDBO_0001102">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <oboInOwl:id>CDBO:0001102</oboInOwl:id>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001100"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000013"/>
+    <skos:inScheme rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <cdbo:CDBO_1000028 rdf:resource="https://w3id.org/channelsdb/ontology/scheme_cyp_cojocaru"/>
+    <skos:notation>2</skos:notation>
+    <cdbo:CDBO_2000087 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</cdbo:CDBO_2000087>
+    <cdbo:CDBO_2000083 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PF00067</cdbo:CDBO_2000083>
+    <cdbo:CDBO_2000085 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B-C loop; F-G loop; beta1-sheet</cdbo:CDBO_2000085>
+    <cdbo:CDBO_2000086 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.bbagen.2006.08.015</cdbo:CDBO_2000086>
+    <rdfs:label xml:lang="en">CYP channel 2 family</rdfs:label>
+    <rdfs:label xml:lang="cs">rodina kanálů CYP 2</rdfs:label>
+    <skos:definition xml:lang="en">Super-group of primary cytochrome P450 substrate access and product egress tunnels (2a-2g, 2ac) modulated by conformational breathing of the B-C loop and F-G helix-loop-helix block.</skos:definition>
+    <skos:definition xml:lang="cs">Hlavní skupina substrátových a produktových tunelů cytochromů P450 (2a-2g, 2ac) řízená flexibilitou B-C smyčky a F-G bloku.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/channelsdb/ontology/scheme_ion_water_channels">
+    <rdf:type rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0000701"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdfs:label xml:lang="en">Ion Channel &amp; Aquaporin Pore Nomenclature</rdfs:label>
+    <rdfs:label xml:lang="cs">Nomenklatura pórů iontových kanálů a akvaporinů</rdfs:label>
+    <skos:prefLabel xml:lang="en">Ion &amp; Water Channel Nomenclature</skos:prefLabel>
+    <cdbo:CDBO_2000084 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.A.1; 1.A.4; 1.A.7; 1.A.8; 1.A.9; 2.A.49</cdbo:CDBO_2000084>
+    <skos:definition xml:lang="en">Structural classification of axial conducting pores, selectivity filters, lateral membrane fenestrations, voltage-sensing omega pores, intracellular side portals, and monomeric/tetrameric aquaporin pores.</skos:definition>
+    <skos:definition xml:lang="cs">Strukturní klasifikace centrálních vodivých pórů, laterálních fenestrací, omega pórů napěťových senzorů, intracelulárních bočních portálů a pórů akvaporinů.</skos:definition>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001300"/>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001301"/>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/channelsdb/ontology/CDBO_0001309"/>
   </rdf:Description>
 </rdf:RDF>
