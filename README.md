@@ -21,6 +21,9 @@ Formální **OWL 2 DL** ontologie pro popis **biomakromolekulárních prázdnýc
 
 ## Interaktivní prohlížeč & Rychlé ověření
 
+- **GitHub Pages (živý interaktivní prohlížeč):** [https://karelberka.github.io/channels-ontology/](https://karelberka.github.io/channels-ontology/) (přímý vstup: [`viewer/`](https://karelberka.github.io/channels-ontology/viewer/))
+- **Přímé strojové soubory přes HTTPS:** [`cdbo.ttl`](https://karelberka.github.io/channels-ontology/cdbo.ttl), [`cdbo-full.owl`](https://karelberka.github.io/channels-ontology/cdbo-full.owl), [`cdbo-context.jsonld`](https://karelberka.github.io/channels-ontology/cdbo-context.jsonld), [`mappings/cdbo_bio_crosswalk.sssom.tsv`](https://karelberka.github.io/channels-ontology/mappings/cdbo_bio_crosswalk.sssom.tsv)
+
 ```bash
 # Otevření interaktivního RDF/OWL prohlížeče přímo v prohlížeči (file:///.../viewer/index.html)
 # nebo přes lokální HTTP server (ideální i pro GitHub Pages):
